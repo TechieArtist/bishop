@@ -1,7 +1,7 @@
 (function () {
   var RULES = [
     // ----- all pages -----
-    { sel: '.navigation-items a', ja: ['ホーム', 'プロフィール', 'お問い合わせ', '展覧会', '本', 'ショップ'] },
+    { sel: '.navigation-items a', ja: ['ホーム', 'プロフィール', 'お問い合わせ', '展覧会', '主な作品', '本'] },
     { sel: 'header .brand', ja: ['アトリエ'] },
     { sel: '.nav-group-label', ja: ['アトリエ', '作品'] },
     { sel: '.site-footer p', ja: ['©2026 Evan Butler<br>ニューヨーク、ブルックリン<br><a href="mailto:bishopb429@gmail.com">bishopb429@gmail.com</a>'] },
@@ -81,8 +81,13 @@
     // v.html
     { sel: '.page-v .volumes-intro', ja: ['本'] },
     { sel: '.page-v .coming-soon', ja: ['近日公開'] },
-    { sel: '.page-v .shop-bar-label', ja: ['ショップ'] },
     { sel: '.page-v .volumes-signup-line', ja: ['新しい本を、メールで。'] },
+    // selected-works.html
+    { sel: '.page-selected-works .selected-works-title', ja: ['主な作品'] },
+    { sel: '.page-selected-works .work-title', ja: ['エディトリアル', '無題', '人間の等景な内臓'] },
+    { sel: '.page-selected-works .work-meta', ja: ['デジタルアート、3Dアート · 2026', 'デジタルアート、コラージュ、AIトラッキングモデル · 2026', 'デジタルアート、3Dアニメーション、コラージュ · 2026'] },
+    { sel: '.page-selected-works .work-status', ja: ['非売品', '価格はお問い合わせください', '非売品'] },
+    { sel: '.page-selected-works .work-related', ja: ['麗人 &rarr;', '身請け — 近日公開 &rarr;'] },
     // volume/wiki page labels, tags, titles (names stay, words translate)
     { sel: '.page-shop .commentary-label-text', ja: [' · ショップ'] },
     { sel: '.page-shop .chapter-tag', ja: ['ショップ'] },
@@ -103,6 +108,7 @@
     'Propitiation (Archived) — Evan Butler': 'Propitiation（アーカイブ）— エヴァン・バトラー',
     'Contact — Evan Butler': 'お問い合わせ — エヴァン・バトラー',
     'Books — Evan Butler': '本 — エヴァン・バトラー',
+    'Selected Works — Evan Butler': '主な作品 — エヴァン・バトラー',
     'Baby, close your eyes · Evan Butler': 'ベイビー、目を閉じて · エヴァン・バトラー',
     'The Model · Evan Butler': '麗人 · エヴァン・バトラー',
     'Pierrot · Evan Butler': 'Pierrot · エヴァン・バトラー'

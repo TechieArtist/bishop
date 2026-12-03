@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Selected Works — Evan Butler.">
+  <meta name="color-scheme" content="light dark">
+  <title>Selected Works — Evan Butler</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css?v=3">
+  <link rel="stylesheet" href="css/v.css?v=9">
+  <link rel="stylesheet" href="css/selected-works.css?v=1">
+</head>
+<body class="page-selected-works">
+<div class="page-transition" id="pageTransition"></div>
+
+<header>
+  <a href="index.html" class="brand">Atelier</a>
+  <div class="menu-btn"></div>
+  <div class="navigation">
+    <div class="navigation-items">
+      <span class="nav-group-label">Atelier</span>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <span class="nav-group-label">Works</span>
+      <a href="exhibition.html">Exhibition</a>
+      <a href="selected-works.html" class="active">Selected Works</a>
+      <a href="v.html">Books</a>
+    </div>
+  </div>
+</header>
+
+<main class="selected-works">
+  <h1 class="selected-works-title">Selected Works</h1>
+
+  <figure class="work-plate">
+    <img class="work-media" src="assets/images/VermillionEditorial.jpg" alt="Editorial — Vermillion Zyu Hung campaign artwork">
+    <figcaption class="work-caption">
+      <h2 class="work-title">Editorial</h2>
+      <p class="work-meta">Digital art, 3D art · 2026</p>
+      <p class="work-status">NFS</p>
+      <a class="work-related" href="volume3.html">The Model &rarr;</a>
+    </figcaption>
+  </figure>
+
+  <figure class="work-plate">
+    <video class="work-media" src="assets/videos/Untitled2026.mp4" poster="assets/images/Untitled2026Poster.jpg" autoplay muted loop playsinline aria-label="Untitled, 2026 — digital art, collage, AI tracking model"></video>
+    <figcaption class="work-caption">
+      <h2 class="work-title">Untitled</h2>
+      <p class="work-meta">Digital art, collage, AI tracking model · 2026</p>
+      <p class="work-status">Price on request</p>
+      <a class="work-related" href="v.html">Gangster — coming soon &rarr;</a>
+    </figcaption>
+  </figure>
+
+  <figure class="work-plate">
+    <video class="work-media" src="assets/videos/IsometricInnards.mp4" poster="assets/images/IsometricInnardsPoster.jpg" autoplay muted loop playsinline aria-label="Isometric Innards of Man, 2026 — digital art, 3D animation, collage"></video>
+    <figcaption class="work-caption">
+      <h2 class="work-title">Isometric Innards of Man</h2>
+      <p class="work-meta">Digital art, 3D animation, collage · 2026</p>
+      <p class="work-status">NFS</p>
+    </figcaption>
+  </figure>
+</main>
+
+<footer class="site-footer">
+  <p>©2026 by Evan Butler.<br>New York, Brooklyn<br><a href="mailto:bishopb429@gmail.com">bishopb429@gmail.com</a></p>
+</footer>
+
+<script type="text/javascript">
+  var menuBtn = document.querySelector(".menu-btn");
+  var navigation = document.querySelector(".navigation");
+
+  menuBtn.addEventListener("click", () => {
+    menuBtn.classList.toggle("active");
+    navigation.classList.toggle("active");
+  });
+</script>
+
+<script>
+const pageTransition = document.getElementById('pageTransition');
+
+window.addEventListener('DOMContentLoaded', () => {
+  requestAnimationFrame(() => {
+    pageTransition.classList.add('fade-in');
+  });
+});
+
+document.querySelectorAll('a[href]').forEach(link => {
+  const href = link.getAttribute('href');
+  const isInternal = href && !href.startsWith('http') && !href.startsWith('#') && !href.startsWith('mailto:');
+
+  if (isInternal){
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      pageTransition.classList.remove('fade-in');
+      pageTransition.classList.add('fade-out');
+
+      setTimeout(() => {
+        window.location.href = href;
+      }, 600);
+    });
+  }
+});
+</script>
+
+<script src="js/lang.js?v=12"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>
