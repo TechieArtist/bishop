@@ -1,14 +1,14 @@
 (function () {
   var RULES = [
     // ----- all pages -----
-    { sel: '.navigation-items a', ja: ['ホーム', 'プロフィール', 'お問い合わせ', '展覧会', 'V：アンソロジー', 'ショップ'] },
+    { sel: '.navigation-items a', ja: ['ホーム', 'プロフィール', 'お問い合わせ', '展覧会', '本', 'ショップ'] },
     { sel: 'header .brand', ja: ['アトリエ'] },
     { sel: '.nav-group-label', ja: ['アトリエ', '作品'] },
     { sel: '.site-footer p', ja: ['©2026 Evan Butler<br>ニューヨーク、ブルックリン<br><a href="mailto:bishopb429@gmail.com">bishopb429@gmail.com</a>'] },
 
     // ----- home -----
     { sel: '.home .content p', ja: [
-      null,
+      'エヴァン・バトラーはニューヨークを拠点とする美術家と作家である。',
       '私の絵は、家から離れているとき、夜が私の人生の音を増幅するように感じられる場所でこそ、最も良いものになると思う。',
       'そのカモメは、ハイになるためなら何でもする。紫陽花を吸うことさえも。'
     ] },
@@ -23,7 +23,7 @@
       '2023年の夏、バトラーはアニメーション短編映画の制作に着手したが、未完のままとなった。同じ時期に、初期の主要作品のひとつである《Untitled (2023)》を制作した。',
       '2024年初頭、バトラーの制作は、概念的にも技術的にも人工知能を枠組みとする方向へ移り、芸術と学術の両面における軌跡を方向づけた。東アジアに影響を受けたコンセプトアートを制作する傍ら、東京工業大学のAIシステム講座に入学する以前から、生成メディアとしてのAIに取り組んでいた。',
       '2024年末にかけて、バトラーの作品は暴力的なイメージや困窮した都市環境の描写へと次第に傾いていった。その後、不安定な生活状況のもとニュージャージーへ移り住み、制作活動を中断した。',
-      '2026年6月、バトラーは初の個展『Propitiation』の制作に着手した。現在はアーカイブされている。現在、バトラーはV：アンソロジーを、巻ごとに展開する形で制作している。'
+      '2026年6月、バトラーは初の個展『Propitiation』の制作に着手した。現在はアーカイブされている。現在の作品では、文章と視覚表現が対をなし、どちらも他方の挿絵にはならない。'
     ] },
 
     // ----- contact -----
@@ -79,18 +79,12 @@
 
     // ----- V pages (page-scoped: each rule matches exactly one page) -----
     // v.html
-    { sel: '.page-v .volumes-intro', ja: ['V：アンソロジー、巻ごとに展開する'] },
+    { sel: '.page-v .volumes-intro', ja: ['本'] },
     { sel: '.page-v .coming-soon', ja: ['近日公開'] },
     { sel: '.page-v .shop-bar-label', ja: ['ショップ'] },
-    { sel: '.page-v .volumes-signup-line', ja: ['新しい巻を、メールで。'] },
+    { sel: '.page-v .volumes-signup-line', ja: ['新しい本を、メールで。'] },
     // volume/wiki page labels, tags, titles (names stay, words translate)
-    { sel: '.page-volume2 .commentary-label-text', ja: [' · 第2巻'] },
-    { sel: '.page-volume3 .commentary-label-text', ja: [' · 第3巻'] },
-    { sel: '.page-volume4 .commentary-label-text', ja: [' · 第4巻'] },
     { sel: '.page-shop .commentary-label-text', ja: [' · ショップ'] },
-    { sel: '.page-volume2 .chapter-tag', ja: ['第2巻'] },
-    { sel: '.page-volume3 .chapter-tag', ja: ['第3巻'] },
-    { sel: '.page-volume4 .chapter-tag', ja: ['第4巻'] },
     { sel: '.page-shop .chapter-tag', ja: ['ショップ'] },
     { sel: '.page-shop .chapter-title', ja: ['ショップ'] },
     // volume intro (Pierrot title stays as-is)
@@ -108,10 +102,10 @@
     'The Atelier/Propitiation — Evan Butler': 'The Atelier/Propitiation — エヴァン・バトラー',
     'Propitiation (Archived) — Evan Butler': 'Propitiation（アーカイブ）— エヴァン・バトラー',
     'Contact — Evan Butler': 'お問い合わせ — エヴァン・バトラー',
-    'V:Anthology — Evan Butler': 'V:Anthology — エヴァン・バトラー',
-    'Volume 2 — Tanpeki · Evan Butler': 'Volume 2 — Tanpeki · エヴァン・バトラー',
-    'Volume 3 — Vermillion Zyu Hung · Evan Butler': 'Volume 3 — Vermillion Zyu Hung · エヴァン・バトラー',
-    'Volume 4 — Pierrot · Evan Butler': 'Volume 4 — Pierrot · エヴァン・バトラー'
+    'Books — Evan Butler': '本 — エヴァン・バトラー',
+    'Baby, close your eyes · Evan Butler': 'ベイビー、目を閉じて · エヴァン・バトラー',
+    'The Model · Evan Butler': '麗人 · エヴァン・バトラー',
+    'Pierrot · Evan Butler': 'Pierrot · エヴァン・バトラー'
   };
 
   var items = [];
