@@ -80,14 +80,13 @@
     // ----- V pages (page-scoped: each rule matches exactly one page) -----
     // v.html
     { sel: '.page-v .volumes-intro', ja: ['本'] },
-    { sel: '.page-v .coming-soon', ja: ['近日公開'] },
     { sel: '.page-v .volumes-signup-line', ja: ['新しい本を、メールで。'] },
     // selected-works.html
     { sel: '.page-selected-works .selected-works-title', ja: ['主な作品'] },
     { sel: '.page-selected-works .work-title', ja: ['エディトリアル', '無題', '人間の等景な内臓'] },
     { sel: '.page-selected-works .work-meta', ja: ['デジタルアート、3Dアート · 2026', 'デジタルアート、コラージュ、AIトラッキングモデル · 2026', 'デジタルアート、3Dアニメーション、コラージュ · 2026'] },
     { sel: '.page-selected-works .work-status', ja: ['非売品', '価格はお問い合わせください', '非売品'] },
-    { sel: '.page-selected-works .work-related', ja: ['麗人 &rarr;', '身請け — 近日公開 &rarr;'] },
+    { sel: '.page-selected-works .work-related', ja: ['麗人 &rarr;', '身請け &rarr;'] },
     // volume/wiki page labels, tags, titles (names stay, words translate)
     { sel: '.page-shop .commentary-label-text', ja: [' · ショップ'] },
     { sel: '.page-shop .chapter-tag', ja: ['ショップ'] },
@@ -111,6 +110,7 @@
     'Selected Works — Evan Butler': '主な作品 — エヴァン・バトラー',
     'Baby, close your eyes · Evan Butler': 'ベイビー、目を閉じて · エヴァン・バトラー',
     'The Model · Evan Butler': '麗人 · エヴァン・バトラー',
+    'Gangster · Evan Butler': '身請け · エヴァン・バトラー',
     'Pierrot · Evan Butler': 'Pierrot · エヴァン・バトラー'
   };
 
