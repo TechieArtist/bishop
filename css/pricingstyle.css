@@ -1382,3 +1382,259 @@ body.exhibition-page .overlay .vidwrap iframe{ width:100%; height:100%; border:0
 
 /* ---------- neutralise desktop.css wall-hung layout for this page ---------- */
 body.exhibition-page, html:has(body.exhibition-page){ scroll-snap-type:none; }
+
+/* ==========================================================================
+   Books-page aesthetic (2026-12-03): the exhibition page uses the same
+   system as the Books page — white/black by system setting, Poppins,
+   and the Books page's font sizes throughout. Overrides the exhibition
+   palette and type above; content and layout structure are unchanged.
+   ========================================================================== */
+body.exhibition-page{
+  --ex-bg:#fff;
+  --ex-bg-2:#fff;
+  --ex-bg-3:#fff;
+  --ex-bg-4:#fff;
+  --ex-bg-5:#fff;
+  --ex-fg:#000;
+  --ex-fg-dim:rgba(0,0,0,.55);
+  --ex-line:rgba(0,0,0,.25);
+  --ex-line-strong:rgba(0,0,0,.25);
+  --ex-header-bg:transparent;
+  --ex-header-line:transparent;
+  --ex-hero-fade-rgb:255,255,255;
+  --ex-hover-bg:rgba(0,0,0,.05);
+  --ex-frame-line:rgba(0,0,0,.25);
+  --ex-frame-line-soft:rgba(0,0,0,.25);
+  --ex-frame-mat:transparent;
+  --ex-frame-shadow:transparent;
+  --ex-play-bg:rgba(0,0,0,.72);
+  --ex-ghost-stroke:rgba(0,0,0,.08);
+  --ex-cinnabar:#000;
+  --ex-serif:"Poppins", "Noto Sans JP", sans-serif;
+  --ex-sans:"Poppins", "Noto Sans JP", sans-serif;
+  background-color:#fff;
+  font-family:"Poppins", "Noto Sans JP", sans-serif;
+  font-weight:300;
+}
+body.exhibition-page::before{ display:none; }
+html:has(body.exhibition-page){ background:#fff; }
+@media (prefers-color-scheme: dark){
+  body.exhibition-page{
+    --ex-bg:#000;
+    --ex-bg-2:#000;
+    --ex-bg-3:#000;
+    --ex-bg-4:#000;
+    --ex-bg-5:#000;
+    --ex-fg:#fff;
+    --ex-fg-dim:rgba(255,255,255,.6);
+    --ex-line:rgba(255,255,255,.3);
+    --ex-line-strong:rgba(255,255,255,.3);
+    --ex-hero-fade-rgb:0,0,0;
+    --ex-hover-bg:rgba(255,255,255,.07);
+    --ex-frame-line:rgba(255,255,255,.3);
+    --ex-frame-line-soft:rgba(255,255,255,.3);
+    --ex-ghost-stroke:rgba(255,255,255,.08);
+    --ex-cinnabar:#fff;
+    background-color:#000;
+  }
+  html:has(body.exhibition-page){ background:#000; }
+}
+
+/* Header: same as the Books page (style.css) */
+body.exhibition-page header{
+  position:absolute;
+  height:auto;
+  padding:15px 200px;
+  background:transparent;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  border-bottom:none;
+}
+body.exhibition-page header .brand{
+  font-size:1.5em;
+  font-weight:700;
+  letter-spacing:normal;
+}
+body.exhibition-page header .brand::after{ content:none; }
+body.exhibition-page header .navigation .navigation-items a{
+  font-size:1em;
+  font-weight:500;
+  letter-spacing:normal;
+  text-transform:none;
+  color:var(--ex-fg);
+  margin-left:20px;
+  padding:0;
+}
+body.exhibition-page header .navigation .navigation-items a::before{
+  background:var(--ex-fg);
+  height:3px;
+}
+@media (max-width:1040px){
+  body.exhibition-page header{ padding:15px 20px; }
+  body.exhibition-page header .navigation .navigation-items a{
+    font-size:clamp(1.45rem,6.5vw,2rem);
+    font-weight:300;
+    letter-spacing:.5px;
+    margin:0;
+    padding:6px 24px;
+  }
+}
+
+/* No rail or progress bar on the Books page */
+body.exhibition-page .rail,
+body.exhibition-page .progress{ display:none; }
+
+/* Type: Books page sizes — title clamp(1.15rem,3vw,1.6rem),
+   intro/body clamp(.95rem,2.4vw,1.15rem), labels 13px/.14em,
+   bars and footer 1rem/.08em. All weight 300, letter-spacing .04em. */
+body.exhibition-page .wrap{ max-width:980px; padding:0 20px; }
+body.exhibition-page .kicker,
+body.exhibition-page .hero-meta,
+body.exhibition-page .label .no,
+body.exhibition-page .label .meta,
+body.exhibition-page .closing .end-mark,
+body.exhibition-page .overlay figcaption span{
+  font-size:13px;
+  font-weight:300;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ex-fg);
+}
+body.exhibition-page .hero h1,
+body.exhibition-page .thesis .chapter-title,
+body.exhibition-page .chapter .chapter-title,
+body.exhibition-page .film .special-movie-content h2,
+body.exhibition-page .label h3{
+  font-family:"Poppins", "Noto Sans JP", sans-serif;
+  font-size:clamp(1.15rem,3vw,1.6rem);
+  font-weight:300;
+  letter-spacing:.04em;
+  line-height:1.5;
+  text-transform:none;
+  white-space:normal;
+  color:var(--ex-fg);
+}
+body.exhibition-page .thesis-body p,
+body.exhibition-page .chapter .body,
+body.exhibition-page .overlay figcaption{
+  font-family:"Poppins", "Noto Sans JP", sans-serif;
+  font-size:clamp(.95rem,2.4vw,1.15rem);
+  font-weight:300;
+  letter-spacing:.04em;
+  line-height:1.5;
+  color:var(--ex-fg);
+}
+body.exhibition-page .hero-ja{
+  font-family:"Poppins", "Noto Sans JP", sans-serif;
+  font-size:clamp(.95rem,2.4vw,1.15rem);
+  font-weight:300;
+  letter-spacing:.04em;
+  color:var(--ex-fg);
+  mix-blend-mode:normal;
+}
+body.exhibition-page .chapter .big-no,
+body.exhibition-page .film .ghost{ display:none; }
+body.exhibition-page .chapter .rule{ background:var(--ex-line); }
+body.exhibition-page ::selection{ background:#000; color:#fff; }
+@media (prefers-color-scheme: dark){
+  body.exhibition-page ::selection{ background:#fff; color:#000; }
+}
+
+/* Hero: centred and quiet, like the Books page opening */
+body.exhibition-page .hero{
+  min-height:0;
+  align-items:center;
+  text-align:center;
+  padding:120px 20px 60px;
+}
+body.exhibition-page .hero-img{
+  position:static;
+  width:100%;
+  max-width:560px;
+  margin:0 auto 28px;
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+body.exhibition-page .hero-img img{ height:auto; }
+body.exhibition-page .hero-shade{ display:none; }
+body.exhibition-page .hero-inner{ padding-bottom:0; }
+body.exhibition-page .hero-top{
+  justify-content:center;
+  align-items:center;
+  margin-bottom:28px;
+}
+body.exhibition-page .hero-meta{
+  justify-content:center;
+  border-top:none;
+  margin-top:28px;
+  padding-top:0;
+}
+body.exhibition-page .hero-meta .enter{
+  margin-left:0;
+  font-weight:300;
+  letter-spacing:.14em;
+}
+body.exhibition-page .hero-meta .enter .arr{
+  font-family:"Poppins", sans-serif;
+  font-size:13px;
+  font-style:normal;
+  color:var(--ex-fg);
+}
+
+/* Works: plain frames, no mat or shadow */
+body.exhibition-page .frame{
+  background:transparent;
+  border:1px solid var(--ex-line);
+  box-shadow:none;
+}
+@media (max-width:640px){
+  body.exhibition-page .frame{ box-shadow:none; }
+}
+body.exhibition-page .play-circle{
+  width:48px; height:48px;
+  border:1px solid var(--ex-line);
+  background:transparent;
+  backdrop-filter:none;
+  color:var(--ex-fg);
+  font-size:13px;
+  letter-spacing:.14em;
+}
+body.exhibition-page .slider-ui .count{
+  font-family:"Poppins", sans-serif;
+  font-style:normal;
+  font-size:1rem;
+  font-weight:300;
+  letter-spacing:.08em;
+}
+body.exhibition-page .sbtn{
+  width:48px; height:48px;
+  border:1px solid var(--ex-line);
+  font-size:1.7rem;
+  font-weight:300;
+}
+body.exhibition-page .slider-ui .track i{ background:var(--ex-fg); }
+body.exhibition-page .film .play-big{
+  width:48px; height:48px;
+  border:1px solid var(--ex-line);
+  font-size:1.7rem;
+  font-weight:300;
+}
+body.exhibition-page .film .play-big small{
+  font-size:13px;
+  letter-spacing:.14em;
+}
+body.exhibition-page .site-footer{
+  font-size:1rem;
+  font-weight:300;
+  letter-spacing:.08em;
+  color:var(--ex-fg);
+  border-top:1px solid var(--ex-line);
+  background:transparent;
+}
+body.exhibition-page .overlay figcaption{ color:#fff; }
+html:has(body.exhibition-page),
+body.exhibition-page{
+  height:auto;
+  width:auto;
+  background-image:none;
+}
