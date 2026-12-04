@@ -111,6 +111,7 @@
     'Baby, close your eyes · Evan Butler': 'ベイビー、目を閉じて · エヴァン・バトラー',
     'The Model · Evan Butler': '麗人 · エヴァン・バトラー',
     'Gangster · Evan Butler': '身請け · エヴァン・バトラー',
+    'Starvation · Evan Butler': 'Starvation · エヴァン・バトラー',
     'Pierrot · Evan Butler': 'Pierrot · エヴァン・バトラー'
   };
 
