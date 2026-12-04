@@ -78,6 +78,18 @@
     pointer-events: none;
 }
 
+/* Physical book render (spine, top pages and shadow are in the
+   image itself): no CSS spine strip, page edge or box shadow. */
+.book-cover-physical img{
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.book-cover-physical::before,
+.book-cover-physical::after{
+    display: none;
+}
+
 /* Tapping a cover lifts it off the shelf, like picking up a book. */
 .book-cover-link{
     display: block;
@@ -92,6 +104,10 @@
     }
     .book-cover-link:hover .book-cover img{
         box-shadow: 0 30px 56px rgba(0, 0, 0, .34), 0 10px 18px rgba(0, 0, 0, .20);
+    }
+
+    .book-cover-link:hover .book-cover-physical img{
+        box-shadow: none;
     }
 }
 
