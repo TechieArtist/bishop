@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
 <link rel="stylesheet" href="css/menu.css?v=3">
 <link rel="stylesheet" href="css/volume.css?v=6">
-<link rel="stylesheet" href="css/books.css?v=7">
+<link rel="stylesheet" href="css/books.css?v=9">
 </head>
 
 <body class="volume-page page-volume3">
@@ -51,7 +51,8 @@
   </figure>
   </a>
 
-  <p class="book-status"><span class="status-pill status-soon" id="statusModelEn">Coming soon</span><span class="status-pill status-soon" id="statusModelJa" hidden>近日公開</span></p>
+  <p class="book-status"><span class="status-pill status-out" id="statusModelEn">In progress</span><span class="status-pill status-out" id="statusModelJa" hidden>執筆中</span></p>
+  <p class="book-read-wrap"><a class="book-read" id="readLink" href="the-model-reader.html" data-en-href="the-model-reader.html">Read →</a></p>
 
   <section class="story" id="modelStory">
     <p class="story-label" id="modelLabelEn">Novelette</p>
@@ -130,6 +131,7 @@ document.querySelectorAll('a[href]').forEach(link => {
   var labelJa = document.getElementById('modelLabelJa');
   var statusEn = document.getElementById('statusModelEn');
   var statusJa = document.getElementById('statusModelJa');
+  var readLink = document.getElementById('readLink');
   function show(lang) {
     var isJa = lang === 'ja';
     if (en) en.hidden = isJa;
@@ -138,6 +140,7 @@ document.querySelectorAll('a[href]').forEach(link => {
     if (labelJa) labelJa.hidden = !isJa;
     if (statusEn) statusEn.hidden = isJa;
     if (statusJa) statusJa.hidden = !isJa;
+    if (readLink) { readLink.href = isJa ? 'the-model-reader.html' : readLink.getAttribute('data-en-href'); readLink.textContent = isJa ? '読む（英語）→' : 'Read →'; }
   }
   show(document.documentElement.lang || 'en');
   if (window.MutationObserver) {

@@ -7,7 +7,7 @@
 <meta name="description" content="Baby, close your eyes — a short story by Evan Butler.">
 <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
-<link rel="stylesheet" href="css/reader.css?v=6">
+<link rel="stylesheet" href="css/reader.css?v=7">
 </head>
 <body>
 <div class="page-transition" id="pageTransition"></div>
@@ -128,6 +128,7 @@
     <section class="reader-page is-fin" data-label="FIN">
         <p class="fin-word">Fin</p>
         <img src="assets/images/Volume2Cardinal.jpg" alt="Cardinal — Fin">
+        <a class="reader-next" href="the-model-reader.html"><img src="assets/images/TheModelCover.jpg" alt=""><span>Next: The Model →</span></a>
         <p class="reader-count-line">6 / 6</p>
     </section>
 </main>
@@ -262,6 +263,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
     function show(i){
         index = Math.max(0, Math.min(total - 1, i));
+        store('baby-reader-position', index);
         /* Marks the current page for the scroll-mode pinned markers. */
         pages.forEach(function(p, j){ p.classList.toggle('is-current', j === index); });
         if (settings.mode !== 'scroll') {
@@ -436,7 +438,8 @@ document.addEventListener('DOMContentLoaded', function(){
 
     applySettings();
     buildContents();
-    show(0);
+    var savedPos = read('baby-reader-position', 0);
+    show(typeof savedPos === 'number' ? savedPos : 0);
 })();
 </script>
 </body>

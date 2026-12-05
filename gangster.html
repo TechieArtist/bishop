@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
 <link rel="stylesheet" href="css/menu.css?v=3">
 <link rel="stylesheet" href="css/volume.css?v=6">
-<link rel="stylesheet" href="css/books.css?v=7">
+<link rel="stylesheet" href="css/books.css?v=9">
 </head>
 
 <body class="volume-page page-gangster">
@@ -49,7 +49,8 @@
   </figure>
   </a>
 
-  <p class="book-status"><span class="status-pill status-soon" id="statusGangsterEn">Coming soon</span><span class="status-pill status-soon" id="statusGangsterJa" hidden>近日公開</span></p>
+  <p class="book-status"><span class="status-pill status-out" id="statusGangsterEn">In progress</span><span class="status-pill status-out" id="statusGangsterJa" hidden>執筆中</span></p>
+  <p class="book-read-wrap"><a class="book-read" id="readLink" href="gangster-reader.html" data-en-href="gangster-reader.html">Read →</a></p>
 
   <section class="story" id="gangsterStory">
     <h2 class="story-title">Gangster</h2>
@@ -124,12 +125,14 @@ document.querySelectorAll('a[href]').forEach(link => {
   var ja = document.getElementById('gangsterJa');
   var statusEn = document.getElementById('statusGangsterEn');
   var statusJa = document.getElementById('statusGangsterJa');
+  var readLink = document.getElementById('readLink');
   function show(lang) {
     var isJa = lang === 'ja';
     if (en) en.hidden = isJa;
     if (ja) ja.hidden = !isJa;
     if (statusEn) statusEn.hidden = isJa;
     if (statusJa) statusJa.hidden = !isJa;
+    if (readLink) { readLink.href = isJa ? 'gangster-reader.html' : readLink.getAttribute('data-en-href'); readLink.textContent = isJa ? '読む（英語）→' : 'Read →'; }
   }
   show(document.documentElement.lang || 'en');
   if (window.MutationObserver) {

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
 <link rel="stylesheet" href="css/menu.css?v=3">
 <link rel="stylesheet" href="css/volume.css?v=12">
-<link rel="stylesheet" href="css/books.css?v=7">
+<link rel="stylesheet" href="css/books.css?v=9">
 </head>
 
 <body class="volume-page page-volume2">
@@ -52,6 +52,7 @@
   </a>
 
   <p class="book-status"><span class="status-pill status-out" id="statusBabyEn">Out now</span><span class="status-pill status-out" id="statusBabyJa" hidden>公開中</span></p>
+  <p class="book-read-wrap"><a class="book-read" id="readLink" href="baby-close-your-eyes.html" data-en-href="baby-close-your-eyes.html">Read →</a></p>
 
   <section class="story" id="story">
     <p class="story-label">Short Story — 読み切り</p>
@@ -127,6 +128,7 @@ document.querySelectorAll('a[href]').forEach(link => {
   var ja = document.getElementById('storyJa');
   var statusEn = document.getElementById('statusBabyEn');
   var statusJa = document.getElementById('statusBabyJa');
+  var readLink = document.getElementById('readLink');
   var coverLink = document.getElementById('babyCoverLink');
   function show(lang) {
     var isJa = lang === 'ja';
@@ -134,6 +136,7 @@ document.querySelectorAll('a[href]').forEach(link => {
     if (ja) ja.hidden = !isJa;
     if (statusEn) statusEn.hidden = isJa;
     if (statusJa) statusJa.hidden = !isJa;
+    if (readLink) { readLink.href = isJa ? 'baby-close-your-eyes-ja.html' : readLink.getAttribute('data-en-href'); readLink.textContent = isJa ? '読む →' : 'Read →'; }
     if (coverLink) coverLink.href = isJa ? 'baby-close-your-eyes-ja.html' : 'baby-close-your-eyes.html';
   }
   show(document.documentElement.lang || 'en');

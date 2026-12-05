@@ -182,6 +182,17 @@ body.reader-sans .reader-poem-ja{font-family:-apple-system,'Helvetica Neue','Hir
     max-width:min(420px,86%);max-height:calc(100% - 190px);object-fit:contain;
 }
 
+/* Next book, on the last page: cover thumb and title, one tap on. */
+.reader-next{
+    display:flex;flex-direction:column;align-items:center;gap:12px;
+    margin:28px auto 64px;text-decoration:none;color:var(--page-text);
+    font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+}
+.reader-next img{height:130px;width:auto;object-fit:contain;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.reader-next:hover span{text-decoration:underline}
+.is-fin .reader-next{color:#fff;margin-bottom:56px}
+
 /* Floating pill bar: the only chrome while reading. Hidden by default,
    shown on a centre tap. */
 .reader-pill{

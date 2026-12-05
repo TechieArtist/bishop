@@ -7,7 +7,7 @@
 <meta name="description" content="Gangster — 身請け, by Evan Butler.">
 <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
-<link rel="stylesheet" href="css/reader.css?v=6">
+<link rel="stylesheet" href="css/reader.css?v=7">
 </head>
 <body class="reader-gangster">
 <div class="page-transition" id="pageTransition"></div>
@@ -86,6 +86,7 @@
             <p class="title-name">Coming soon</p>
             <p class="title-vol">Gangster · 身請け</p>
         </div>
+        <a class="reader-next" href="haiku-and-poems-reader.html"><img src="assets/images/HaikuAndPoemsCover.jpg" alt=""><span>Next: Haiku and Poems →</span></a>
         <p class="reader-count-line">5 / 5</p>
     </section>
 </main>
@@ -219,6 +220,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
     function show(i){
         index = Math.max(0, Math.min(total - 1, i));
+        store('gangster-reader-position', index);
         /* Marks the current page for the scroll-mode pinned markers. */
         pages.forEach(function(p, j){ p.classList.toggle('is-current', j === index); });
         if (settings.mode !== 'scroll') {
@@ -393,7 +395,8 @@ document.addEventListener('DOMContentLoaded', function(){
 
     applySettings();
     buildContents();
-    show(0);
+    var savedPos = read('gangster-reader-position', 0);
+    show(typeof savedPos === 'number' ? savedPos : 0);
 })();
 </script>
 </body>
