@@ -463,3 +463,8 @@ body{
     filter: invert(1);
   }
 }
+
+.author-block{display:flex;flex-direction:column;align-items:center;gap:6px;margin:44px auto 8px;text-decoration:none;color:inherit}
+.author-photo{width:84px;height:84px;object-fit:cover;border-radius:50%}
+.author-name{font-size:.95rem;letter-spacing:.18em;text-transform:uppercase}
+.author-line{font-size:.8rem;opacity:.65;letter-spacing:.06em}
