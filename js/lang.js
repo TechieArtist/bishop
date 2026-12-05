@@ -50,7 +50,7 @@
     { sel: '.cv-download', ja: ['略歴をダウンロード（PDF）'] },
 
     // ----- exhibition -----
-    { sel: '.exhibition-page .commentary-label', ja: ['オンライン展覧会 · エヴァン・バトラー · ニューヨーク'] },
+    { sel: '.exhibition-page .commentary-label', ja: ['Propitiation · オンライン展覧会 · 2026年 — アーカイブ'] },
     { sel: '.exhibition-page .chapter-tag', ja: ['はじめに', '第一章', '第二章', '第三章'] },
     { sel: '.exhibition-page .chapter-title', ja: ['新時代', 'インターネットの人々', '爆弾', '地獄'] },
     { sel: '.exhibition-page .chapter-body', ja: [
@@ -72,7 +72,7 @@
       'デジタルアート · 映像 · 2026',
       'デジタルアート · アニメーション · 2026',
       'デジタルアート · 2025',
-      '3Dアニメーション · ミクストメディア映像 · 2025 · 1:58',
+      '3Dアニメーション · ミクストメディア映像 · 2025',
       'AIアニメーション · 映像 · 2026',
       'AIアニメーション · 3Dアニメーション · クレヨン · 2026'
     ] },
