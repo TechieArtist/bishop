@@ -93,7 +93,7 @@
     </div>
 
     <div class="accompanying-book">
-      <a href="vermillion-art-book.html"><img src="assets/images/SelectedVermillionBook.jpg" alt="Vermillion, 2026 — Evan Butler"></a>
+      <a href="vermillion-art-book.html"><img src="assets/images/SelectedVermillionBook.png" alt="Vermillion, 2026 — Evan Butler"></a>
     </div>
   </section>
 
@@ -134,7 +134,7 @@
     </div>
 
     <div class="accompanying-book">
-      <a href="price-of-life-art-book.html"><img src="assets/images/SelectedPriceOfLifeBook.jpg" alt="The Price of Life, 2026 — Evan Butler"></a>
+      <a href="price-of-life-art-book.html"><img src="assets/images/SelectedPriceOfLifeBook.png" alt="The Price of Life, 2026 — Evan Butler"></a>
     </div>
   </section>
 
@@ -174,7 +174,7 @@
     </div>
 
     <div class="accompanying-book">
-      <a href="isometric-art-book.html"><img src="assets/images/SelectedIsometricBook.jpg" alt="Isometric Innards of Man, 2026 — Evan Butler"></a>
+      <a href="isometric-art-book.html"><img src="assets/images/SelectedIsometricBook.png" alt="Isometric Innards of Man, 2026 — Evan Butler"></a>
     </div>
   </section>
 
@@ -207,10 +207,7 @@
   </div>
 </footer>
 
-<div class="scroll-toggle" id="scrollToggle">
-  <img src="assets/images/Dashup.PNG" alt="Scroll down" class="scroll-icon" id="dashDown" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">
-  <img src="assets/images/Dashdown.PNG" alt="Scroll up" class="scroll-icon" id="dashUp" onclick="window.scrollTo({top:0, behavior:'smooth'})" style="display:none;">
-</div>
+
 
  
 
@@ -333,21 +330,6 @@ lazyVideos.forEach(video => {
 
   document.querySelectorAll('.artwork').forEach(work => {
     fadeObserver.observe(work);
-  });
-</script>
-
-<script>
-  const dashDown = document.getElementById('dashDown');
-  const dashUp = document.getElementById('dashUp');
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) {
-      dashDown.style.display = 'none';
-      dashUp.style.display = 'block';
-    } else {
-      dashDown.style.display = 'block';
-      dashUp.style.display = 'none';
-    }
   });
 </script>
 
