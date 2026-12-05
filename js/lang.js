@@ -3,7 +3,7 @@
     // ----- all pages -----
     { sel: '.navigation-items a', ja: ['ホーム', 'プロフィール', 'お問い合わせ', '展覧会', '主な作品', '本'] },
     { sel: 'header .brand', ja: ['エヴァン・バトラー'] },
-    { sel: '.nav-group-label', ja: ['アトリエ', '作品'] },
+    { sel: '.nav-group-label', ja: ['作品'] },
     { sel: '.site-footer p', ja: ['©2026 Evan Butler<br>ニューヨーク、ブルックリン<br><a href="mailto:bishopb429@gmail.com">bishopb429@gmail.com</a>'] },
 
     // ----- home -----
