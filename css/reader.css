@@ -79,6 +79,7 @@ img{display:block}
     height:100vh;height:100dvh;
     display:flex;flex-direction:column;
     background:var(--page-bg);overflow:hidden;
+    user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
 }
 .reader-page{display:none;flex:1;min-height:0;position:relative;background:var(--page-bg);color:var(--page-text)}
 .reader-page.is-active{display:flex;flex-direction:column}
@@ -242,19 +243,15 @@ body.reader-dark .copyright-link,body[data-theme="focus"] .copyright-link{color:
 .contents-link:hover{text-decoration:underline}
 body.reader-dark .contents-link,body[data-theme="focus"] .contents-link{color:#8ab4ff}
 
-/* Page-turn layer: cloned turning page clipped at the fold, its pale
-   back, and the shading that gathers along the fold. */
+/* Page curl layer: front of the sheet clipped at the diagonal fold,
+   its back reflected across the fold with mirrored faint content,
+   and gradient shading along the fold. */
 .turn-layer{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
-.turn-clone{position:absolute;inset:0;display:flex;flex-direction:column}
-.turn-shade{
-    position:absolute;top:0;bottom:0;width:72px;opacity:0;
-    background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.16));
-}
-.turn-back{
-    position:absolute;top:0;bottom:0;width:6px;
-    background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(0,0,0,.10) 70%,rgba(0,0,0,.20)),var(--page-bg);
-    box-shadow:16px 0 26px rgba(0,0,0,.20),-6px 0 16px rgba(0,0,0,.10);
-}
+.turn-clone,.turn-back-clone{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
+.turn-back-wrap{position:absolute;inset:0;opacity:0}
+.turn-back-clip{position:absolute;inset:0;background:var(--page-bg);overflow:hidden}
+.turn-back-clone{opacity:.42;transform-origin:0 0}
+.turn-shade{position:absolute;inset:0;opacity:0}
 
 /* Floating pill bar: the only chrome while reading. Hidden by default,
    shown on a centre tap. */

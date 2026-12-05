@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
-<link rel="stylesheet" href="css/reader.css?v=13">
+<link rel="stylesheet" href="css/reader.css?v=14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP&display=swap" rel="stylesheet">
@@ -484,75 +484,181 @@ document.addEventListener('DOMContentLoaded', function(){
         updateContentsActive();
     }
 
-    /* Apple Books-style page turn: the turning page is cloned over the
-       page beneath, clipped at a moving fold, with the pale back of the
-       sheet and its shadow travelling with the fold. Drag follows the
-       finger; taps and arrow keys animate the same turn. */
+    /* Apple Books-style page curl. The fold is the perpendicular
+       bisector of the segment from the grabbed corner to the drag
+       point, so it angles diagonally and follows the finger. The
+       front of the sheet is clipped to the spine side of the fold;
+       the folded corner region is reflected across the fold to form
+       the back of the sheet, showing the page's own content mirrored
+       and faint, as if seen through paper. Gradient shading gathers
+       along the fold on the front, the back, and the page beneath,
+       and the sheet casts a soft shadow. */
     var turnState = null;
-    function turnRender(p){
-        if (!turnState) return;
-        var W = panel.clientWidth;
-        var fold = turnState.dir > 0 ? W * (1 - p) : W * p;
-        var lift = Math.sin(Math.PI * Math.min(1, Math.max(0, p)));
-        turnState.clone.style.clipPath = 'inset(0 ' + Math.max(0, W - fold) + 'px 0 0)';
-        turnState.clone.style.filter = 'brightness(' + (1 - 0.05 * lift) + ')';
-        var backW = 6 + W * 0.085 * lift;
-        turnState.back.style.left = fold + 'px';
-        turnState.back.style.width = backW + 'px';
-        turnState.back.style.opacity = p <= 0 || p >= 1 ? '0' : '1';
-        turnState.shade.style.left = (fold - 72) + 'px';
-        turnState.shade.style.opacity = String(0.85 * lift);
-        turnState.progress = p;
+    function clipHalf(poly, mx, my, nx, ny, sign){
+        var out = [];
+        for (var i = 0; i < poly.length; i++) {
+            var a = poly[i], b = poly[(i + 1) % poly.length];
+            var da = sign * ((a.x - mx) * nx + (a.y - my) * ny);
+            var db = sign * ((b.x - mx) * nx + (b.y - my) * ny);
+            if (da >= -0.01) out.push(a);
+            if ((da >= -0.01) !== (db >= -0.01)) {
+                var t = da / (da - db);
+                out.push({x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t});
+            }
+        }
+        return out;
     }
-    function turnBegin(target){
+    function polyClip(poly){
+        if (!poly.length) return 'polygon(0 0,0 0,0 0)';
+        return 'polygon(' + poly.map(function(p){
+            return p.x.toFixed(1) + 'px ' + p.y.toFixed(1) + 'px';
+        }).join(',') + ')';
+    }
+    function foldGradient(W, H, mx, my, dx, dy, stops){
+        var len = Math.abs(W * dx) + Math.abs(H * dy);
+        var sx = W / 2 - dx * len / 2, sy = H / 2 - dy * len / 2;
+        var s = (mx - sx) * dx + (my - sy) * dy;
+        var ang = Math.atan2(dx, -dy) * 180 / Math.PI;
+        return 'linear-gradient(' + ang.toFixed(1) + 'deg,' + stops.map(function(st){
+            return st[1] + ' ' + (s + st[0]).toFixed(1) + 'px';
+        }).join(',') + ')';
+    }
+    function turnRender(){
+        if (!turnState) return;
+        var t = turnState, W = panel.clientWidth, H = panel.clientHeight;
+        var C = t.corner, P = t.point;
+        var nx = P.x - C.x, ny = P.y - C.y;
+        var len = Math.sqrt(nx * nx + ny * ny);
+        var prog = t.dir > 0 ? (W - P.x) / (2 * W) : (P.x + W) / (2 * W);
+        t.progress = Math.min(1, Math.max(0, prog));
+        if (len < 1.5) {
+            t.clone.style.clipPath = 'none';
+            t.backWrap.style.opacity = '0';
+            t.shadeUnder.style.opacity = '0';
+            t.shadeFront.style.opacity = '0';
+            return;
+        }
+        var mx = (C.x + P.x) / 2, my = (C.y + P.y) / 2;
+        var ux = -ny / len, uy = nx / len;      /* fold direction */
+        var hx = nx / len, hy = ny / len;       /* toward drag point */
+        var rect = [{x:0,y:0},{x:W,y:0},{x:W,y:H},{x:0,y:H}];
+        var front = clipHalf(rect, mx, my, nx, ny, 1);
+        var folded = clipHalf(rect, mx, my, nx, ny, -1);
+        var back = folded.map(function(p){
+            var d = (p.x - mx) * hx + (p.y - my) * hy;
+            return {x: p.x - 2 * d * hx, y: p.y - 2 * d * hy};
+        });
+        var lift = Math.sin(Math.PI * t.progress);
+        t.clone.style.clipPath = polyClip(front);
+        t.clone.style.filter = 'brightness(' + (1 - 0.04 * lift).toFixed(3) + ')';
+        /* Back of the sheet: reflection across the fold line */
+        var a = 2 * ux * ux - 1, b = 2 * ux * uy, d2 = 2 * uy * uy - 1;
+        var e = mx - (a * mx + b * my), f = my - (b * mx + d2 * my);
+        t.backClone.style.transform = 'matrix(' + a.toFixed(4) + ',' + b.toFixed(4) + ',' +
+            b.toFixed(4) + ',' + d2.toFixed(4) + ',' + e.toFixed(1) + ',' + f.toFixed(1) + ')';
+        t.backClip.style.clipPath = polyClip(back);
+        t.backWrap.style.opacity = '1';
+        t.backWrap.style.filter = 'drop-shadow(' + (-hx * 12).toFixed(1) + 'px ' +
+            (6 - hy * 6).toFixed(1) + 'px 18px rgba(0,0,0,' + (0.20 * lift).toFixed(3) + '))';
+        /* Shading: on the page beneath (exposed side), on the front
+           near the fold, and across the back of the sheet. */
+        t.shadeUnder.style.opacity = '1';
+        t.shadeUnder.style.background = foldGradient(W, H, mx, my, -hx, -hy, [
+            [-2, 'rgba(0,0,0,0)'], [0, 'rgba(0,0,0,' + (0.22 * lift).toFixed(3) + ')'],
+            [46, 'rgba(0,0,0,' + (0.10 * lift).toFixed(3) + ')'], [120, 'rgba(0,0,0,0)']]);
+        t.shadeFront.style.opacity = '1';
+        t.shadeFront.style.clipPath = polyClip(front);
+        t.shadeFront.style.background = foldGradient(W, H, mx, my, hx, hy, [
+            [0, 'rgba(0,0,0,' + (0.16 * lift).toFixed(3) + ')'],
+            [34, 'rgba(0,0,0,' + (0.05 * lift).toFixed(3) + ')'], [84, 'rgba(0,0,0,0)']]);
+        t.shadeBack.style.clipPath = polyClip(back);
+        t.shadeBack.style.background = foldGradient(W, H, mx, my, hx, hy, [
+            [0, 'rgba(0,0,0,' + (0.20 * lift).toFixed(3) + ')'],
+            [60, 'rgba(0,0,0,' + (0.04 * lift).toFixed(3) + ')'],
+            [150, 'rgba(255,255,255,' + (0.04 * lift).toFixed(3) + ')'],
+            [260, 'rgba(0,0,0,' + (0.06 * lift).toFixed(3) + ')']]);
+    }
+    function turnClone(page, cls){
+        var c = page.cloneNode(true);
+        c.classList.add('is-active', cls);
+        c.removeAttribute('id');
+        c.querySelectorAll('[id]').forEach(function(n){ n.removeAttribute('id'); });
+        return c;
+    }
+    function turnBegin(target, cornerY){
         var dir = target > index ? 1 : -1;
         var turning = dir > 0 ? pages[index] : pages[target];
-        var clone = turning.cloneNode(true);
-        clone.classList.add('is-active','turn-clone');
-        clone.removeAttribute('id');
-        clone.querySelectorAll('[id]').forEach(function(n){ n.removeAttribute('id'); });
+        var W = panel.clientWidth, H = panel.clientHeight;
+        var cy = (typeof cornerY === 'number' && cornerY < H / 3) ? 0 : H;
+        var clone = turnClone(turning, 'turn-clone');
+        var backClone = turnClone(turning, 'turn-back-clone');
         var layer = document.createElement('div'); layer.className = 'turn-layer';
-        var shade = document.createElement('div'); shade.className = 'turn-shade';
-        var back = document.createElement('div'); back.className = 'turn-back';
-        layer.appendChild(clone); layer.appendChild(shade); layer.appendChild(back);
+        var shadeUnder = document.createElement('div'); shadeUnder.className = 'turn-shade';
+        var shadeFront = document.createElement('div'); shadeFront.className = 'turn-shade';
+        var backWrap = document.createElement('div'); backWrap.className = 'turn-back-wrap';
+        var backClip = document.createElement('div'); backClip.className = 'turn-back-clip';
+        var shadeBack = document.createElement('div'); shadeBack.className = 'turn-shade';
+        backClip.appendChild(backClone);
+        backWrap.appendChild(backClip);
+        layer.appendChild(shadeUnder); layer.appendChild(clone);
+        layer.appendChild(shadeFront); layer.appendChild(backWrap);
+        layer.appendChild(shadeBack);
         panel.appendChild(layer);
         clone.scrollTop = turning.scrollTop;
-        turnState = {target: target, dir: dir, layer: layer, clone: clone,
-                     shade: shade, back: back, progress: 0, animating: false};
+        backClone.scrollTop = turning.scrollTop;
+        turnState = {target: target, from: index, dir: dir, layer: layer, clone: clone,
+                     backClone: backClone, backWrap: backWrap, backClip: backClip,
+                     shadeUnder: shadeUnder, shadeFront: shadeFront, shadeBack: shadeBack,
+                     corner: {x: W, y: cy},
+                     point: {x: dir > 0 ? W : -W, y: cy},
+                     progress: 0, animating: false};
         if (dir > 0) show(target);
-        turnRender(0);
+        turnRender();
         return turnState;
     }
     function turnFinish(commit){
         if (!turnState) return;
         var t = turnState; turnState = null;
         if (commit && t.dir < 0) show(t.target);
+        if (!commit && t.dir > 0) show(t.from);
         t.layer.remove();
     }
-    function turnAnimate(to, done){
+    function turnAnimate(commit, velocity, done){
         if (!turnState) return;
-        var from = turnState.progress, start = null, dur = 520 * Math.abs(to - from) + 60;
-        turnState.animating = true;
+        var t = turnState, W = panel.clientWidth;
+        var fromX = t.point.x, fromY = t.point.y;
+        var endX = commit ? (t.dir > 0 ? -W : W) : (t.dir > 0 ? W : -W);
+        var endY = t.corner.y;
+        var dist = Math.abs(endX - fromX);
+        var dur = velocity > 0.05 ? dist / velocity : 200 + 460 * dist / (2 * W);
+        dur = Math.max(240, Math.min(640, dur));
+        var flick = velocity > 0.65;
+        var start = null;
+        t.animating = true;
         function step(ts){
             if (!turnState) return;
             if (!start) start = ts;
             var k = Math.min(1, (ts - start) / dur);
-            var e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
-            turnRender(from + (to - from) * e);
+            var e = flick ? 1 - Math.pow(1 - k, 4)
+                          : (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+            t.point.x = fromX + (endX - fromX) * e;
+            t.point.y = fromY + (endY - fromY) * e -
+                Math.sin(Math.PI * e) * (t.corner.y === 0 ? -26 : 26) * (commit ? 1 : 0.4);
+            turnRender();
             if (k < 1) requestAnimationFrame(step);
-            else { turnState.animating = false; if (done) done(); }
+            else { t.animating = false; if (done) done(); }
         }
         requestAnimationFrame(step);
     }
-    function turnTo(target){
+    function turnTo(target, cornerY){
         target = Math.max(0, Math.min(total - 1, target));
         if (target === index || settings.mode === 'scroll' || turnState ||
             window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             if (!turnState) show(target);
             return;
         }
-        turnBegin(target);
-        turnAnimate(1, function(){ turnFinish(true); });
+        turnBegin(target, cornerY);
+        turnAnimate(true, 0, function(){ turnFinish(true); });
     }
 
     function updateBookmarkBtn(){
@@ -678,39 +784,81 @@ document.addEventListener('DOMContentLoaded', function(){
     });
 
     var startX = 0, startY = 0, swiped = false, downX = 0, downY = 0;
-    panel.addEventListener('touchstart', function(e){
-        var t = e.changedTouches[0]; startX = t.clientX; startY = t.clientY; swiped = false;
-    }, {passive: true});
-    var dragTurn = false;
-    panel.addEventListener('touchmove', function(e){
-        if (settings.mode === 'scroll' || anySheetOpen()) return;
-        var t = e.changedTouches[0];
-        var dx = t.clientX - startX, dy = t.clientY - startY;
+    var dragTurn = false, dragSamples = [];
+    function dragStart(x, y){
+        startX = x; startY = y; swiped = false; dragSamples = [{x: x, t: performance.now()}];
+    }
+    function dragMove(x, y){
+        if (settings.mode === 'scroll' || anySheetOpen()) return false;
+        var dx = x - startX, dy = y - startY;
         if (!dragTurn) {
-            if (Math.abs(dx) < 14 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+            if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 0.55) return false;
             var target = dx < 0 ? index + 1 : index - 1;
-            if (target < 0 || target > total - 1 || turnState) return;
+            if (target < 0 || target > total - 1 || turnState) return false;
+            var r = panel.getBoundingClientRect();
             dragTurn = true; swiped = true; hidePill();
-            turnBegin(target);
+            turnBegin(target, startY - r.top);
         }
-        e.preventDefault();
-        turnRender(Math.min(1, Math.abs(dx) / panel.clientWidth));
-    }, {passive: false});
-    panel.addEventListener('touchend', function(e){
-        var t = e.changedTouches[0];
-        var dx = t.clientX - startX, dy = t.clientY - startY;
+        var W = panel.clientWidth, H = panel.clientHeight, t = turnState;
+        if (t.dir > 0) t.point.x = Math.max(-W, Math.min(W, W + dx));
+        else t.point.x = Math.max(-W, Math.min(W, -W + dx * 2));
+        t.point.y = Math.max(-H * 0.15, Math.min(H * 1.15, t.corner.y + dy * 0.9));
+        turnRender();
+        dragSamples.push({x: x, t: performance.now()});
+        while (dragSamples.length > 2 && performance.now() - dragSamples[0].t > 110) dragSamples.shift();
+        return true;
+    }
+    function dragEnd(x, y){
+        var dx = x - startX, dy = y - startY;
         if (dragTurn) {
             dragTurn = false;
-            var commit = turnState && turnState.progress > 0.32;
-            turnAnimate(commit ? 1 : 0, function(){ turnFinish(commit); });
-            return;
+            var now = performance.now(), vx = 0;
+            var s0 = dragSamples[0];
+            var sN = dragSamples[dragSamples.length - 1];
+            if (s0 && sN && now - sN.t < 90 && now > s0.t) vx = (x - s0.x) / (now - s0.t);
+            var toward = turnState.dir > 0 ? -vx : vx;
+            var commit = toward > 0.65 ||
+                (toward > -0.65 && Math.abs(dx) / panel.clientWidth > 0.30);
+            turnAnimate(commit, Math.abs(vx), function(){ turnFinish(commit); });
+            return true;
         }
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
             swiped = true;
-            if (settings.mode !== 'scroll') { if (dx < 0) turnTo(index + 1); else turnTo(index - 1); hidePill(); }
+            if (settings.mode !== 'scroll') {
+                var r = panel.getBoundingClientRect();
+                turnTo(dx < 0 ? index + 1 : index - 1, startY - r.top);
+                hidePill();
+            }
+            return true;
         }
+        return false;
+    }
+    panel.addEventListener('touchstart', function(e){
+        var t = e.changedTouches[0]; dragStart(t.clientX, t.clientY);
     }, {passive: true});
-    panel.addEventListener('mousedown', function(e){ downX = e.clientX; downY = e.clientY; });
+    panel.addEventListener('touchmove', function(e){
+        var t = e.changedTouches[0];
+        if (dragMove(t.clientX, t.clientY)) e.preventDefault();
+    }, {passive: false});
+    panel.addEventListener('touchend', function(e){
+        var t = e.changedTouches[0]; dragEnd(t.clientX, t.clientY);
+    }, {passive: true});
+    panel.addEventListener('touchcancel', function(){
+        if (dragTurn) { dragTurn = false; turnAnimate(false, 0, function(){ turnFinish(false); }); }
+    }, {passive: true});
+    var mouseDown = false;
+    panel.addEventListener('mousedown', function(e){
+        downX = e.clientX; downY = e.clientY; mouseDown = true;
+        dragStart(e.clientX, e.clientY);
+    });
+    document.addEventListener('mousemove', function(e){
+        if (mouseDown && dragMove(e.clientX, e.clientY)) e.preventDefault();
+    });
+    document.addEventListener('mouseup', function(e){
+        if (!mouseDown) return;
+        mouseDown = false;
+        if (dragTurn) dragEnd(e.clientX, e.clientY);
+    });
     panel.addEventListener('click', function(e){
         if (swiped) { swiped = false; return; }
         if (Math.abs(e.clientX - downX) > 8 || Math.abs(e.clientY - downY) > 8) return;
@@ -718,8 +866,8 @@ document.addEventListener('DOMContentLoaded', function(){
         var r = panel.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width;
         if (settings.mode === 'scroll') { togglePill(); return; }
-        if (x < 0.15) { turnTo(index - 1); hidePill(); }
-        else if (x > 0.85) { turnTo(index + 1); hidePill(); }
+        if (x < 0.15) { turnTo(index - 1, e.clientY - r.top); hidePill(); }
+        else if (x > 0.85) { turnTo(index + 1, e.clientY - r.top); hidePill(); }
         else togglePill();
     });
     document.addEventListener('keydown', function(e){
