@@ -205,6 +205,17 @@ body.reader-sans .reader-poem-ja{font-family:-apple-system,'Helvetica Neue','Hir
 .reader-next:hover span{text-decoration:underline}
 .is-fin .reader-next{color:#fff;margin-bottom:56px}
 
+/* Titles-by page after the cover, Apple Books style. */
+.reader-page.is-titles{background:var(--page-bg);overflow-y:auto;padding:140px 24px 64px}
+.titles-col{width:100%;max-width:var(--prose-max);margin:0 auto;text-align:center}
+.titles-heading{
+    font-size:19px;font-weight:700;letter-spacing:.14em;color:var(--muted);
+    margin:0 0 40px;
+}
+.titles-item{font-size:20px;line-height:1.5;margin:0 0 14px}
+.titles-item a{color:inherit;text-decoration:none}
+.titles-item a:hover{text-decoration:underline}
+
 /* Copyright page, Apple Books style: centred colophon. */
 .reader-page.is-copyright{background:var(--page-bg);overflow-y:auto;padding:96px 24px 64px}
 .copyright-col{width:100%;max-width:var(--prose-max);margin:0 auto;text-align:center}
