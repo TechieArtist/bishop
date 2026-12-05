@@ -7,7 +7,7 @@
 <meta name="description" content="Baby, close your eyes — a short story by Evan Butler.">
 <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
-<link rel="stylesheet" href="css/reader.css?v=9">
+<link rel="stylesheet" href="css/reader.css?v=11">
 </head>
 <body>
 <div class="page-transition" id="pageTransition"></div>
@@ -30,8 +30,34 @@
             <p>Published November 2026</p>
             <p>Revised November 2026</p>
         </div>
-        <p class="reader-count-line">2 / 6</p>
+        <p class="reader-count-line">2 / 8</p>
     </section>
+    <section class="reader-page is-copyright" data-label="Copyright">
+        <div class="copyright-col">
+            <p class="copyright-imprint">EVAN BUTLER</p>
+            <p><a class="copyright-link" href="https://evanatelier.com">evanatelier.com</a></p>
+            <p>Copyright © 2026 Evan Butler</p>
+            <p>All rights reserved. No part of this book may be reproduced or distributed in any form without permission from the author.</p>
+            <p>Cover design by Evan Butler</p>
+            <p>This is a work of fiction. Names, characters, places, and incidents are the product of the author’s imagination or are used fictitiously.</p>
+        </div>
+        <p class="reader-left">5 pages left</p>
+        <p class="reader-count-line">3 / 8</p>
+    </section>
+    <section class="reader-page is-contents" data-label="Contents">
+        <div class="contents-col">
+            <h2 class="contents-heading">CONTENTS</h2>
+            <button class="contents-link is-front" type="button" data-jump="1">Title Page</button>
+            <button class="contents-link is-front" type="button" data-jump="2">Copyright</button>
+            <button class="contents-link" type="button" data-jump="4">PAGE 1</button>
+            <button class="contents-link" type="button" data-jump="5">PAGE 2</button>
+            <button class="contents-link" type="button" data-jump="6">PAGE 3</button>
+            <button class="contents-link" type="button" data-jump="7">FIN</button>
+        </div>
+        <p class="reader-left">4 pages left</p>
+        <p class="reader-count-line">4 / 8</p>
+    </section>
+
 
     <section class="reader-page is-prose" data-label="PAGE 1">
         <p class="reader-left">3 pages left</p>
@@ -55,7 +81,7 @@
                 <p>I watch him as he slowly eats and see his faint smile.</p>
             </div>
         </div>
-        <p class="reader-count-line">3 / 6</p>
+        <p class="reader-count-line">5 / 8</p>
     </section>
 
     <section class="reader-page is-prose" data-label="PAGE 2">
@@ -96,7 +122,7 @@
                 <p>After hearing those words it is as if I am cattle and he has branded those words onto my brain.</p>
             </div>
         </div>
-        <p class="reader-count-line">4 / 6</p>
+        <p class="reader-count-line">6 / 8</p>
     </section>
 
     <section class="reader-page is-prose" data-label="PAGE 3">
@@ -122,14 +148,14 @@
                 <p>I understand.</p>
             </div>
         </div>
-        <p class="reader-count-line">5 / 6</p>
+        <p class="reader-count-line">7 / 8</p>
     </section>
 
     <section class="reader-page is-fin" data-label="FIN">
         <p class="fin-word">Fin</p>
         <img src="assets/images/Volume2Cardinal.jpg" alt="Cardinal — Fin">
         <a class="reader-next" href="the-model-reader.html"><img src="assets/images/TheModelCover.jpg" alt=""><span>Next: The Model →</span></a>
-        <p class="reader-count-line">6 / 6</p>
+        <p class="reader-count-line">8 / 8</p>
     </section>
 </main>
 
@@ -423,6 +449,9 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     function anySheetOpen(){ return contentsSheet.classList.contains('is-visible') || themesSheet.classList.contains('is-visible'); }
 
+    document.querySelectorAll('.contents-link').forEach(function(btn){
+        btn.addEventListener('click', function(e){ e.stopPropagation(); jumpTo(parseInt(btn.getAttribute('data-jump'), 10)); hidePill(); });
+    });
     document.getElementById('pillContents').addEventListener('click', function(){ buildContents(); openSheet(contentsSheet); });
     document.getElementById('pillThemes').addEventListener('click', function(){ openSheet(themesSheet); });
     document.getElementById('pillClose').addEventListener('click', hidePill);

@@ -7,7 +7,7 @@
 <meta name="description" content="俳句と詩 — Evan Butlerの継続中の詩集。">
 <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
-<link rel="stylesheet" href="css/reader.css?v=9">
+<link rel="stylesheet" href="css/reader.css?v=11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP&display=swap" rel="stylesheet">
@@ -33,8 +33,31 @@
             <p>2026年12月刊行</p>
             <p>2026年12月改訂</p>
         </div>
-        <p class="reader-count-line">2 / 4</p>
+        <p class="reader-count-line">2 / 6</p>
     </section>
+    <section class="reader-page is-copyright" data-label="著作権">
+        <div class="copyright-col">
+            <p class="copyright-imprint">EVAN BUTLER</p>
+            <p><a class="copyright-link" href="https://evanatelier.com">evanatelier.com</a></p>
+            <p>Copyright © 2026 Evan Butler</p>
+            <p>無断転載・複製を禁じます。本書のいかなる部分も、著者の許可なく複製または配布することはできません。</p>
+            <p>カバーデザイン：Evan Butler</p>
+        </div>
+        <p class="reader-left">3 pages left</p>
+        <p class="reader-count-line">3 / 6</p>
+    </section>
+    <section class="reader-page is-contents" data-label="目次">
+        <div class="contents-col">
+            <h2 class="contents-heading">目次</h2>
+            <button class="contents-link is-front" type="button" data-jump="1">扉</button>
+            <button class="contents-link is-front" type="button" data-jump="2">著作権</button>
+            <button class="contents-link" type="button" data-jump="4">Hungry Gull</button>
+            <button class="contents-link" type="button" data-jump="5">継続中</button>
+        </div>
+        <p class="reader-left">2 pages left</p>
+        <p class="reader-count-line">4 / 6</p>
+    </section>
+
 
     <section class="reader-page is-poem" data-label="Hungry Gull">
         <p class="reader-left">残り1ページ</p>
@@ -42,7 +65,7 @@
             <p class="reader-poem-title">Hungry Gull</p>
             <p class="reader-poem reader-poem-ja" lang="ja">鴎なら<br>有頂天へと<br>七変化</p>
         </div>
-        <p class="reader-count-line">3 / 4</p>
+        <p class="reader-count-line">5 / 6</p>
     </section>
 
     <section class="reader-page is-title is-ongoing" data-label="継続中">
@@ -51,7 +74,7 @@
             <p class="title-vol">継続中の俳句と詩の詩集</p>
         </div>
         <a class="reader-next" href="baby-close-your-eyes-ja.html"><img src="assets/images/Volume2Cover.jpg" alt=""><span>次へ：ベイビー、目を閉じて →</span></a>
-        <p class="reader-count-line">4 / 4</p>
+        <p class="reader-count-line">6 / 6</p>
     </section>
 </main>
 
@@ -345,6 +368,9 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     function anySheetOpen(){ return contentsSheet.classList.contains('is-visible') || themesSheet.classList.contains('is-visible'); }
 
+    document.querySelectorAll('.contents-link').forEach(function(btn){
+        btn.addEventListener('click', function(e){ e.stopPropagation(); jumpTo(parseInt(btn.getAttribute('data-jump'), 10)); hidePill(); });
+    });
     document.getElementById('pillContents').addEventListener('click', function(){ buildContents(); openSheet(contentsSheet); });
     document.getElementById('pillThemes').addEventListener('click', function(){ openSheet(themesSheet); });
     document.getElementById('pillClose').addEventListener('click', hidePill);

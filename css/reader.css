@@ -205,6 +205,32 @@ body.reader-sans .reader-poem-ja{font-family:-apple-system,'Helvetica Neue','Hir
 .reader-next:hover span{text-decoration:underline}
 .is-fin .reader-next{color:#fff;margin-bottom:56px}
 
+/* Copyright page, Apple Books style: centred colophon. */
+.reader-page.is-copyright{background:var(--page-bg);overflow-y:auto;padding:96px 24px 64px}
+.copyright-col{width:100%;max-width:var(--prose-max);margin:0 auto;text-align:center}
+.copyright-col p{font-size:17px;line-height:1.55;margin:0 0 1.4em}
+.copyright-imprint{letter-spacing:.18em}
+.copyright-link{color:#0000cc;text-decoration:none}
+.copyright-link:hover{text-decoration:underline}
+body.reader-dark .copyright-link,body[data-theme="focus"] .copyright-link{color:#8ab4ff}
+
+/* Contents page, Apple Books style: grey heading, blue linked entries. */
+.reader-page.is-contents{background:var(--page-bg);overflow-y:auto;padding:96px 24px 64px}
+.contents-col{width:100%;max-width:var(--prose-max);margin:0 auto}
+.contents-heading{
+    text-align:center;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;
+    font-size:17px;font-weight:600;letter-spacing:.22em;color:var(--muted);
+    margin:0 0 44px;
+}
+.contents-link{
+    display:block;background:none;border:0;padding:3px 0;cursor:pointer;
+    font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.45;
+    color:#0000cc;text-align:left;
+}
+.contents-link.is-front{font-style:italic}
+.contents-link:hover{text-decoration:underline}
+body.reader-dark .contents-link,body[data-theme="focus"] .contents-link{color:#8ab4ff}
+
 /* Page-turn layer: cloned turning page clipped at the fold, its pale
    back, and the shading that gathers along the fold. */
 .turn-layer{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
