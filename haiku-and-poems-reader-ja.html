@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>俳句と詩 — Evan Butler</title>
 <meta name="description" content="俳句と詩 — Evan Butlerの継続中の詩集。">
+<meta property="og:type" content="book">
+<meta property="og:title" content="俳句と詩 — Evan Butler">
+<meta property="og:description" content="俳句と詩 — Evan Butlerの継続中の詩集。">
+<meta property="og:image" content="https://evanatelier.com/assets/images/HaikuAndPoemsCover.jpg">
+<meta property="og:url" content="https://evanatelier.com/haiku-and-poems-reader-ja.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
-<link rel="stylesheet" href="css/reader.css?v=12">
+<link rel="stylesheet" href="css/reader.css?v=13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP&display=swap" rel="stylesheet">
@@ -19,18 +25,6 @@
 
     <section class="reader-page is-cover is-active" data-label="Cover">
         <img src="assets/images/HaikuAndPoemsCover.jpg" alt="俳句と詩 — 表紙">
-    </section>
-    <section class="reader-page is-titles" data-label="作品一覧">
-        <div class="titles-col">
-            <h2 class="titles-heading">エヴァン・バトラーの作品</h2>
-            <p class="titles-item"><a href="volume2.html">ベイビー、目を閉じて</a></p>
-            <p class="titles-item"><a href="volume3.html">麗人</a></p>
-            <p class="titles-item"><a href="gangster.html">身請け</a></p>
-            <p class="titles-item"><a href="starvation.html">STARVATION</a></p>
-            <p class="titles-item"><a href="haiku-and-poems.html">俳句と詩</a></p>
-        </div>
-        <p class="reader-left">5 pages left</p>
-        <p class="reader-count-line">2 / 7</p>
     </section>
 
 
@@ -58,18 +52,6 @@
         </div>
         <p class="reader-left">3 pages left</p>
         <p class="reader-count-line">4 / 7</p>
-    </section>
-    <section class="reader-page is-contents" data-label="目次">
-        <div class="contents-col">
-            <h2 class="contents-heading">目次</h2>
-            <button class="contents-link is-front" type="button" data-jump="1">作品一覧</button>
-            <button class="contents-link is-front" type="button" data-jump="2">扉</button>
-            <button class="contents-link is-front" type="button" data-jump="3">著作権</button>
-            <button class="contents-link" type="button" data-jump="5">Hungry Gull</button>
-            <button class="contents-link" type="button" data-jump="6">継続中</button>
-        </div>
-        <p class="reader-left">2 pages left</p>
-        <p class="reader-count-line">5 / 7</p>
     </section>
 
 
@@ -180,7 +162,7 @@ document.addEventListener('DOMContentLoaded', function(){
     function read(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
 
     var settings = read('haiku-reader-settings', null) || {};
-    var bookmarks = read('haiku-reader-bookmarks', []);
+    var bookmarks = read('haiku-reader-bookmarks-v2', []);
     if (!Array.isArray(bookmarks)) bookmarks = [];
 
     /* First visit, no saved dark choice: follow the system setting. */
@@ -225,9 +207,173 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     function saveSettings(){ store('haiku-reader-settings', settings); }
 
+    /* True pagination: prose scenes are split at load into screen-sized
+       pages, packed by measured height at the current settings, so every
+       turn moves one screen like iBooks. Source sections are kept in
+       memory and re-paginated when type settings or viewport change. */
+    var sourcePages = pages.map(function(p){ return p.cloneNode(true); });
+    var lastPanelW = panel.clientWidth, lastPanelH = panel.clientHeight;
+
+    function splitSentences(text){
+        var parts = text.match(/[^.!?…。！？]+[.!?…。！？]+["'”’)]*\s*|[^.!?…。！？]+$/g);
+        return parts && parts.length > 1 ? parts : [text];
+    }
+
+    function paginate(preserve){
+        var anchor = null;
+        if (preserve && pages[index]) {
+            anchor = {orig: pages[index].getAttribute('data-orig'),
+                      firstPara: parseInt(pages[index].getAttribute('data-first-para') || '0', 10)};
+        }
+        var sidePad = window.innerWidth <= 520 ? 20 : 24;
+        var vertPad = window.innerWidth <= 520 ? 48 : 64;
+        var proseMax = settings.margins === 'wide' ? 640 : 510;
+        var colW = Math.min(panel.clientWidth - sidePad * 2, proseMax);
+        var avail = panel.clientHeight - vertPad * 2 - 6;
+
+        var measurer = document.createElement('div');
+        measurer.className = 'prose-col';
+        measurer.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:' + colW + 'px;max-width:none;';
+        panel.appendChild(measurer);
+        function measure(header, paras){
+            measurer.innerHTML = '';
+            if (header) measurer.appendChild(header.cloneNode(true));
+            var prose = document.createElement('div');
+            prose.className = 'reader-prose';
+            paras.forEach(function(p){ prose.appendChild(p.cloneNode(true)); });
+            measurer.appendChild(prose);
+            return measurer.scrollHeight;
+        }
+
+        var newPages = [], origToNew = {};
+        sourcePages.forEach(function(src, origIdx){
+            if (!src.classList.contains('is-prose')) {
+                var single = src.cloneNode(true);
+                single.classList.remove('is-active','is-current');
+                single.setAttribute('data-orig', origIdx);
+                origToNew[origIdx] = newPages.length;
+                newPages.push(single);
+                return;
+            }
+            var header = src.querySelector('.reader-prose-header');
+            var paras = Array.prototype.slice.call(src.querySelectorAll('.reader-prose > p'));
+            var chunks = [], current = [], currentFirst = 0;
+            function flush(){
+                if (current.length) chunks.push({first: currentFirst, paras: current});
+                current = [];
+            }
+            paras.forEach(function(para, pi){
+                var withHeader = chunks.length === 0 && current.length === 0 ? header : (chunks.length === 0 ? header : null);
+                if (measure(withHeader, current.concat([para])) <= avail) {
+                    if (!current.length) currentFirst = pi;
+                    current.push(para);
+                    return;
+                }
+                if (current.length) {
+                    flush();
+                    if (measure(null, [para]) <= avail) {
+                        currentFirst = pi; current = [para];
+                        return;
+                    }
+                }
+                /* Paragraph alone is taller than a screen: split by sentence. */
+                var pieces = splitSentences(para.textContent.trim());
+                var pieceParas = [], buf = '';
+                pieces.forEach(function(piece){
+                    var trial = buf ? buf + piece : piece;
+                    var test = para.cloneNode(false); test.textContent = trial.trim();
+                    if (buf && measure(null, [test]) > avail) {
+                        var done = para.cloneNode(false); done.textContent = buf.trim();
+                        pieceParas.push(done); buf = piece;
+                    } else { buf = trial; }
+                });
+                if (buf.trim()) { var last = para.cloneNode(false); last.textContent = buf.trim(); pieceParas.push(last); }
+                pieceParas.forEach(function(pp, k){
+                    if (k > 0) pp.style.textIndent = '0';
+                    if (k < pieceParas.length - 1) {
+                        chunks.push({first: pi, paras: [pp]});
+                    } else {
+                        currentFirst = pi; current = [pp];
+                    }
+                });
+            });
+            flush();
+            if (!chunks.length) chunks.push({first: 0, paras: []});
+            origToNew[origIdx] = newPages.length;
+            chunks.forEach(function(chunk, ci){
+                var sec = src.cloneNode(true);
+                sec.classList.remove('is-active','is-current');
+                sec.setAttribute('data-orig', origIdx);
+                sec.setAttribute('data-first-para', chunk.first);
+                if (ci > 0) {
+                    var h = sec.querySelector('.reader-prose-header');
+                    if (h) h.remove();
+                }
+                var proseEl = sec.querySelector('.reader-prose');
+                proseEl.innerHTML = '';
+                chunk.paras.forEach(function(p){ proseEl.appendChild(p.cloneNode(true)); });
+                newPages.push(sec);
+            });
+        });
+        measurer.remove();
+
+        panel.innerHTML = '';
+        newPages.forEach(function(p){ panel.appendChild(p); });
+        pages = newPages;
+        total = pages.length;
+        document.body.classList.add('reader-paginated');
+
+        pages.forEach(function(p, j){
+            var left = p.querySelector('.reader-left');
+            if (left) {
+                var n = total - 1 - j;
+                left.textContent = n + (n === 1 ? ' page left' : ' pages left');
+            }
+            var count = p.querySelector('.reader-count-line');
+            if (count) count.textContent = (j + 1) + ' / ' + total;
+        });
+
+        /* Contents-page links jump to the first screen of their scene. */
+        panel.querySelectorAll('.contents-link').forEach(function(btn){
+            var orig = parseInt(btn.getAttribute('data-jump'), 10);
+            if (origToNew[orig] != null) btn.setAttribute('data-jump', origToNew[orig]);
+            btn.addEventListener('click', function(e){
+                e.stopPropagation();
+                jumpTo(parseInt(btn.getAttribute('data-jump'), 10));
+                hidePill();
+            });
+        });
+
+        if (anchor && anchor.orig != null) {
+            var best = origToNew[parseInt(anchor.orig, 10)] || 0;
+            pages.forEach(function(p, j){
+                if (p.getAttribute('data-orig') === anchor.orig &&
+                    parseInt(p.getAttribute('data-first-para') || '0', 10) <= anchor.firstPara) best = j;
+            });
+            index = best;
+        }
+        lastPanelW = panel.clientWidth; lastPanelH = panel.clientHeight;
+    }
+
+    var repaginateTimer = null;
+    function repaginate(){
+        paginate(true);
+        buildContents();
+        show(index);
+        if (settings.mode === 'scroll') pages[index].scrollIntoView({block: 'start'});
+    }
+    function repaginateSoon(){
+        clearTimeout(repaginateTimer);
+        repaginateTimer = setTimeout(repaginate, 250);
+    }
+    window.addEventListener('resize', function(){
+        if (Math.abs(panel.clientWidth - lastPanelW) > 2 ||
+            Math.abs(panel.clientHeight - lastPanelH) > 120) repaginateSoon();
+    });
+
     function show(i){
         index = Math.max(0, Math.min(total - 1, i));
-        store('haiku-reader-position', index);
+        store('haiku-reader-position-v2', index);
         /* Marks the current page for the scroll-mode pinned markers. */
         pages.forEach(function(p, j){ p.classList.toggle('is-current', j === index); });
         if (settings.mode !== 'scroll') {
@@ -324,7 +470,9 @@ document.addEventListener('DOMContentLoaded', function(){
     function buildContents(){
         contentsList.innerHTML = '';
         pages.forEach(function(p, j){
+            if (parseInt(p.getAttribute('data-first-para') || '0', 10) > 0) return;
             var li = document.createElement('li');
+            li.setAttribute('data-page', j);
             if (j === index) li.classList.add('is-active');
             var lab = document.createElement('span'); lab.className = 'c-label'; lab.textContent = p.getAttribute('data-label');
             var no = document.createElement('span'); no.className = 'c-no'; no.textContent = (j + 1) + ' / ' + total;
@@ -335,8 +483,11 @@ document.addEventListener('DOMContentLoaded', function(){
         buildBookmarks();
     }
     function updateContentsActive(){
-        Array.prototype.forEach.call(contentsList.children, function(li, j){
-            li.classList.toggle('is-active', j === index);
+        var entries = Array.prototype.slice.call(contentsList.children);
+        entries.forEach(function(li, k){
+            var start = parseInt(li.getAttribute('data-page') || '0', 10);
+            var next = k + 1 < entries.length ? parseInt(entries[k + 1].getAttribute('data-page') || '0', 10) : total;
+            li.classList.toggle('is-active', index >= start && index < next);
         });
     }
     function buildBookmarks(){
@@ -352,7 +503,7 @@ document.addEventListener('DOMContentLoaded', function(){
             rm.addEventListener('click', function(e){
                 e.stopPropagation();
                 bookmarks = bookmarks.filter(function(x){ return x !== j; });
-                store('haiku-reader-bookmarks', bookmarks);
+                store('haiku-reader-bookmarks-v2', bookmarks);
                 buildBookmarks(); updateBookmarkBtn();
             });
             li.appendChild(lab); li.appendChild(no); li.appendChild(rm);
@@ -382,16 +533,13 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     function anySheetOpen(){ return contentsSheet.classList.contains('is-visible') || themesSheet.classList.contains('is-visible'); }
 
-    document.querySelectorAll('.contents-link').forEach(function(btn){
-        btn.addEventListener('click', function(e){ e.stopPropagation(); jumpTo(parseInt(btn.getAttribute('data-jump'), 10)); hidePill(); });
-    });
     document.getElementById('pillContents').addEventListener('click', function(){ buildContents(); openSheet(contentsSheet); });
     document.getElementById('pillThemes').addEventListener('click', function(){ openSheet(themesSheet); });
     document.getElementById('pillClose').addEventListener('click', hidePill);
     bookmarkBtn.addEventListener('click', function(){
         var at = bookmarks.indexOf(index);
         if (at === -1) bookmarks.push(index); else bookmarks.splice(at, 1);
-        store('haiku-reader-bookmarks', bookmarks);
+        store('haiku-reader-bookmarks-v2', bookmarks);
         updateBookmarkBtn(); buildBookmarks();
     });
     document.querySelectorAll('[data-close]').forEach(function(el){
@@ -400,11 +548,11 @@ document.addEventListener('DOMContentLoaded', function(){
 
     document.getElementById('fontMinus').addEventListener('click', function(){
         var fs = (settings.fontSize || (window.innerWidth <= 520 ? 18 : 19)) - 1;
-        settings.fontSize = Math.max(16, fs); saveSettings(); applySettings();
+        settings.fontSize = Math.max(16, fs); saveSettings(); applySettings(); repaginate();
     });
     document.getElementById('fontPlus').addEventListener('click', function(){
         var fs = (settings.fontSize || (window.innerWidth <= 520 ? 18 : 19)) + 1;
-        settings.fontSize = Math.min(24, fs); saveSettings(); applySettings();
+        settings.fontSize = Math.min(24, fs); saveSettings(); applySettings(); repaginate();
     });
     document.getElementById('darkToggle').addEventListener('click', function(){
         settings.dark = !settings.dark; saveSettings(); applySettings();
@@ -417,15 +565,15 @@ document.addEventListener('DOMContentLoaded', function(){
             settings.theme = btn.getAttribute('data-theme'); saveSettings(); applySettings();
         });
     });
-    document.getElementById('fontSerif').addEventListener('click', function(){ settings.font = 'serif'; saveSettings(); applySettings(); });
-    document.getElementById('fontSans').addEventListener('click', function(){ settings.font = 'sans'; saveSettings(); applySettings(); });
+    document.getElementById('fontSerif').addEventListener('click', function(){ settings.font = 'serif'; saveSettings(); applySettings(); repaginate(); });
+    document.getElementById('fontSans').addEventListener('click', function(){ settings.font = 'sans'; saveSettings(); applySettings(); repaginate(); });
     document.getElementById('lineRange').addEventListener('input', function(e){
-        settings.lineHeight = parseInt(e.target.value, 10); saveSettings(); applySettings();
+        settings.lineHeight = parseInt(e.target.value, 10); saveSettings(); applySettings(); repaginateSoon();
     });
-    document.getElementById('layoutBook').addEventListener('click', function(){ settings.layout = 'book'; saveSettings(); applySettings(); });
-    document.getElementById('layoutSpaced').addEventListener('click', function(){ settings.layout = 'spaced'; saveSettings(); applySettings(); });
-    document.getElementById('marginNarrow').addEventListener('click', function(){ settings.margins = 'narrow'; saveSettings(); applySettings(); });
-    document.getElementById('marginWide').addEventListener('click', function(){ settings.margins = 'wide'; saveSettings(); applySettings(); });
+    document.getElementById('layoutBook').addEventListener('click', function(){ settings.layout = 'book'; saveSettings(); applySettings(); repaginate(); });
+    document.getElementById('layoutSpaced').addEventListener('click', function(){ settings.layout = 'spaced'; saveSettings(); applySettings(); repaginate(); });
+    document.getElementById('marginNarrow').addEventListener('click', function(){ settings.margins = 'narrow'; saveSettings(); applySettings(); repaginate(); });
+    document.getElementById('marginWide').addEventListener('click', function(){ settings.margins = 'wide'; saveSettings(); applySettings(); repaginate(); });
     document.getElementById('modePages').addEventListener('click', function(){
         settings.mode = 'pages'; saveSettings(); applySettings(); show(index);
     });
@@ -498,8 +646,9 @@ document.addEventListener('DOMContentLoaded', function(){
     }, {passive: true});
 
     applySettings();
+    paginate(false);
     buildContents();
-    var savedPos = read('haiku-reader-position', 0);
+    var savedPos = read('haiku-reader-position-v2', 0);
     show(typeof savedPos === 'number' ? savedPos : 0);
 })();
 </script>

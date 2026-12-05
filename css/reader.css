@@ -400,3 +400,8 @@ body.reader-scroll .reader-page.is-current .reader-count-line{display:block}
     .pill-btn{padding:6px 8px;font-size:12px}
     .sheet-row input[type="range"]{width:120px}
 }
+
+/* True pagination: prose pages are screen-sized, no internal scroll.
+   Scroll mode stacks the screens and lets them flow. */
+body.reader-paginated .reader-page.is-prose{overflow:hidden}
+body.reader-scroll .reader-page.is-prose{overflow:visible}
