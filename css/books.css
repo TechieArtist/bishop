@@ -184,3 +184,32 @@ body.page-books header.header-scrolled{
     margin: 0 auto;
     padding: 0 20px 60px;
 }
+
+/* Ongoing poem collection on its book page: pieces accumulate
+   below the title, each standing on its own. */
+.poem-collection{
+    margin-top: 64px;
+}
+
+.poem-entry{
+    padding: 40px 0;
+    border-top: 1px solid rgba(128, 128, 128, .35);
+}
+
+.poem-title{
+    font-family: "Hahmlet", serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    margin: 0 0 28px;
+}
+
+.poem-text{
+    font-family: "Hahmlet", "Noto Serif JP", serif;
+    font-size: 1.25rem;
+    line-height: 1.9;
+    margin: 0 0 28px;
+}
+
+.poem-text:last-child{
+    margin-bottom: 0;
+}

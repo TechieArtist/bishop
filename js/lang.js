@@ -112,6 +112,7 @@
     'The Model · Evan Butler': '麗人 · エヴァン・バトラー',
     'Gangster · Evan Butler': '身請け · エヴァン・バトラー',
     'Starvation · Evan Butler': 'Starvation · エヴァン・バトラー',
+    'Haiku and Poems · Evan Butler': '俳句と詩 · エヴァン・バトラー',
     'Pierrot · Evan Butler': 'Pierrot · エヴァン・バトラー'
   };
 
