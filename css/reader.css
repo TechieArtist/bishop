@@ -27,6 +27,8 @@ body[data-theme="calm"]{--page-bg:#eef2f3;--page-text:#33414a;--ground:#b9cdd6;-
 body[data-theme="focus"]{--page-bg:#1e2426;--page-text:#e8e6df;--ground:#121617;--muted:#8a9494;--line:#333a3c}
 body.reader-dark{--page-bg:#16191a;--page-text:#e8e6df;--ground:#0e1112;--muted:#8a9494;--line:#333a3c}
 body.reader-ja{--reader-line-height:2}
+body.reader-haiku{--ground:#d9d9d6}
+body.reader-gangster{--ground:#e3d34e}
 
 /* Chrome colours (pill, sheets, close buttons): light by default, and
    following the system setting — so the close button stays readable in
@@ -147,6 +149,30 @@ body.reader-sans.reader-ja .reader-prose p{
 .reader-ja .title-name{
     font-family:Georgia,'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;
 }
+
+/* Poem pages: one piece centred on the page, with room around it.
+   The Japanese haiku reads vertically, right to left. */
+.reader-page.is-poem{background:var(--page-bg);align-items:center;padding:64px 24px}
+.poem-col{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;min-height:0;width:100%;
+}
+.reader-poem-title{
+    font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+    margin:0 0 44px;
+}
+.reader-poem{
+    font-size:clamp(26px,6vw,38px);line-height:1.9;margin:0;
+}
+.reader-poem-ja{
+    writing-mode:vertical-rl;
+    font-family:Georgia,'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;
+    font-size:clamp(30px,7vw,44px);line-height:2.1;letter-spacing:.08em;
+    max-height:62dvh;
+}
+body.reader-sans .reader-poem{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif}
+body.reader-sans .reader-poem-ja{font-family:-apple-system,'Helvetica Neue','Hiragino Sans','Yu Gothic',Arial,sans-serif}
 
 /* Fin: Fin over the cardinal */
 .reader-page.is-fin{
@@ -281,6 +307,7 @@ body.reader-scroll .reader-panel{display:block;overflow-y:auto}
 body.reader-scroll .reader-page{display:flex}
 body.reader-scroll .reader-page.is-cover,
 body.reader-scroll .reader-page.is-title,
+body.reader-scroll .reader-page.is-poem,
 body.reader-scroll .reader-page.is-fin{min-height:100dvh}
 
 /* Scroll mode: pin the current page's markers to the viewport, so the
@@ -295,6 +322,7 @@ body.reader-scroll .reader-page.is-current .reader-count-line{display:block}
 @media (max-width:520px){
     .reader-page.is-prose{padding:48px 20px}
     .reader-page.is-title{padding:48px 20px}
+    .reader-page.is-poem{padding:48px 20px}
     .reader-page.is-fin{padding:48px 20px;gap:20px}
     .reader-prose p{font-size:var(--reader-font-size,18px)}
     .pill-btn{padding:6px 8px;font-size:12px}

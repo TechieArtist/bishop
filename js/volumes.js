@@ -19,12 +19,13 @@
   var row = document.getElementById('volumeRow');
   var volumesEl = document.querySelector('.volumes');
   var titleEl = document.getElementById('volumeTitle');
+  var statusEl = document.getElementById('volumeStatus');
   var prevBtn = document.getElementById('volumePrev');
   var nextBtn = document.getElementById('volumeNext');
   if (!stage || !row || !titleEl || !prevBtn || !nextBtn) return;
 
   var cards = Array.prototype.slice.call(stage.querySelectorAll('.volume-card')).map(function (el) {
-    return { el: el, img: el.querySelector('img'), title: el.getAttribute('data-title') || '', titleJa: el.getAttribute('data-title-ja') || '' };
+    return { el: el, img: el.querySelector('img'), title: el.getAttribute('data-title') || '', titleJa: el.getAttribute('data-title-ja') || '', status: el.getAttribute('data-status') || '', statusJa: el.getAttribute('data-status-ja') || '' };
   });
 
 
@@ -34,6 +35,13 @@
   // is already in place when this script runs.
   function currentTitle(card) {
     return (document.documentElement.lang === 'ja' && card.titleJa) ? card.titleJa : card.title;
+  }
+  function currentStatus(card) {
+    return (document.documentElement.lang === 'ja' && card.statusJa) ? card.statusJa : card.status;
+  }
+  function showCardText() {
+    titleEl.textContent = currentTitle(cards[index]);
+    if (statusEl) statusEl.textContent = currentStatus(cards[index]);
   }
   var n = cards.length;
   var index = 0;            // card at the front (for the title)
@@ -56,7 +64,7 @@
     if (!n) return;
     if (index >= n) index = 0;
     place();
-    titleEl.textContent = currentTitle(cards[index]);
+    showCardText();
   }
 
   cards.forEach(function (card) {
@@ -119,9 +127,11 @@
     index = (index + dir + n) % n;
 
     titleEl.classList.add('is-leaving');
+    if (statusEl) statusEl.classList.add('is-leaving');
     setTimeout(function () {
-      titleEl.textContent = currentTitle(cards[index]);
+      showCardText();
       titleEl.classList.remove('is-leaving');
+      if (statusEl) statusEl.classList.remove('is-leaving');
     }, 320);
 
     if (reduced) {
@@ -199,10 +209,10 @@
 
   // Show the front card's title in the current language on load,
   // and again whenever the JP/EN toggle flips the page language.
-  titleEl.textContent = currentTitle(cards[index]);
+  showCardText();
   if (window.MutationObserver) {
     new MutationObserver(function () {
-      titleEl.textContent = currentTitle(cards[index]);
+      showCardText();
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 

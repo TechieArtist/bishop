@@ -197,6 +197,7 @@ header .lang-toggle{
 
 .volume-title{
   margin-top: 28px;
+  margin-bottom: 0;
   font-size: clamp(1.15rem, 3vw, 1.6rem);
   font-weight: 300;
   letter-spacing: .04em;
@@ -239,6 +240,23 @@ header .lang-toggle{
 }
 
 .volume-title.is-leaving{
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Status line under the title: Out now / Coming soon / Ongoing,
+   following the front book. */
+.volume-status{
+  margin: 10px 0 0;
+  font-size: .78rem;
+  font-weight: 400;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--v-muted);
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.volume-status.is-leaving{
   opacity: 0;
   transform: translateY(6px);
 }
@@ -318,7 +336,8 @@ body{
     transition: opacity .2s ease;
   }
 
-  .volume-title.is-leaving{
+  .volume-title.is-leaving,
+  .volume-status.is-leaving{
     transform: none;
   }
 }

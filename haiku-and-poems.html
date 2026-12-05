@@ -42,9 +42,11 @@
      a status pill under it, then the pull title and blurb. -->
 <div class="books-shelf single">
 <div class="book">
+  <a class="book-cover-link" id="haikuCoverLink" href="haiku-and-poems-reader.html" aria-label="Read Haiku and Poems">
   <figure class="book-cover book-cover-physical">
     <img src="assets/images/HaikuAndPoemsBook.webp" alt="Haiku and Poems — cover">
   </figure>
+  </a>
 
   <p class="book-status"><span class="status-pill status-out" id="statusHaikuEn">Ongoing</span><span class="status-pill status-out" id="statusHaikuJa" hidden>継続中</span></p>
 
@@ -122,10 +124,12 @@ document.querySelectorAll('a[href]').forEach(link => {
 (function () {
   var statusEn = document.getElementById('statusHaikuEn');
   var statusJa = document.getElementById('statusHaikuJa');
+  var coverLink = document.getElementById('haikuCoverLink');
   function show(lang) {
     var isJa = lang === 'ja';
     if (statusEn) statusEn.hidden = isJa;
     if (statusJa) statusJa.hidden = !isJa;
+    if (coverLink) coverLink.href = isJa ? 'haiku-and-poems-reader-ja.html' : 'haiku-and-poems-reader.html';
   }
   show(document.documentElement.lang || 'en');
   if (window.MutationObserver) {
