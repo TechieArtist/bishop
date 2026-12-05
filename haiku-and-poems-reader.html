@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
-<link rel="stylesheet" href="css/reader.css?v=14">
+<link rel="stylesheet" href="css/reader.css?v=15">
 </head>
 <body class="reader-haiku">
 <div class="page-transition" id="pageTransition"></div>
@@ -425,60 +425,77 @@ document.addEventListener('DOMContentLoaded', function(){
             return st[1] + ' ' + (s + st[0]).toFixed(1) + 'px';
         }).join(',') + ')';
     }
+    function setClip(el, poly){
+        var v = poly ? polyClip(poly) : 'none';
+        el.style.clipPath = v;
+        el.style.webkitClipPath = v;
+    }
+    function scheduleTurnRender(){
+        var t = turnState;
+        if (!t || t.renderQueued) return;
+        t.renderQueued = true;
+        requestAnimationFrame(function(){
+            t.renderQueued = false;
+            if (turnState === t) turnRender();
+        });
+    }
+    /* The sheet is modelled the way iBooks renders it: front of the
+       sheet on the spine side of the curl boundary, a narrow band of
+       faint mirrored back-text between the boundary and the grabbed
+       corner, and the page beneath only where the sheet has uncovered
+       it. The three regions are disjoint, so no two full-opacity text
+       layers ever overlap. The corner point tracks the thumb; the
+       curl boundary sits one band-width behind it. */
     function turnRender(){
         if (!turnState) return;
-        var t = turnState, W = panel.clientWidth, H = panel.clientHeight;
+        var t = turnState, W = t.W, H = t.H;
         var C = t.corner, P = t.point;
         var nx = P.x - C.x, ny = P.y - C.y;
         var len = Math.sqrt(nx * nx + ny * ny);
         var prog = t.dir > 0 ? (W - P.x) / (2 * W) : (P.x + W) / (2 * W);
         t.progress = Math.min(1, Math.max(0, prog));
         if (len < 1.5) {
-            t.clone.style.clipPath = 'none';
+            setClip(t.clone, null);
             t.backWrap.style.opacity = '0';
             t.shadeUnder.style.opacity = '0';
             t.shadeFront.style.opacity = '0';
+            t.shadeBack.style.opacity = '0';
             return;
         }
-        var mx = (C.x + P.x) / 2, my = (C.y + P.y) / 2;
-        var ux = -ny / len, uy = nx / len;      /* fold direction */
-        var hx = nx / len, hy = ny / len;       /* toward drag point */
+        var hx = nx / len, hy = ny / len;       /* travel direction */
+        var ux = -hy, uy = hx;                  /* curl boundary direction */
+        var band = Math.min(W * 0.26, len * 0.45);
+        var mx = P.x - t.dir * hx * band, my = P.y - t.dir * hy * band;  /* boundary point */
         var rect = [{x:0,y:0},{x:W,y:0},{x:W,y:H},{x:0,y:H}];
-        var front = clipHalf(rect, mx, my, nx, ny, 1);
-        var folded = clipHalf(rect, mx, my, nx, ny, -1);
-        var back = folded.map(function(p){
-            var d = (p.x - mx) * hx + (p.y - my) * hy;
-            return {x: p.x - 2 * d * hx, y: p.y - 2 * d * hy};
-        });
+        var front = clipHalf(rect, mx, my, hx, hy, 1);
+        var back = clipHalf(clipHalf(rect, mx, my, hx, hy, t.dir), P.x, P.y, hx, hy, -t.dir);
         var lift = Math.sin(Math.PI * t.progress);
-        t.clone.style.clipPath = polyClip(front);
-        t.clone.style.filter = 'brightness(' + (1 - 0.04 * lift).toFixed(3) + ')';
-        /* Back of the sheet: reflection across the fold line */
+        setClip(t.clone, front);
+        /* Back of the sheet: reflection across the curl boundary */
         var a = 2 * ux * ux - 1, b = 2 * ux * uy, d2 = 2 * uy * uy - 1;
         var e = mx - (a * mx + b * my), f = my - (b * mx + d2 * my);
         t.backClone.style.transform = 'matrix(' + a.toFixed(4) + ',' + b.toFixed(4) + ',' +
             b.toFixed(4) + ',' + d2.toFixed(4) + ',' + e.toFixed(1) + ',' + f.toFixed(1) + ')';
-        t.backClip.style.clipPath = polyClip(back);
+        setClip(t.backClip, back);
         t.backWrap.style.opacity = '1';
-        t.backWrap.style.filter = 'drop-shadow(' + (-hx * 12).toFixed(1) + 'px ' +
-            (6 - hy * 6).toFixed(1) + 'px 18px rgba(0,0,0,' + (0.20 * lift).toFixed(3) + '))';
-        /* Shading: on the page beneath (exposed side), on the front
-           near the fold, and across the back of the sheet. */
+        /* Soft shading along the curl boundary: on the page beneath,
+           on the front near the boundary, and across the back band. */
         t.shadeUnder.style.opacity = '1';
         t.shadeUnder.style.background = foldGradient(W, H, mx, my, -hx, -hy, [
-            [-2, 'rgba(0,0,0,0)'], [0, 'rgba(0,0,0,' + (0.22 * lift).toFixed(3) + ')'],
-            [46, 'rgba(0,0,0,' + (0.10 * lift).toFixed(3) + ')'], [120, 'rgba(0,0,0,0)']]);
+            [-2, 'rgba(0,0,0,0)'], [0, 'rgba(0,0,0,' + (0.10 * lift).toFixed(3) + ')'],
+            [34, 'rgba(0,0,0,' + (0.045 * lift).toFixed(3) + ')'], [84, 'rgba(0,0,0,0)']]);
         t.shadeFront.style.opacity = '1';
-        t.shadeFront.style.clipPath = polyClip(front);
+        setClip(t.shadeFront, front);
         t.shadeFront.style.background = foldGradient(W, H, mx, my, hx, hy, [
-            [0, 'rgba(0,0,0,' + (0.16 * lift).toFixed(3) + ')'],
-            [34, 'rgba(0,0,0,' + (0.05 * lift).toFixed(3) + ')'], [84, 'rgba(0,0,0,0)']]);
-        t.shadeBack.style.clipPath = polyClip(back);
+            [0, 'rgba(0,0,0,' + (0.07 * lift).toFixed(3) + ')'],
+            [26, 'rgba(0,0,0,' + (0.025 * lift).toFixed(3) + ')'], [64, 'rgba(0,0,0,0)']]);
+        t.shadeBack.style.opacity = '1';
+        setClip(t.shadeBack, back);
         t.shadeBack.style.background = foldGradient(W, H, mx, my, hx, hy, [
-            [0, 'rgba(0,0,0,' + (0.20 * lift).toFixed(3) + ')'],
-            [60, 'rgba(0,0,0,' + (0.04 * lift).toFixed(3) + ')'],
-            [150, 'rgba(255,255,255,' + (0.04 * lift).toFixed(3) + ')'],
-            [260, 'rgba(0,0,0,' + (0.06 * lift).toFixed(3) + ')']]);
+            [0, 'rgba(0,0,0,' + (0.09 * lift).toFixed(3) + ')'],
+            [44, 'rgba(0,0,0,' + (0.02 * lift).toFixed(3) + ')'],
+            [110, 'rgba(255,255,255,' + (0.03 * lift).toFixed(3) + ')'],
+            [190, 'rgba(0,0,0,' + (0.03 * lift).toFixed(3) + ')']]);
     }
     function turnClone(page, cls){
         var c = page.cloneNode(true);
@@ -513,7 +530,7 @@ document.addEventListener('DOMContentLoaded', function(){
                      shadeUnder: shadeUnder, shadeFront: shadeFront, shadeBack: shadeBack,
                      corner: {x: W, y: cy},
                      point: {x: dir > 0 ? W : -W, y: cy},
-                     progress: 0, animating: false};
+                     progress: 0, animating: false, W: W, H: H, renderQueued: false};
         if (dir > 0) show(target);
         turnRender();
         return turnState;
@@ -527,25 +544,29 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     function turnAnimate(commit, velocity, done){
         if (!turnState) return;
-        var t = turnState, W = panel.clientWidth;
+        var t = turnState, W = t.W;
         var fromX = t.point.x, fromY = t.point.y;
         var endX = commit ? (t.dir > 0 ? -W : W) : (t.dir > 0 ? W : -W);
         var endY = t.corner.y;
-        var dist = Math.abs(endX - fromX);
-        var dur = velocity > 0.05 ? dist / velocity : 200 + 460 * dist / (2 * W);
-        dur = Math.max(240, Math.min(640, dur));
-        var flick = velocity > 0.65;
+        var frac = Math.abs(endX - fromX) / (2 * W);
+        /* iBooks timing: a tap turn takes ~850ms ease-in-out so reading
+           is never broken; a flick commit is a little quicker, a cancel
+           drifts back gently. Nothing snaps. */
+        var dur;
+        if (velocity > 0.65 && commit) dur = Math.max(460, Math.min(760, 240 + 700 * frac));
+        else if (commit) dur = Math.max(520, Math.min(850, 200 + 850 * frac));
+        else dur = Math.max(340, Math.min(650, 170 + 640 * frac));
         var start = null;
         t.animating = true;
         function step(ts){
             if (!turnState) return;
             if (!start) start = ts;
             var k = Math.min(1, (ts - start) / dur);
-            var e = flick ? 1 - Math.pow(1 - k, 4)
-                          : (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+            var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
             t.point.x = fromX + (endX - fromX) * e;
+            var arc = Math.sin(Math.PI * e);
             t.point.y = fromY + (endY - fromY) * e -
-                Math.sin(Math.PI * e) * (t.corner.y === 0 ? -26 : 26) * (commit ? 1 : 0.4);
+                arc * arc * (t.corner.y === 0 ? -20 : 20) * (commit ? 1 : 0.4);
             turnRender();
             if (k < 1) requestAnimationFrame(step);
             else { t.animating = false; if (done) done(); }
@@ -700,12 +721,49 @@ document.addEventListener('DOMContentLoaded', function(){
             var r = panel.getBoundingClientRect();
             dragTurn = true; swiped = true; hidePill();
             turnBegin(target, startY - r.top);
+            /* Anchor the sheet corner to the thumb: keep the grab
+               offset so the corner then tracks the finger 1:1. */
+            turnState.rect = r;
+            if (turnState.dir < 0) turnState.point.x = Math.max(0, x - r.left);
+            turnState.grabDX = turnState.point.x - (x - r.left);
+            turnState.grabDY = turnState.point.y - (y - r.top);
+            turnState.smoothAng = null;
+            turnState.lastMoveT = performance.now();
         }
-        var W = panel.clientWidth, H = panel.clientHeight, t = turnState;
-        if (t.dir > 0) t.point.x = Math.max(-W, Math.min(W, W + dx));
-        else t.point.x = Math.max(-W, Math.min(W, -W + dx * 2));
-        t.point.y = Math.max(-H * 0.15, Math.min(H * 1.15, t.corner.y + dy * 0.9));
-        turnRender();
+        var t = turnState, W = t.W, H = t.H, r2 = t.rect;
+        var px = x - r2.left + t.grabDX;
+        var py = y - r2.top + t.grabDY;
+        px = Math.max(-W, Math.min(W, px));
+        py = Math.max(-H * 0.12, Math.min(H * 1.12, py));
+        /* Constrain the fold the way iBooks does: the travel direction
+           stays within a stable cone around horizontal, so small thumb
+           movements never swing or invert the fold. The corner radius
+           stays exact; only the angle is lightly smoothed. */
+        var vx = px - t.corner.x, vy = py - t.corner.y;
+        var radius = Math.sqrt(vx * vx + vy * vy);
+        if (radius > 1.5) {
+            var base = Math.PI;
+            var diff = Math.atan2(vy, vx) - base;
+            while (diff > Math.PI) diff -= 2 * Math.PI;
+            while (diff < -Math.PI) diff += 2 * Math.PI;
+            var maxDiff = 0.62;
+            diff = Math.max(-maxDiff, Math.min(maxDiff, diff));
+            var now = performance.now();
+            if (t.smoothAng === null || t.smoothAng === undefined) t.smoothAng = diff;
+            else {
+                var alpha = 1 - Math.exp(-(now - t.lastMoveT) / 40);
+                t.smoothAng += (diff - t.smoothAng) * Math.min(1, alpha);
+            }
+            t.lastMoveT = now;
+            var ang = base + t.smoothAng;
+            px = t.corner.x + Math.cos(ang) * radius;
+            py = t.corner.y + Math.sin(ang) * radius;
+            px = Math.max(-W, Math.min(W, px));
+            py = Math.max(-H * 0.12, Math.min(H * 1.12, py));
+        }
+        t.point.x = px;
+        t.point.y = py;
+        scheduleTurnRender();
         dragSamples.push({x: x, t: performance.now()});
         while (dragSamples.length > 2 && performance.now() - dragSamples[0].t > 110) dragSamples.shift();
         return true;

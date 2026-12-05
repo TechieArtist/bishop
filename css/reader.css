@@ -247,10 +247,11 @@ body.reader-dark .contents-link,body[data-theme="focus"] .contents-link{color:#8
    its back reflected across the fold with mirrored faint content,
    and gradient shading along the fold. */
 .turn-layer{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.turn-clone,.turn-back-wrap,.turn-back-clip,.turn-shade{will-change:clip-path,transform,opacity}
 .turn-clone,.turn-back-clone{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
 .turn-back-wrap{position:absolute;inset:0;opacity:0}
 .turn-back-clip{position:absolute;inset:0;background:var(--page-bg);overflow:hidden}
-.turn-back-clone{opacity:.42;transform-origin:0 0}
+.turn-back-clone{opacity:.15;transform-origin:0 0}
 .turn-shade{position:absolute;inset:0;opacity:0}
 
 /* Floating pill bar: the only chrome while reading. Hidden by default,
