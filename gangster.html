@@ -18,7 +18,7 @@
   <meta property="og:title" content="Gangster — Evan Butler">
   <meta property="og:description" content="The price of life">
   <meta property="og:image" content="https://evanatelier.com/assets/images/GangsterCover.jpg">
-  <meta property="og:url" content="https://evanatelier.com/gangster.html">
+  <meta property="og:url" content="https://evanatelier.com/gangster">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -26,17 +26,17 @@
 <div class="page-transition" id="pageTransition"></div>
 
 <header>
-  <a href="index.html" class="brand">Evan Butler</a>
+  <a href="./" class="brand">Evan Butler</a>
   <div class="menu-btn"></div>
   <div class="navigation">
     <div class="navigation-items">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="./">Home</a>
+      <a href="about">About</a>
+      <a href="contact">Contact</a>
       <span class="nav-divider" aria-hidden="true"></span>
-      <a href="exhibition.html">Exhibition</a>
-      <a href="selected-works.html">Selected Works</a>
-      <a href="v.html" class="active">Books</a>
+      <a href="exhibition">Exhibition</a>
+      <a href="selected-works">Selected Works</a>
+      <a href="v" class="active">Books</a>
     </div>
   </div>
 </header>
@@ -47,16 +47,16 @@
      a status pill under it, then the pull title and blurb. -->
 <div class="books-shelf single">
 <div class="book">
-  <a class="book-cover-link" href="gangster-reader.html" aria-label="Read Gangster">
+  <a class="book-cover-link" href="gangster-reader" aria-label="Read Gangster">
   <figure class="book-cover book-cover-physical">
     <img src="assets/images/GangsterBook.webp" alt="Gangster — cover">
   </figure>
   </a>
 
   <p class="book-status"><span class="status-pill status-out" id="statusGangsterEn">In progress</span><span class="status-pill status-out" id="statusGangsterJa" hidden>執筆中</span></p>
-  <p class="book-read-wrap"><a class="book-read" id="readLink" href="gangster-reader.html" data-en-href="gangster-reader.html">Read →</a></p>
+  <p class="book-read-wrap"><a class="book-read" id="readLink" href="gangster-reader" data-en-href="gangster-reader">Read →</a></p>
   <p class="book-download-wrap"><a class="book-download" id="downloadLink" href="assets/books/gangster.epub" download>Download EPUB</a></p>
-  <a class="author-block" href="about.html">
+  <a class="author-block" href="about">
     <img class="author-photo" src="assets/images/EvanPortrait.jpg" alt="Evan Butler">
     <span class="author-name">Evan Butler</span>
     <span class="author-line">Artist and writer · 美術家と作家</span>
@@ -142,7 +142,7 @@ document.querySelectorAll('a[href]').forEach(link => {
     if (ja) ja.hidden = !isJa;
     if (statusEn) statusEn.hidden = isJa;
     if (statusJa) statusJa.hidden = !isJa;
-    if (readLink) { readLink.href = isJa ? 'gangster-reader.html' : readLink.getAttribute('data-en-href'); readLink.textContent = isJa ? '読む（英語）→' : 'Read →'; }
+    if (readLink) { readLink.href = isJa ? 'gangster-reader' : readLink.getAttribute('data-en-href'); readLink.textContent = isJa ? '読む（英語）→' : 'Read →'; }
   }
   show(document.documentElement.lang || 'en');
   if (window.MutationObserver) {

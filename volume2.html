@@ -18,7 +18,7 @@
   <meta property="og:title" content="Baby, close your eyes — Evan Butler">
   <meta property="og:description" content="Rinne is a nurse who sees the vitality of the people around her as a coloured halo above their heads.">
   <meta property="og:image" content="https://evanatelier.com/assets/images/Volume2Cover.jpg">
-  <meta property="og:url" content="https://evanatelier.com/volume2.html">
+  <meta property="og:url" content="https://evanatelier.com/volume2">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -26,17 +26,17 @@
 <div class="page-transition" id="pageTransition"></div>
 
 <header>
-  <a href="index.html" class="brand">Evan Butler</a>
+  <a href="./" class="brand">Evan Butler</a>
   <div class="menu-btn"></div>
   <div class="navigation">
     <div class="navigation-items">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="./">Home</a>
+      <a href="about">About</a>
+      <a href="contact">Contact</a>
       <span class="nav-divider" aria-hidden="true"></span>
-      <a href="exhibition.html">Exhibition</a>
-      <a href="selected-works.html">Selected Works</a>
-      <a href="v.html" class="active">Books</a>
+      <a href="exhibition">Exhibition</a>
+      <a href="selected-works">Selected Works</a>
+      <a href="v" class="active">Books</a>
     </div>
   </div>
 </header>
@@ -49,16 +49,16 @@
      worked out separately. -->
 <div class="books-shelf single">
 <div class="book">
-  <a class="book-cover-link" id="babyCoverLink" href="baby-close-your-eyes.html" aria-label="Read Baby, close your eyes">
+  <a class="book-cover-link" id="babyCoverLink" href="baby-close-your-eyes" aria-label="Read Baby, close your eyes">
   <figure class="book-cover book-cover-physical">
     <img src="assets/images/BabyBook.webp" alt="Baby, close your eyes — cover">
   </figure>
   </a>
 
   <p class="book-status"><span class="status-pill status-out" id="statusBabyEn">Out now</span><span class="status-pill status-out" id="statusBabyJa" hidden>公開中</span></p>
-  <p class="book-read-wrap"><a class="book-read" id="readLink" href="baby-close-your-eyes.html" data-en-href="baby-close-your-eyes.html">Read →</a></p>
+  <p class="book-read-wrap"><a class="book-read" id="readLink" href="baby-close-your-eyes" data-en-href="baby-close-your-eyes">Read →</a></p>
   <p class="book-download-wrap"><a class="book-download" id="downloadLink" href="assets/books/baby-close-your-eyes.epub" data-ja-href="assets/books/baby-close-your-eyes-ja.epub" download>Download EPUB</a></p>
-  <a class="author-block" href="about.html">
+  <a class="author-block" href="about">
     <img class="author-photo" src="assets/images/EvanPortrait.jpg" alt="Evan Butler">
     <span class="author-name">Evan Butler</span>
     <span class="author-line">Artist and writer · 美術家と作家</span>
@@ -147,9 +147,9 @@ document.querySelectorAll('a[href]').forEach(link => {
     if (ja) ja.hidden = !isJa;
     if (statusEn) statusEn.hidden = isJa;
     if (statusJa) statusJa.hidden = !isJa;
-    if (readLink) { readLink.href = isJa ? 'baby-close-your-eyes-ja.html' : readLink.getAttribute('data-en-href'); readLink.textContent = isJa ? '読む →' : 'Read →'; }
+    if (readLink) { readLink.href = isJa ? 'baby-close-your-eyes-ja' : readLink.getAttribute('data-en-href'); readLink.textContent = isJa ? '読む →' : 'Read →'; }
     if (downloadLink) { downloadLink.href = isJa ? downloadLink.getAttribute('data-ja-href') : 'assets/books/baby-close-your-eyes.epub'; downloadLink.textContent = isJa ? 'EPUBをダウンロード' : 'Download EPUB'; }
-    if (coverLink) coverLink.href = isJa ? 'baby-close-your-eyes-ja.html' : 'baby-close-your-eyes.html';
+    if (coverLink) coverLink.href = isJa ? 'baby-close-your-eyes-ja' : 'baby-close-your-eyes';
   }
   show(document.documentElement.lang || 'en');
   if (window.MutationObserver) {

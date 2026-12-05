@@ -18,7 +18,7 @@
   <meta property="og:title" content="Haiku and Poems — Evan Butler">
   <meta property="og:description" content="An ongoing haiku and poem collection.">
   <meta property="og:image" content="https://evanatelier.com/assets/images/HaikuAndPoemsCover.jpg">
-  <meta property="og:url" content="https://evanatelier.com/haiku-and-poems.html">
+  <meta property="og:url" content="https://evanatelier.com/haiku-and-poems">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -26,17 +26,17 @@
 <div class="page-transition" id="pageTransition"></div>
 
 <header>
-  <a href="index.html" class="brand">Evan Butler</a>
+  <a href="./" class="brand">Evan Butler</a>
   <div class="menu-btn"></div>
   <div class="navigation">
     <div class="navigation-items">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="./">Home</a>
+      <a href="about">About</a>
+      <a href="contact">Contact</a>
       <span class="nav-divider" aria-hidden="true"></span>
-      <a href="exhibition.html">Exhibition</a>
-      <a href="selected-works.html">Selected Works</a>
-      <a href="v.html" class="active">Books</a>
+      <a href="exhibition">Exhibition</a>
+      <a href="selected-works">Selected Works</a>
+      <a href="v" class="active">Books</a>
     </div>
   </div>
 </header>
@@ -47,16 +47,16 @@
      a status pill under it, then the pull title and blurb. -->
 <div class="books-shelf single">
 <div class="book">
-  <a class="book-cover-link" id="haikuCoverLink" href="haiku-and-poems-reader.html" aria-label="Read Haiku and Poems">
+  <a class="book-cover-link" id="haikuCoverLink" href="haiku-and-poems-reader" aria-label="Read Haiku and Poems">
   <figure class="book-cover book-cover-physical">
     <img src="assets/images/HaikuAndPoemsBook.webp" alt="Haiku and Poems — cover">
   </figure>
   </a>
 
   <p class="book-status"><span class="status-pill status-out" id="statusHaikuEn">Ongoing</span><span class="status-pill status-out" id="statusHaikuJa" hidden>継続中</span></p>
-  <p class="book-read-wrap"><a class="book-read" id="readLink" href="haiku-and-poems-reader.html" data-en-href="haiku-and-poems-reader.html">Read →</a></p>
+  <p class="book-read-wrap"><a class="book-read" id="readLink" href="haiku-and-poems-reader" data-en-href="haiku-and-poems-reader">Read →</a></p>
   <p class="book-download-wrap"><a class="book-download" id="downloadLink" href="assets/books/haiku-and-poems.epub" data-ja-href="assets/books/haiku-and-poems-ja.epub" download>Download EPUB</a></p>
-  <a class="author-block" href="about.html">
+  <a class="author-block" href="about">
     <img class="author-photo" src="assets/images/EvanPortrait.jpg" alt="Evan Butler">
     <span class="author-name">Evan Butler</span>
     <span class="author-line">Artist and writer · 美術家と作家</span>
@@ -143,9 +143,9 @@ document.querySelectorAll('a[href]').forEach(link => {
     var isJa = lang === 'ja';
     if (statusEn) statusEn.hidden = isJa;
     if (statusJa) statusJa.hidden = !isJa;
-    if (readLink) { readLink.href = isJa ? 'haiku-and-poems-reader-ja.html' : readLink.getAttribute('data-en-href'); readLink.textContent = isJa ? '読む →' : 'Read →'; }
+    if (readLink) { readLink.href = isJa ? 'haiku-and-poems-reader-ja' : readLink.getAttribute('data-en-href'); readLink.textContent = isJa ? '読む →' : 'Read →'; }
     if (downloadLink) { downloadLink.href = isJa ? downloadLink.getAttribute('data-ja-href') : 'assets/books/haiku-and-poems.epub'; downloadLink.textContent = isJa ? 'EPUBをダウンロード' : 'Download EPUB'; }
-    if (coverLink) coverLink.href = isJa ? 'haiku-and-poems-reader-ja.html' : 'haiku-and-poems-reader.html';
+    if (coverLink) coverLink.href = isJa ? 'haiku-and-poems-reader-ja' : 'haiku-and-poems-reader';
   }
   show(document.documentElement.lang || 'en');
   if (window.MutationObserver) {
