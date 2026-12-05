@@ -967,3 +967,16 @@ html:has(body.page-selected-works),body.page-selected-works{scroll-snap-type:non
     .page-selected-works .art-info p{margin-bottom:8px}
     .page-selected-works .work-view{margin-top:14px}
 }
+
+/* Selected Works: match Exhibition typography and text colours */
+body.page-selected-works{font-family:"Poppins",sans-serif;color:#fff}
+.page-selected-works .poster-content h1{font-family:"Hahmlet",serif;color:#fff}
+.page-selected-works .poster-dates{color:#aaa}
+.page-selected-works .art-info h2{font-family:"Poppins",sans-serif;color:#fff}
+.page-selected-works .art-info p{color:#ddd}
+.page-selected-works .art-info p.work-spec,.page-selected-works .view-work,.page-selected-works .book-read-link a{color:#aaa}
+.page-selected-works .view-work:hover,.page-selected-works .book-read-link a:hover{color:#fff}
+.page-selected-works .author-name{color:#fff}
+.page-selected-works .author-line{color:#ccc;opacity:1}
+.page-selected-works .closing-note{color:#ccc}
+.page-selected-works .closing-enquiry,.page-selected-works .site-footer{color:#eee}
