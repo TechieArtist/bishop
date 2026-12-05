@@ -29,7 +29,8 @@
     // ----- contact -----
     { sel: '.contact-box h1', ja: ['お問い合わせ'] },
     { sel: '.contact-place', ja: ['ニューヨーク、ブルックリン'] },
-    { sel: '.contact-lead', ja: ['展覧会・取材に関するお問い合わせ：'] },
+    { sel: '.contact-lead', ja: ['展覧会・貸出・購入・出版・取材に関するお問い合わせ：'] },
+    { sel: '.contact-category', ja: ['展覧会・貸出について', '購入について', '出版について', '取材について'] },
 
     // ----- about: CV -----
     { sel: '.cv-title', ja: ['略歴'] },
