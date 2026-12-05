@@ -774,3 +774,28 @@ header .brand {
   .cv-title{ font-size: 1.7rem; }
   .cv-list li{ font-size: 1rem; grid-template-columns: 3.6rem 1fr; }
 }
+
+/* Unify About/Contact header with the rest of the site */
+header{padding:15px 200px}
+header .brand{font-size:1.5em}
+.navigation-items a{font-size:1em}
+header .lang-toggle{color:var(--ab-fg)}
+.scroll-toggle{z-index:1002}
+button.scroll-icon{width:48px;height:48px;padding:0;background:none;border:0;position:relative}
+button.scroll-icon::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;border-right:3px solid var(--ab-fg);border-bottom:3px solid var(--ab-fg);transform:translate(-50%,-62%) rotate(45deg)}
+button#dashDown,button#dashUp{transform:none}
+button#dashUp::after{transform:translate(-50%,-38%) rotate(225deg)}
+@media (max-width:1040px){
+  header{padding:12px 20px}
+  .menu-btn{display:block;width:40px;height:40px;background:url('../assets/images/menu.png') center/30px no-repeat;filter:invert(1);cursor:pointer;z-index:1001}
+  .menu-btn.active{background:none;filter:none}
+}
+@media (max-width:768px){
+  header{padding:12px 20px}
+  header .brand{font-size:1.5em}
+}
+@media (max-width:1040px) and (prefers-color-scheme:dark){
+  .menu-btn{filter:none}
+}
+header{background:linear-gradient(to bottom,rgba(255,255,255,.94),rgba(255,255,255,.72) 62%,rgba(255,255,255,0))}
+@media (prefers-color-scheme:dark){header{background:linear-gradient(to bottom,rgba(0,0,0,.94),rgba(0,0,0,.72) 62%,rgba(0,0,0,0))}}

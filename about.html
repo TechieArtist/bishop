@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="About Evan Butler (b. 2002, Brooklyn NY) — self-taught artist and writer working across painting, digital media, animation, and 3D design.">
   <title>About Evan Butler</title>
-  <link rel="stylesheet" href="css/aboutstyle.css?v=4">
+  <link rel="stylesheet" href="css/aboutstyle.css?v=7">
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
@@ -164,8 +164,8 @@
 </div>
 
 <div class="scroll-toggle" id="scrollToggle">
-  <span class="scroll-icon" id="dashDown" role="button" aria-label="Scroll down" tabindex="0" onclick="document.querySelector('.about-box').scrollIntoView({behavior:'smooth', block:'end'})"></span>
-  <span class="scroll-icon" id="dashUp" role="button" aria-label="Scroll up" tabindex="0" onclick="window.scrollTo({top:0, behavior:'smooth'})" style="display:none;"></span>
+  <button type="button" class="scroll-icon" id="dashDown" aria-label="Scroll down"></button>
+  <button type="button" class="scroll-icon" id="dashUp" aria-label="Scroll up" style="display:none;"></button>
 </div>
 
 <script src="app.js"></script>
@@ -183,6 +183,8 @@ menuBtn.addEventListener("click", () => {
 <script>
   const dashDown = document.getElementById('dashDown');
   const dashUp = document.getElementById('dashUp');
+  dashDown.addEventListener('click', () => document.querySelector('.about-box').scrollIntoView({behavior:'smooth', block:'end'}));
+  dashUp.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 100) {
