@@ -117,6 +117,18 @@ img{display:block}
 .reader-prose p.gap-before{margin-top:3.2em}
 body.reader-sans .reader-prose p{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif}
 
+/* Book layout (default, Apple Books style): no space between paragraphs,
+   first-line indents instead, tighter leading, justified. The Spaced
+   option in Themes & Settings restores the spaced-paragraph layout. */
+body.reader-book-layout{--reader-line-height:1.5 !important}
+body.reader-book-layout.reader-ja{--reader-line-height:1.75 !important}
+body.reader-book-layout .reader-prose p{
+    margin:0;text-indent:1.5em;text-align:justify;hyphens:auto;
+}
+body.reader-book-layout.reader-ja .reader-prose p{text-indent:1em}
+body.reader-book-layout .reader-prose p:first-child{text-indent:0}
+body.reader-book-layout .reader-prose p.gap-before{margin-top:1.6em;text-indent:0}
+
 /* Japanese prose: serif JP stack, slightly more leading */
 .reader-ja .reader-prose p{
     font-family:Georgia,'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;

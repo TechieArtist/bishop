@@ -7,7 +7,7 @@
 <meta name="description" content="Baby, close your eyes — a short story by Evan Butler.">
 <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
-<link rel="stylesheet" href="css/reader.css?v=8">
+<link rel="stylesheet" href="css/reader.css?v=9">
 </head>
 <body>
 <div class="page-transition" id="pageTransition"></div>
@@ -174,6 +174,7 @@
         </div>
         <div class="sheet-row"><span>Font</span><div class="seg"><button id="fontSerif" type="button">Serif</button><button id="fontSans" type="button">Sans</button></div></div>
         <div class="sheet-row"><span>Line spacing</span><input id="lineRange" type="range" min="160" max="220" step="5" value="185" aria-label="Line spacing"></div>
+        <div class="sheet-row"><span>Paragraphs</span><div class="seg"><button id="layoutBook" type="button">Book</button><button id="layoutSpaced" type="button">Spaced</button></div></div>
         <div class="sheet-row"><span>Margins</span><div class="seg"><button id="marginNarrow" type="button">Narrow</button><button id="marginWide" type="button">Wide</button></div></div>
         <div class="sheet-row"><span>Reading</span><div class="seg"><button id="modePages" type="button">Pages</button><button id="modeScroll" type="button">Scroll</button></div></div>
     </section>
@@ -240,6 +241,7 @@ document.addEventListener('DOMContentLoaded', function(){
         document.body.style.setProperty('--reader-line-height', String((s.lineHeight || DEFAULT_LH) / 100));
         document.body.style.setProperty('--prose-max', (s.margins === 'wide' ? 640 : 510) + 'px');
         document.body.classList.toggle('reader-scroll', s.mode === 'scroll');
+        document.body.classList.toggle('reader-book-layout', s.layout !== 'spaced');
         var b = (s.brightness == null ? 100 : s.brightness);
         brightOverlay.style.opacity = String((100 - b) / 100);
         var fv = document.getElementById('fontSizeVal'); if (fv) fv.textContent = fs;
@@ -255,6 +257,9 @@ document.addEventListener('DOMContentLoaded', function(){
         var mn = document.getElementById('marginNarrow'), mw = document.getElementById('marginWide');
         if (mn) mn.classList.toggle('is-on', s.margins !== 'wide');
         if (mw) mw.classList.toggle('is-on', s.margins === 'wide');
+        var lb = document.getElementById('layoutBook'), ls = document.getElementById('layoutSpaced');
+        if (lb) lb.classList.toggle('is-on', s.layout !== 'spaced');
+        if (ls) ls.classList.toggle('is-on', s.layout === 'spaced');
         var mp = document.getElementById('modePages'), ms = document.getElementById('modeScroll');
         if (mp) mp.classList.toggle('is-on', s.mode !== 'scroll');
         if (ms) ms.classList.toggle('is-on', s.mode === 'scroll');
@@ -455,6 +460,8 @@ document.addEventListener('DOMContentLoaded', function(){
     document.getElementById('lineRange').addEventListener('input', function(e){
         settings.lineHeight = parseInt(e.target.value, 10); saveSettings(); applySettings();
     });
+    document.getElementById('layoutBook').addEventListener('click', function(){ settings.layout = 'book'; saveSettings(); applySettings(); });
+    document.getElementById('layoutSpaced').addEventListener('click', function(){ settings.layout = 'spaced'; saveSettings(); applySettings(); });
     document.getElementById('marginNarrow').addEventListener('click', function(){ settings.margins = 'narrow'; saveSettings(); applySettings(); });
     document.getElementById('marginWide').addEventListener('click', function(){ settings.margins = 'wide'; saveSettings(); applySettings(); });
     document.getElementById('modePages').addEventListener('click', function(){
