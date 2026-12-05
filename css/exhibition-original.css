@@ -980,3 +980,11 @@ body.page-selected-works{font-family:"Poppins",sans-serif;color:#fff}
 .page-selected-works .author-line{color:#ccc;opacity:1}
 .page-selected-works .closing-note{color:#ccc}
 .page-selected-works .closing-enquiry,.page-selected-works .site-footer{color:#eee}
+
+/* Selected Works polish: header fade, contrast, caption, tap target */
+body.page-selected-works header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba(0,0,0,.38) 62%,rgba(0,0,0,0))}
+.page-selected-works .art-info p.work-spec,.page-selected-works .view-work,.page-selected-works .book-read-link a{color:#ddd}
+.page-selected-works .book-label{display:block;margin-bottom:4px;color:#ccc;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.page-selected-works .view-work{min-height:44px;padding:10px 0}
+
+.page-selected-works .expand-icon{width:16px;height:16px;display:inline-block;vertical-align:-2px;margin-right:8px}
