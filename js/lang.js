@@ -84,11 +84,17 @@
     // selected-works.html
     { sel: '.page-selected-works .poster-content h1', ja: ['主な作品'] },
     { sel: '.page-selected-works .art-info h2', ja: ['エディトリアル', '無題', '人間の等景な内臓'] },
-    { sel: '.page-selected-works .art-info p', ja: [
+    { sel: '.page-selected-works .art-info p:not(.work-view)', ja: [
       'デジタルアート、3Dアート · 2026 · 非売品',
+      '寸法可変',
       'デジタルアート、コラージュ、AIトラッキングモデル · 2026 · 価格はお問い合わせください',
-      'デジタルアート、3Dアニメーション、コラージュ · 2026 · 非売品'
+      'シングルチャンネル・ビデオ · 0:08 · 無音 · 寸法可変 · エディション1点',
+      'デジタルアート、3Dアニメーション、コラージュ · 2026 · 非売品',
+      'シングルチャンネル・ビデオ・ループ · 0:17 · 無音 · 寸法可変'
     ] },
+    { sel: '.page-selected-works .view-work', ja: ['フルスクリーンで見る &#8599;', 'フルスクリーンで見る &#8599;', 'フルスクリーンで見る &#8599;'] },
+    { sel: '.page-selected-works .closing-note', ja: ['寸法可変とは、設置時に会場に合わせてサイズを決めることを意味します。縦横比は固定です。展示仕様はお問い合わせください。非売品の作品は展覧会への貸出が可能です。'] },
+    { sel: '.page-selected-works .closing-enquiry', ja: ['展覧会、貸出、購入に関するお問い合わせ<br><a href="mailto:bishopb429@gmail.com">bishopb429@gmail.com</a>'] },
     { sel: '.page-selected-works .book-read-link a', ja: [
       '<em>Vermillion</em>を読む（英語）&rarr;',
       '<em>The Price of Life</em>を読む（英語）&rarr;',

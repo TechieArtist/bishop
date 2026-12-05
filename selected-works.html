@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
-<link rel="stylesheet" href="css/exhibition-original.css?v=5">
+<link rel="stylesheet" href="css/exhibition-original.css?v=6">
 <link rel="stylesheet" href="css/desktop.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
@@ -72,6 +72,8 @@
       <div class="left">
         <h2>Editorial</h2>
         <p>Digital art, 3D art · 2026 · NFS</p>
+        <p class="work-spec">Dimensions variable</p>
+        <p class="work-view"><button type="button" class="view-work" data-work-index="0">View full-screen &#8599;</button></p>
       </div>
       <div class="right"></div>
     </div>
@@ -98,6 +100,8 @@
       <div class="left">
         <h2>Untitled</h2>
         <p>Digital art, collage, AI tracking model · 2026 · Price on request</p>
+        <p class="work-spec">Single-channel video · 0:08 · silent · dimensions variable · Edition of 1</p>
+        <p class="work-view"><button type="button" class="view-work" data-work-index="1">View full-screen &#8599;</button></p>
       </div>
       <div class="right"></div>
     </div>
@@ -124,6 +128,8 @@
       <div class="left">
         <h2>Isometric Innards of Man</h2>
         <p>Digital art, 3D animation, collage · 2026 · NFS</p>
+        <p class="work-spec">Single-channel video loop · 0:17 · silent · dimensions variable</p>
+        <p class="work-view"><button type="button" class="view-work" data-work-index="2">View full-screen &#8599;</button></p>
       </div>
       <div class="right"></div>
     </div>
@@ -136,6 +142,16 @@
 
 
 </div>
+
+<section class="selected-closing">
+  <a class="author-block" href="about.html">
+    <img class="author-photo" src="assets/images/EvanPortrait.jpg" alt="Evan Butler">
+    <span class="author-name">Evan Butler</span>
+    <span class="author-line">Artist and writer · 美術家と作家</span>
+  </a>
+  <p class="closing-note">Dimensions variable means each work is sized to the venue at installation; aspect ratio is fixed. Display specifications are available on request. NFS works are available for exhibition loan.</p>
+  <p class="closing-enquiry">For exhibition, loan, or acquisition enquiries<br><a href="mailto:bishopb429@gmail.com">bishopb429@gmail.com</a></p>
+</section>
 
  <footer class="site-footer">
     <p>©2026 by Evan Butler.<br>New York, Brooklyn<br><a href="mailto:bishopb429@gmail.com">bishopb429@gmail.com</a></p>
@@ -304,6 +320,7 @@ document.querySelectorAll('a[href]').forEach(link => {
 <div class="lightbox" id="lightbox">
   <div class="lightbox-close" id="lightboxClose">&times;</div>
   <div class="lightbox-track" id="lightboxTrack"></div>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
 </div>
 
 
@@ -312,6 +329,12 @@ document.querySelectorAll('a[href]').forEach(link => {
     const lightbox = document.getElementById('lightbox');
     const track = document.getElementById('lightboxTrack');
     const closeBtn = document.getElementById('lightboxClose');
+    const caption = document.getElementById('lightboxCaption');
+    const captions = [...document.querySelectorAll('.artwork')].map(work => {
+        const title = work.querySelector('.art-info h2')?.textContent.trim() || '';
+        const spec = work.querySelector('.work-spec')?.textContent.trim() || '';
+        return spec ? title + ' — ' + spec : title;
+    });
 
     const mediaItems = [];
     const sourceImgs = [];
@@ -430,6 +453,7 @@ document.querySelectorAll('a[href]').forEach(link => {
     function goToLightboxSlide(index){
         resetZoom();
         currentIndex = Math.max(0, Math.min(index, lightboxSlides.length - 1));
+        if (caption) caption.textContent = captions[currentIndex] || '';
         positionLightbox(0, true);
 
         lightboxSlides.forEach((slide, i) => {
@@ -538,6 +562,18 @@ document.querySelectorAll('a[href]').forEach(link => {
     function touchDist(a, b){
         return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
     }
+
+    document.querySelectorAll('.view-work').forEach(btn => {
+        btn.addEventListener('click', () => openLightbox(Number(btn.dataset.workIndex || 0)));
+    });
+    document.querySelectorAll('.artwork-frame:not(.no-zoom)').forEach((frame, i) => {
+        frame.tabIndex = 0;
+        frame.setAttribute('role', 'button');
+        frame.setAttribute('aria-label', 'View ' + (captions[i] || 'work') + ' full-screen');
+        frame.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i); }
+        });
+    });
 
     window.lightboxAPI = { go: goToLightboxSlide, index: () => currentIndex, isOpen: () => lightbox.classList.contains('active'), close: closeLightbox };
 
@@ -678,7 +714,7 @@ document.querySelectorAll('a[href]').forEach(link => {
 </script>
 
 <script src="js/desktop.js" defer></script>
-<script src="js/lang.js?v=19"></script>
+<script src="js/lang.js?v=20"></script>
 <script src="js/menu.js"></script>
 
 </body>
