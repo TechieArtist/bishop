@@ -73,16 +73,19 @@
 
 .work-related{
   display: inline-block;
-  margin-top: 14px;
+  margin-top: 20px;
   color: var(--v-fg);
-  font-size: 1rem;
-  font-weight: 300;
-  letter-spacing: .08em;
+  font-size: .72rem;
+  font-weight: 400;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: .55;
   line-height: 1.5;
   text-decoration: none;
 }
 
 .work-related:hover{
+  opacity: 1;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -124,4 +127,123 @@
   .work-media{
     max-height: 72vh;
   }
+}
+
+/* Full-screen work view */
+.work-open{
+  display: block;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  font: inherit;
+  color: inherit;
+}
+
+.work-open:focus-visible{
+  outline: 2px solid var(--v-fg);
+  outline-offset: 4px;
+}
+
+body.work-lightbox-open{
+  overflow: hidden;
+}
+
+.work-lightbox{
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  background: var(--v-bg);
+  color: var(--v-fg);
+}
+
+.work-lightbox[hidden]{
+  display: none;
+}
+
+.work-lightbox-figure{
+  height: 100%;
+  margin: 0;
+  padding: 56px 20px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.work-lightbox-media{
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.work-lightbox-img,
+.work-lightbox-video{
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.work-lightbox-caption{
+  margin-top: 18px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.work-lightbox-title{
+  display: block;
+  font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+  font-weight: 300;
+  letter-spacing: .04em;
+}
+
+.work-lightbox-meta{
+  display: block;
+  margin-top: 4px;
+  font-size: .95rem;
+  font-weight: 300;
+  letter-spacing: .04em;
+  color: var(--v-muted);
+}
+
+.work-lightbox-status{
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.work-lightbox-close{
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--v-fg);
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.work-lightbox-close:focus-visible{
+  outline: 2px solid var(--v-fg);
+  outline-offset: 2px;
+}
+
+/* Author block (styles also in v.css; kept here so this page is self-contained) */
+.page-selected-works .author-block{
+  margin-top: 8px;
+  margin-bottom: 56px;
 }

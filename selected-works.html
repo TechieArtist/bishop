@@ -6,12 +6,18 @@
   <meta name="description" content="Selected Works — Evan Butler.">
   <meta name="color-scheme" content="light dark">
   <title>Selected Works — Evan Butler</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Selected Works — Evan Butler">
+  <meta property="og:description" content="Editorial · Untitled · Isometric Innards of Man">
+  <meta property="og:image" content="https://evanatelier.com/assets/images/VermillionEditorial.jpg">
+  <meta property="og:url" content="https://evanatelier.com/selected-works.html">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/menu.css?v=3">
-  <link rel="stylesheet" href="css/v.css?v=9">
-  <link rel="stylesheet" href="css/selected-works.css?v=1">
+  <link rel="stylesheet" href="css/v.css?v=11">
+  <link rel="stylesheet" href="css/selected-works.css?v=2">
 </head>
 <body class="page-selected-works">
 <div class="page-transition" id="pageTransition"></div>
@@ -38,7 +44,9 @@
   <h1 class="selected-works-title">Selected Works</h1>
 
   <figure class="work-plate">
-    <img class="work-media" src="assets/images/VermillionEditorial.jpg" alt="Editorial — Vermillion Zyu Hung campaign artwork">
+    <button class="work-open" type="button" aria-label="Editorial — full screen / 全画面">
+      <img class="work-media" src="assets/images/VermillionEditorial.jpg" alt="Editorial — Vermillion Zyu Hung campaign artwork">
+    </button>
     <figcaption class="work-caption">
       <h2 class="work-title">Editorial</h2>
       <p class="work-meta">Digital art, 3D art · 2026</p>
@@ -48,7 +56,9 @@
   </figure>
 
   <figure class="work-plate">
-    <video class="work-media" src="assets/videos/Untitled2026.mp4" poster="assets/images/Untitled2026Poster.jpg" autoplay muted loop playsinline aria-label="Untitled, 2026 — digital art, collage, AI tracking model"></video>
+    <button class="work-open" type="button" aria-label="Untitled — full screen / 全画面">
+      <video class="work-media" src="assets/videos/Untitled2026.mp4" poster="assets/images/Untitled2026Poster.jpg" autoplay muted loop playsinline aria-label="Untitled, 2026 — digital art, collage, AI tracking model"></video>
+    </button>
     <figcaption class="work-caption">
       <h2 class="work-title">Untitled</h2>
       <p class="work-meta">Digital art, collage, AI tracking model · 2026</p>
@@ -58,14 +68,33 @@
   </figure>
 
   <figure class="work-plate">
-    <video class="work-media" src="assets/videos/IsometricInnards.mp4" poster="assets/images/IsometricInnardsPoster.jpg" autoplay muted loop playsinline aria-label="Isometric Innards of Man, 2026 — digital art, 3D animation, collage"></video>
+    <button class="work-open" type="button" aria-label="Isometric Innards of Man — full screen / 全画面">
+      <video class="work-media" src="assets/videos/IsometricInnards.mp4" poster="assets/images/IsometricInnardsPoster.jpg" autoplay muted loop playsinline aria-label="Isometric Innards of Man, 2026 — digital art, 3D animation, collage"></video>
+    </button>
     <figcaption class="work-caption">
       <h2 class="work-title">Isometric Innards of Man</h2>
       <p class="work-meta">Digital art, 3D animation, collage · 2026</p>
       <p class="work-status">NFS</p>
     </figcaption>
   </figure>
+  <a class="author-block" href="about.html">
+    <img class="author-photo" src="assets/images/EvanPortrait.jpg" alt="Evan Butler">
+    <span class="author-name">Evan Butler</span>
+    <span class="author-line">Artist and writer · 美術家と作家</span>
+  </a>
 </main>
+
+<div class="work-lightbox" id="workLightbox" role="dialog" aria-modal="true" aria-label="Full screen / 全画面" hidden>
+  <button class="work-lightbox-close" id="workLightboxClose" type="button" aria-label="Close / 閉じる">&times;</button>
+  <figure class="work-lightbox-figure">
+    <div class="work-lightbox-media" id="workLightboxMedia"></div>
+    <figcaption class="work-lightbox-caption">
+      <span class="work-lightbox-title" id="workLightboxTitle"></span>
+      <span class="work-lightbox-meta" id="workLightboxMeta"></span>
+      <span class="work-lightbox-status" id="workLightboxStatus"></span>
+    </figcaption>
+  </figure>
+</div>
 
 <footer class="site-footer">
   <p>©2026 by Evan Butler.<br>New York, Brooklyn<br><a href="mailto:bishopb429@gmail.com">bishopb429@gmail.com</a></p>
@@ -106,6 +135,79 @@ document.querySelectorAll('a[href]').forEach(link => {
     });
   }
 });
+</script>
+
+<script>
+(function () {
+  var lightbox = document.getElementById('workLightbox');
+  var mediaBox = document.getElementById('workLightboxMedia');
+  var closeBtn = document.getElementById('workLightboxClose');
+  var titleEl = document.getElementById('workLightboxTitle');
+  var metaEl = document.getElementById('workLightboxMeta');
+  var statusEl = document.getElementById('workLightboxStatus');
+  var lastOpener = null;
+
+  function openWork(btn) {
+    var plate = btn.closest('.work-plate');
+    var media = btn.querySelector('.work-media');
+    if (!plate || !media) return;
+    lastOpener = btn;
+    mediaBox.innerHTML = '';
+    var clone;
+    if (media.tagName === 'VIDEO') {
+      clone = document.createElement('video');
+      clone.src = media.getAttribute('src');
+      if (media.getAttribute('poster')) clone.poster = media.getAttribute('poster');
+      clone.controls = true;
+      clone.loop = true;
+      clone.playsInline = true;
+      clone.className = 'work-lightbox-video';
+      clone.setAttribute('aria-label', media.getAttribute('aria-label') || '');
+    } else {
+      clone = document.createElement('img');
+      clone.src = media.getAttribute('src');
+      clone.alt = media.getAttribute('alt') || '';
+      clone.className = 'work-lightbox-img';
+    }
+    mediaBox.appendChild(clone);
+    titleEl.textContent = plate.querySelector('.work-title').textContent;
+    metaEl.textContent = plate.querySelector('.work-meta').textContent;
+    statusEl.textContent = plate.querySelector('.work-status').textContent;
+    lightbox.hidden = false;
+    document.body.classList.add('work-lightbox-open');
+    closeBtn.focus();
+    if (clone.tagName === 'VIDEO') {
+      var played = clone.play();
+      if (played && played.catch) {
+        played.catch(function () {
+          clone.muted = true;
+          clone.play();
+        });
+      }
+    }
+  }
+
+  function closeWork() {
+    if (lightbox.hidden) return;
+    var video = mediaBox.querySelector('video');
+    if (video) video.pause();
+    mediaBox.innerHTML = '';
+    lightbox.hidden = true;
+    document.body.classList.remove('work-lightbox-open');
+    if (lastOpener) lastOpener.focus();
+  }
+
+  document.querySelectorAll('.work-open').forEach(function (btn) {
+    btn.addEventListener('click', function () { openWork(btn); });
+  });
+  closeBtn.addEventListener('click', closeWork);
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox || e.target.classList.contains('work-lightbox-figure')) closeWork();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeWork();
+  });
+})();
 </script>
 
 <script src="js/lang.js?v=13"></script>
