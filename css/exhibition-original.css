@@ -894,3 +894,14 @@ section{
 
 
 .site-footer a{ color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Selected Works: accompanying book covers */
+.page-selected-works .accompanying-book{
+    margin-top:56px;
+    text-align:center;
+}
+.page-selected-works .accompanying-book img{
+    width:min(340px,72vw);
+    display:block;
+    margin:0 auto;
+}
