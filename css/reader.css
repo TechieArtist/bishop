@@ -427,3 +427,10 @@ body.reader-scroll .reader-page.is-prose{overflow:visible}
 .reference-caption{font-size:13px;line-height:1.6}
 .art-cols{columns:2;column-gap:26px}
 .art-cols p{font-size:14px;line-height:1.55;text-align:justify}
+.reader-page.is-diagram{padding:56px 30px;overflow:hidden}
+.diagram-col{max-width:560px;margin:0 auto}
+.diagram-col .reader-prose-header{margin-bottom:22px}
+.diagram-figure{float:right;width:54%;margin:2px 0 12px 18px;shape-outside:url('../assets/images/DigestiveSystemDiagram.png');shape-image-threshold:.25;shape-margin:14px}
+.diagram-figure img{width:100%;display:block}
+.diagram-text p{font-size:15px;line-height:1.58;text-align:justify;margin:0 0 1em}
+.diagram-caption{clear:both;font-size:12px;line-height:1.5;margin-top:18px;color:#555}
