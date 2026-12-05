@@ -13,7 +13,13 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
 <link rel="stylesheet" href="css/menu.css?v=3">
 <link rel="stylesheet" href="css/volume.css?v=12">
-<link rel="stylesheet" href="css/books.css?v=9">
+<link rel="stylesheet" href="css/books.css?v=10">
+  <meta property="og:type" content="book">
+  <meta property="og:title" content="Baby, close your eyes — Evan Butler">
+  <meta property="og:description" content="Rinne is a nurse who sees the vitality of the people around her as a coloured halo above their heads.">
+  <meta property="og:image" content="https://evanatelier.com/assets/images/Volume2Cover.jpg">
+  <meta property="og:url" content="https://evanatelier.com/volume2.html">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="volume-page page-volume2">
@@ -53,6 +59,7 @@
 
   <p class="book-status"><span class="status-pill status-out" id="statusBabyEn">Out now</span><span class="status-pill status-out" id="statusBabyJa" hidden>公開中</span></p>
   <p class="book-read-wrap"><a class="book-read" id="readLink" href="baby-close-your-eyes.html" data-en-href="baby-close-your-eyes.html">Read →</a></p>
+  <p class="book-download-wrap"><a class="book-download" id="downloadLink" href="assets/books/baby-close-your-eyes.epub" data-ja-href="assets/books/baby-close-your-eyes-ja.epub" download>Download EPUB</a></p>
 
   <section class="story" id="story">
     <p class="story-label">Short Story — 読み切り</p>
@@ -129,6 +136,7 @@ document.querySelectorAll('a[href]').forEach(link => {
   var statusEn = document.getElementById('statusBabyEn');
   var statusJa = document.getElementById('statusBabyJa');
   var readLink = document.getElementById('readLink');
+  var downloadLink = document.getElementById('downloadLink');
   var coverLink = document.getElementById('babyCoverLink');
   function show(lang) {
     var isJa = lang === 'ja';
@@ -137,6 +145,7 @@ document.querySelectorAll('a[href]').forEach(link => {
     if (statusEn) statusEn.hidden = isJa;
     if (statusJa) statusJa.hidden = !isJa;
     if (readLink) { readLink.href = isJa ? 'baby-close-your-eyes-ja.html' : readLink.getAttribute('data-en-href'); readLink.textContent = isJa ? '読む →' : 'Read →'; }
+    if (downloadLink) { downloadLink.href = isJa ? downloadLink.getAttribute('data-ja-href') : 'assets/books/baby-close-your-eyes.epub'; downloadLink.textContent = isJa ? 'EPUBをダウンロード' : 'Download EPUB'; }
     if (coverLink) coverLink.href = isJa ? 'baby-close-your-eyes-ja.html' : 'baby-close-your-eyes.html';
   }
   show(document.documentElement.lang || 'en');

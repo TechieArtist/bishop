@@ -13,7 +13,13 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
 <link rel="stylesheet" href="css/menu.css?v=3">
 <link rel="stylesheet" href="css/volume.css?v=6">
-<link rel="stylesheet" href="css/books.css?v=9">
+<link rel="stylesheet" href="css/books.css?v=10">
+  <meta property="og:type" content="book">
+  <meta property="og:title" content="Haiku and Poems — Evan Butler">
+  <meta property="og:description" content="An ongoing haiku and poem collection.">
+  <meta property="og:image" content="https://evanatelier.com/assets/images/HaikuAndPoemsCover.jpg">
+  <meta property="og:url" content="https://evanatelier.com/haiku-and-poems.html">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="volume-page page-haiku-and-poems">
@@ -51,6 +57,7 @@
 
   <p class="book-status"><span class="status-pill status-out" id="statusHaikuEn">Ongoing</span><span class="status-pill status-out" id="statusHaikuJa" hidden>継続中</span></p>
   <p class="book-read-wrap"><a class="book-read" id="readLink" href="haiku-and-poems-reader.html" data-en-href="haiku-and-poems-reader.html">Read →</a></p>
+  <p class="book-download-wrap"><a class="book-download" id="downloadLink" href="assets/books/haiku-and-poems.epub" data-ja-href="assets/books/haiku-and-poems-ja.epub" download>Download EPUB</a></p>
 
   <section class="story" id="haikuAndPoemsStory">
     <h2 class="story-title">Haiku and Poems</h2>
@@ -127,12 +134,14 @@ document.querySelectorAll('a[href]').forEach(link => {
   var statusEn = document.getElementById('statusHaikuEn');
   var statusJa = document.getElementById('statusHaikuJa');
   var readLink = document.getElementById('readLink');
+  var downloadLink = document.getElementById('downloadLink');
   var coverLink = document.getElementById('haikuCoverLink');
   function show(lang) {
     var isJa = lang === 'ja';
     if (statusEn) statusEn.hidden = isJa;
     if (statusJa) statusJa.hidden = !isJa;
     if (readLink) { readLink.href = isJa ? 'haiku-and-poems-reader-ja.html' : readLink.getAttribute('data-en-href'); readLink.textContent = isJa ? '読む →' : 'Read →'; }
+    if (downloadLink) { downloadLink.href = isJa ? downloadLink.getAttribute('data-ja-href') : 'assets/books/haiku-and-poems.epub'; downloadLink.textContent = isJa ? 'EPUBをダウンロード' : 'Download EPUB'; }
     if (coverLink) coverLink.href = isJa ? 'haiku-and-poems-reader-ja.html' : 'haiku-and-poems-reader.html';
   }
   show(document.documentElement.lang || 'en');

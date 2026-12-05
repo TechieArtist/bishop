@@ -223,3 +223,7 @@ body.page-books header.header-scrolled{
   transition:background .2s ease,color .2s ease;
 }
 .book-read:hover{background:#111;color:#fff}
+
+.book-download-wrap{margin:12px 0 0;text-align:center}
+.book-download{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:inherit;opacity:.65;text-decoration:none}
+.book-download:hover{opacity:1;text-decoration:underline}
