@@ -3,7 +3,7 @@
     // ----- all pages -----
     { sel: '.navigation-items a', ja: ['ホーム', 'プロフィール', 'お問い合わせ', '展覧会', '主な作品', '本'] },
     { sel: 'header .brand', ja: ['エヴァン・バトラー'] },
-    { sel: '.site-footer p', ja: ['©2026 Evan Butler<br>ニューヨーク、ブルックリン<br><a href="mailto:bishopb429@gmail.com">bishopb429@gmail.com</a>'] },
+    { sel: '.site-footer p', ja: ['©2026 Evan Butler<br>ブルックリン、ニューヨーク'] },
 
     // ----- home -----
     { sel: '.home .content p', ja: [
@@ -27,7 +27,7 @@
 
     // ----- contact -----
     { sel: '.contact-box h1', ja: ['お問い合わせ'] },
-    { sel: '.contact-place', ja: ['ニューヨーク、ブルックリン'] },
+    { sel: '.contact-place', ja: ['ブルックリン、ニューヨーク'] },
     { sel: '.contact-lead', ja: ['展覧会・貸出・購入・出版・取材に関するお問い合わせ：'] },
     { sel: '.contact-category', ja: ['展覧会・貸出について', '購入について', '出版について', '取材について'] },
 

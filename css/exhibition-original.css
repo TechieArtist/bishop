@@ -958,7 +958,7 @@ html:has(body.page-selected-works),body.page-selected-works{scroll-snap-type:non
 .page-selected-works .closing-note{max-width:620px;margin:0 auto;color:#c9c9c9;font-size:.94rem;line-height:1.75}
 .page-selected-works .closing-enquiry{margin-top:34px;color:#eee;line-height:1.8}
 .page-selected-works .closing-enquiry a{color:#fff;text-underline-offset:4px}
-.page-selected-works .site-footer{padding-top:34px}
+.page-selected-works .site-footer{padding-top:34px;color:#eee}
 .page-selected-works .lightbox-caption{
     position:absolute;left:20px;right:20px;bottom:22px;z-index:3;text-align:center;
     color:#eee;font-size:.9rem;letter-spacing:.03em;text-shadow:0 1px 12px #000;pointer-events:none;
