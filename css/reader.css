@@ -29,6 +29,7 @@ body.reader-dark{--page-bg:#16191a;--page-text:#e8e6df;--ground:#0e1112;--muted:
 body.reader-ja{--reader-line-height:2}
 body.reader-haiku{--ground:#d9d9d6}
 body.reader-gangster{--ground:#e3d34e}
+body.reader-model{--ground:#c9c9c7}
 
 /* Chrome colours (pill, sheets, close buttons): light by default, and
    following the system setting — so the close button stays readable in
