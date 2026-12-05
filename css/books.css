@@ -196,6 +196,14 @@ body.page-books header.header-scrolled{
     border-top: 1px solid rgba(128, 128, 128, .35);
 }
 
+.poem-image{
+    display:block;
+    width:100%;
+    max-width:560px;
+    height:auto;
+    margin:0 0 36px;
+}
+
 .poem-title{
     font-family: "Hahmlet", serif;
     font-size: 1.35rem;
