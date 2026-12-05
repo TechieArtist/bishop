@@ -1,30 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Selected Works — Evan Butler.">
-  <meta name="color-scheme" content="light dark">
-  <title>Selected Works — Evan Butler</title>
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Selected Works — Evan Butler">
-  <meta property="og:description" content="Editorial · Untitled · Isometric Innards of Man">
-  <meta property="og:image" content="https://evanatelier.com/assets/images/VermillionEditorial.jpg">
-  <meta property="og:url" content="https://evanatelier.com/selected-works.html">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Selected Works — Evan Butler.">
+<title>Selected Works — Evan Butler</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Selected Works — Evan Butler">
+<meta property="og:description" content="Editorial · Untitled · Isometric Innards of Man">
+<meta property="og:image" content="https://evanatelier.com/assets/images/VermillionEditorial.jpg">
+<meta property="og:url" content="https://evanatelier.com/selected-works.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/menu.css?v=3">
-  <link rel="stylesheet" href="css/v.css?v=11">
-  <link rel="stylesheet" href="css/selected-works.css?v=2">
+<link rel="stylesheet" href="css/exhibition-original.css?v=1">
+<link rel="stylesheet" href="css/desktop.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
+
+<link rel="stylesheet" href="css/menu.css?v=3">
 </head>
+ 
 <body class="page-selected-works">
 <div class="page-transition" id="pageTransition"></div>
 
+
+<div id="topSentinel" style="position:absolute; top:0; height:1px; width:1px;"></div>
+
+ 
 <header>
   <a href="index.html" class="brand">Atelier</a>
   <div class="menu-btn"></div>
+
+
+ 
   <div class="navigation">
     <div class="navigation-items">
       <span class="nav-group-label">Atelier</span>
@@ -40,73 +50,292 @@
   </div>
 </header>
 
-<main class="selected-works">
-  <h1 class="selected-works-title">Selected Works</h1>
 
-  <figure class="work-plate">
-    <button class="work-open" type="button" aria-label="Editorial — full screen / 全画面">
-      <img class="work-media" src="assets/images/VermillionEditorial.jpg" alt="Editorial — Vermillion Zyu Hung campaign artwork">
-    </button>
-    <figcaption class="work-caption">
-      <h2 class="work-title">Editorial</h2>
-      <p class="work-meta">Digital art, 3D art · 2026</p>
-      <p class="work-status">NFS</p>
-      <a class="work-related" href="volume3.html">The Model &rarr;</a>
-    </figcaption>
-  </figure>
+<section class="poster" style="background-image:none;">
+  <div class="poster-overlay"></div>
+  <div class="poster-content">
+    <h1>Selected Works</h1>
+    <p class="poster-subtitle">Evan Butler</p>
+    <p class="poster-dates">2026</p>
+  </div>
+</section>
 
-  <figure class="work-plate">
-    <button class="work-open" type="button" aria-label="Untitled — full screen / 全画面">
-      <video class="work-media" src="assets/videos/Untitled2026.mp4" poster="assets/images/Untitled2026Poster.jpg" autoplay muted loop playsinline aria-label="Untitled, 2026 — digital art, collage, AI tracking model"></video>
-    </button>
-    <figcaption class="work-caption">
-      <h2 class="work-title">Untitled</h2>
-      <p class="work-meta">Digital art, collage, AI tracking model · 2026</p>
-      <p class="work-status">Price on request</p>
-      <a class="work-related" href="gangster.html">Gangster &rarr;</a>
-    </figcaption>
-  </figure>
+<section class="commentary">
+  <p class="commentary-label">Selected Works · Evan Butler · 2026</p>
+  <p class="commentary-dash">—</p>
 
-  <figure class="work-plate">
-    <button class="work-open" type="button" aria-label="Isometric Innards of Man — full screen / 全画面">
-      <video class="work-media" src="assets/videos/IsometricInnards.mp4" poster="assets/images/IsometricInnardsPoster.jpg" autoplay muted loop playsinline aria-label="Isometric Innards of Man, 2026 — digital art, 3D animation, collage"></video>
-    </button>
-    <figcaption class="work-caption">
-      <h2 class="work-title">Isometric Innards of Man</h2>
-      <p class="work-meta">Digital art, 3D animation, collage · 2026</p>
-      <p class="work-status">NFS</p>
-    </figcaption>
-  </figure>
-  <a class="author-block" href="about.html">
-    <img class="author-photo" src="assets/images/EvanPortrait.jpg" alt="Evan Butler">
-    <span class="author-name">Evan Butler</span>
-    <span class="author-line">Artist and writer · 美術家と作家</span>
-  </a>
-</main>
+  <p class="chapter-tag">Introduction</p>
+  <h2 class="chapter-title">Lorem Ipsum</h2>
 
-<div class="work-lightbox" id="workLightbox" role="dialog" aria-modal="true" aria-label="Full screen / 全画面" hidden>
-  <button class="work-lightbox-close" id="workLightboxClose" type="button" aria-label="Close / 閉じる">&times;</button>
-  <figure class="work-lightbox-figure">
-    <div class="work-lightbox-media" id="workLightboxMedia"></div>
-    <figcaption class="work-lightbox-caption">
-      <span class="work-lightbox-title" id="workLightboxTitle"></span>
-      <span class="work-lightbox-meta" id="workLightboxMeta"></span>
-      <span class="work-lightbox-status" id="workLightboxStatus"></span>
-    </figcaption>
-  </figure>
+  <p class="chapter-body">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+    veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+    commodo consequat.
+  </p>
+</section>
+
+<div class="catalogue" id="catalogue">
+
+  <!-- Selected Work 1: Editorial -->
+  <section class="artwork">
+    <div class="artwork-frame">
+      <img src="assets/images/VermillionEditorial.jpg" alt="Editorial">
+    </div>
+
+    <div class="art-info">
+      <div class="left">
+        <h2>Editorial</h2>
+        <p>Digital art, 3D art · 2026 · NFS</p>
+        <p><a href="volume3.html">The Model &rarr;</a></p>
+      </div>
+      <div class="right"></div>
+    </div>
+  </section>
+
+  <!-- Commentary -->
+  <section class="commentary">
+    <p class="commentary-dash">—</p>
+
+    <p class="chapter-tag">CHAPTER I</p>
+    <h2 class="chapter-title">Lorem Ipsum Dolor</h2>
+
+    <p class="chapter-body">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+      tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+      veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+      commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
+      velit esse cillum dolore eu fugiat nulla pariatur.
+    </p>
+  </section>
+
+  <!-- Selected Work 2: Untitled -->
+  <section class="artwork">
+    <div class="artwork-frame">
+      <div class="video-frame-wrap">
+        <img src="assets/images/Untitled2026Poster.jpg" class="video-poster-bg" alt="">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/images/Untitled2026Poster.jpg" data-lazy-video>
+          <source src="assets/videos/Untitled2026.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
+    <div class="art-info">
+      <div class="left">
+        <h2>Untitled</h2>
+        <p>Digital art, collage, AI tracking model · 2026 · Price on request</p>
+        <p><a href="gangster.html">Gangster &rarr;</a></p>
+      </div>
+      <div class="right"></div>
+    </div>
+  </section>
+
+  <!-- Commentary -->
+  <section class="commentary">
+    <p class="commentary-dash">—</p>
+
+    <p class="chapter-tag">CHAPTER II</p>
+    <h2 class="chapter-title">Sit Amet Consectetur</h2>
+
+    <p class="chapter-body">
+      Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+      accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae
+      ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt
+      explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut
+      odit aut fugit.
+    </p>
+  </section>
+
+  <!-- Selected Work 3: Isometric Innards of Man -->
+  <section class="artwork">
+    <div class="artwork-frame">
+      <div class="video-frame-wrap">
+        <img src="assets/images/IsometricInnardsPoster.jpg" class="video-poster-bg" alt="">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/images/IsometricInnardsPoster.jpg" data-lazy-video>
+          <source src="assets/videos/IsometricInnards.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
+    <div class="art-info">
+      <div class="left">
+        <h2>Isometric Innards of Man</h2>
+        <p>Digital art, 3D animation, collage · 2026 · NFS</p>
+      </div>
+      <div class="right"></div>
+    </div>
+  </section>
+
+  <!-- Commentary -->
+  <section class="commentary">
+    <p class="commentary-dash">—</p>
+
+    <p class="chapter-tag">CHAPTER III</p>
+    <h2 class="chapter-title">Adipiscing Elit Sed</h2>
+
+    <p class="chapter-body">
+      At vero eos et accusamus et iusto odio dignissimos ducimus qui
+      blanditiis praesentium voluptatum deleniti atque corrupti quos dolores
+      et quas molestias excepturi sint occaecati cupiditate non provident,
+      similique sunt in culpa qui officia deserunt mollitia animi, id est
+      laborum et dolorum fuga.
+    </p>
+  </section>
+
 </div>
 
-<footer class="site-footer">
-  <p>©2026 by Evan Butler.<br>New York, Brooklyn<br><a href="mailto:bishopb429@gmail.com">bishopb429@gmail.com</a></p>
+ <footer class="site-footer">
+    <p>©2026 by Evan Butler.<br>New York, Brooklyn<br><a href="mailto:bishopb429@gmail.com">bishopb429@gmail.com</a></p>
+ </footer>
+ 
+<footer>
+  <div class="media-icons">
+    <a href="https://www.facebook.com/evan.butler.9619"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/evan.t.butler/"><i class="fab fa-instagram"></i></a>
+  </div>
 </footer>
 
+<div class="scroll-toggle" id="scrollToggle">
+  <img src="assets/images/Dashup.PNG" alt="Scroll down" class="scroll-icon" id="dashDown" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">
+  <img src="assets/images/Dashdown.PNG" alt="Scroll up" class="scroll-icon" id="dashUp" onclick="window.scrollTo({top:0, behavior:'smooth'})" style="display:none;">
+</div>
+
+ 
+
+
+
+ 
 <script type="text/javascript">
-  var menuBtn = document.querySelector(".menu-btn");
-  var navigation = document.querySelector(".navigation");
+  //Javacript for responsive navigation menu
+  const menuBtn = document.querySelector(".menu-btn");
+  const navigation = document.querySelector(".navigation");
 
   menuBtn.addEventListener("click", () => {
     menuBtn.classList.toggle("active");
     navigation.classList.toggle("active");
+  });
+
+ document.querySelectorAll(".artwork").forEach(work => {
+
+    const slides = work.querySelectorAll(".art-slide");
+    const dots = work.querySelectorAll(".dot");
+    const slider = work.querySelector(".art-slider");
+
+    if (!slides.length || !slider) return;
+
+    let currentIndex = 0;
+    slides.forEach((slide, i) => {
+        if (slide.classList.contains("active")) currentIndex = i;
+    });
+
+    function positionSlides(offsetPx = 0, animate = false){
+        slides.forEach((slide, i) => {
+            slide.style.transition = animate ? "transform 0.35s ease" : "none";
+            slide.style.transform = `translateX(calc(${(i - currentIndex) * 100}% + ${offsetPx}px))`;
+        });
+    }
+
+    function goToSlide(index){
+        currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+        dots.forEach(dot => dot.classList.remove("active"));
+        if (dots[currentIndex]) dots[currentIndex].classList.add("active");
+        positionSlides(0, true);
+    }
+
+    positionSlides();
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+            goToSlide(index);
+        });
+    });
+
+    let startX = 0;
+    let dragOffset = 0;
+    let isDragging = false;
+
+    slider.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+        isDragging = true;
+    }, { passive: true });
+
+    slider.addEventListener("touchmove", (e) => {
+        if (!isDragging) return;
+        dragOffset = e.touches[0].clientX - startX;
+        positionSlides(dragOffset, false);
+    }, { passive: true });
+
+    slider.addEventListener("touchend", () => {
+        isDragging = false;
+        const swipeThreshold = 60;
+
+        if (Math.abs(dragOffset) > swipeThreshold){
+            if (dragOffset < 0 && currentIndex < slides.length - 1){
+                currentIndex++;
+            } else if (dragOffset > 0 && currentIndex > 0){
+                currentIndex--;
+            }
+        }
+
+        dragOffset = 0;
+        goToSlide(currentIndex);
+    }, { passive: true });
+
+});
+</script>
+
+<script>
+const lazyVideos = document.querySelectorAll('[data-lazy-video]');
+
+const videoObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const video = entry.target;
+    if (entry.isIntersecting) {
+      video.play().catch(()=>{});
+    } else {
+      video.pause();
+      video.classList.remove('playing');
+    }
+  });
+}, { threshold: 0.35 });
+
+lazyVideos.forEach(video => {
+  video.addEventListener('playing', () => {
+    video.classList.add('playing');
+  });
+  video.addEventListener('pause', () => {
+    video.classList.remove('playing');
+  });
+  videoObserver.observe(video);
+});
+</script>
+
+ <script>
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.artwork').forEach(work => {
+    fadeObserver.observe(work);
+  });
+</script>
+
+<script>
+  const dashDown = document.getElementById('dashDown');
+  const dashUp = document.getElementById('dashUp');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 100) {
+      dashDown.style.display = 'none';
+      dashUp.style.display = 'block';
+    } else {
+      dashDown.style.display = 'block';
+      dashUp.style.display = 'none';
+    }
   });
 </script>
 
@@ -137,80 +366,385 @@ document.querySelectorAll('a[href]').forEach(link => {
 });
 </script>
 
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-close" id="lightboxClose">&times;</div>
+  <div class="lightbox-track" id="lightboxTrack"></div>
+</div>
+
+
 <script>
-(function () {
-  var lightbox = document.getElementById('workLightbox');
-  var mediaBox = document.getElementById('workLightboxMedia');
-  var closeBtn = document.getElementById('workLightboxClose');
-  var titleEl = document.getElementById('workLightboxTitle');
-  var metaEl = document.getElementById('workLightboxMeta');
-  var statusEl = document.getElementById('workLightboxStatus');
-  var lastOpener = null;
+(function(){
+    const lightbox = document.getElementById('lightbox');
+    const track = document.getElementById('lightboxTrack');
+    const closeBtn = document.getElementById('lightboxClose');
 
-  function openWork(btn) {
-    var plate = btn.closest('.work-plate');
-    var media = btn.querySelector('.work-media');
-    if (!plate || !media) return;
-    lastOpener = btn;
-    mediaBox.innerHTML = '';
-    var clone;
-    if (media.tagName === 'VIDEO') {
-      clone = document.createElement('video');
-      clone.src = media.getAttribute('src');
-      if (media.getAttribute('poster')) clone.poster = media.getAttribute('poster');
-      clone.controls = true;
-      clone.loop = true;
-      clone.playsInline = true;
-      clone.className = 'work-lightbox-video';
-      clone.setAttribute('aria-label', media.getAttribute('aria-label') || '');
-    } else {
-      clone = document.createElement('img');
-      clone.src = media.getAttribute('src');
-      clone.alt = media.getAttribute('alt') || '';
-      clone.className = 'work-lightbox-img';
+    const mediaItems = [];
+    const sourceImgs = [];
+
+    document.querySelectorAll('.artwork-frame:not(.no-zoom)').forEach(frame => {
+        const slides = frame.querySelectorAll('.art-slide');
+        if (slides.length){
+            slides.forEach(slide => {
+                const video = slide.querySelector('video source');
+                const img = slide.querySelector('img');
+                if (video) { mediaItems.push({ type: 'video', src: video.getAttribute('src') }); sourceImgs.push(null); }
+                else if (img) { mediaItems.push({ type: 'img', src: img.getAttribute('src') }); sourceImgs.push(img); }
+            });
+        } else {
+            const video = frame.querySelector('video source');
+            const img = frame.querySelector(':scope > img, :scope .video-poster-bg');
+            if (video) { mediaItems.push({ type: 'video', src: video.getAttribute('src') }); sourceImgs.push(null); }
+            else if (frame.querySelector('img')) { mediaItems.push({ type: 'img', src: frame.querySelector('img').getAttribute('src') }); sourceImgs.push(frame.querySelector('img')); }
+        }
+    });
+
+    mediaItems.forEach((item, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'lightbox-slide';
+        slide.dataset.index = i;
+
+        if (item.type === 'img'){
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.draggable = false;
+            slide.appendChild(img);
+        } else {
+            const video = document.createElement('video');
+            video.src = item.src;
+            video.controls = true;
+            video.playsInline = true;
+            slide.appendChild(video);
+        }
+
+        track.appendChild(slide);
+    });
+
+    const lightboxSlides = track.querySelectorAll('.lightbox-slide');
+    let currentIndex = 0;
+
+    // ---- Zoom state (images only; videos keep their own controls) ----
+    const ZOOM_MIN = 1, ZOOM_MAX = 6;
+    let zoomScale = 1, zoomTX = 0, zoomTY = 0;
+    let openAnimTimer = null, closeTimer = null;
+
+    function currentImg(){
+        const slide = lightboxSlides[currentIndex];
+        return slide ? slide.querySelector('img') : null;
     }
-    mediaBox.appendChild(clone);
-    titleEl.textContent = plate.querySelector('.work-title').textContent;
-    metaEl.textContent = plate.querySelector('.work-meta').textContent;
-    statusEl.textContent = plate.querySelector('.work-status').textContent;
-    lightbox.hidden = false;
-    document.body.classList.add('work-lightbox-open');
-    closeBtn.focus();
-    if (clone.tagName === 'VIDEO') {
-      var played = clone.play();
-      if (played && played.catch) {
-        played.catch(function () {
-          clone.muted = true;
-          clone.play();
+
+    function clampPan(){
+        const img = currentImg();
+        if (!img){ zoomTX = 0; zoomTY = 0; return; }
+        const r = img.getBoundingClientRect();
+        const fitW = r.width / zoomScale, fitH = r.height / zoomScale;
+        const maxTX = Math.max(0, (fitW * zoomScale - window.innerWidth) / 2);
+        const maxTY = Math.max(0, (fitH * zoomScale - window.innerHeight) / 2);
+        zoomTX = Math.max(-maxTX, Math.min(maxTX, zoomTX));
+        zoomTY = Math.max(-maxTY, Math.min(maxTY, zoomTY));
+        if (zoomScale <= 1){ zoomTX = 0; zoomTY = 0; }
+    }
+
+    function applyZoom(animate){
+        const img = currentImg();
+        if (!img) return;
+        clampPan();
+        img.style.transition = animate ? 'transform 0.25s ease' : 'none';
+        if (zoomScale <= 1){
+            img.style.transform = '';
+            img.classList.remove('zoomed');
+        } else {
+            img.style.transform = `translate(${zoomTX}px, ${zoomTY}px) scale(${zoomScale})`;
+            img.classList.add('zoomed');
+        }
+    }
+
+    function resetZoom(){
+        zoomScale = 1; zoomTX = 0; zoomTY = 0;
+        lightboxSlides.forEach(slide => {
+            const im = slide.querySelector('img');
+            if (im){ im.style.transition = ''; im.style.transform = ''; im.classList.remove('zoomed'); }
         });
-      }
     }
-  }
 
-  function closeWork() {
-    if (lightbox.hidden) return;
-    var video = mediaBox.querySelector('video');
-    if (video) video.pause();
-    mediaBox.innerHTML = '';
-    lightbox.hidden = true;
-    document.body.classList.remove('work-lightbox-open');
-    if (lastOpener) lastOpener.focus();
-  }
+    function setZoom(newScale, animate){
+        zoomScale = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, newScale));
+        if (zoomScale <= 1){ zoomTX = 0; zoomTY = 0; }
+        applyZoom(animate);
+    }
 
-  document.querySelectorAll('.work-open').forEach(function (btn) {
-    btn.addEventListener('click', function () { openWork(btn); });
-  });
-  closeBtn.addEventListener('click', closeWork);
-  lightbox.addEventListener('click', function (e) {
-    if (e.target === lightbox || e.target.classList.contains('work-lightbox-figure')) closeWork();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeWork();
-  });
+    function rectInViewport(r){
+        return r && r.width > 10 && r.height > 10 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+    }
+
+    // FLIP transform that places the centred, fitted image over its page preview.
+    function flipTransform(img, srcRect){
+        const targetRect = img.getBoundingClientRect();
+        const s = Math.max(0.05, Math.min(1, srcRect.width / targetRect.width));
+        const dx = (srcRect.left + srcRect.width / 2) - (targetRect.left + targetRect.width / 2);
+        const dy = (srcRect.top + srcRect.height / 2) - (targetRect.top + targetRect.height / 2);
+        return `translate(${dx}px, ${dy}px) scale(${s})`;
+    }
+
+    function positionLightbox(offsetPx = 0, animate = false){
+        lightboxSlides.forEach((slide, i) => {
+            slide.style.transition = animate ? "transform 0.35s ease" : "none";
+            slide.style.transform = `translateX(calc(${(i - currentIndex) * 100}% + ${offsetPx}px))`;
+        });
+    }
+
+    function goToLightboxSlide(index){
+        resetZoom();
+        currentIndex = Math.max(0, Math.min(index, lightboxSlides.length - 1));
+        positionLightbox(0, true);
+
+        lightboxSlides.forEach((slide, i) => {
+            const video = slide.querySelector('video');
+            if (video){
+                if (i === currentIndex) video.play().catch(()=>{});
+                else video.pause();
+            }
+        });
+    }
+
+    function openLightbox(index){
+        if (closeTimer){ clearTimeout(closeTimer); closeTimer = null; }
+        if (openAnimTimer){ clearTimeout(openAnimTimer); openAnimTimer = null; }
+        currentIndex = index;
+        positionLightbox();
+        lightbox.classList.add('active');
+        goToLightboxSlide(index);
+
+        // Slow zoom in from the preview, ending centred and fitted.
+        const slide = lightboxSlides[currentIndex];
+        const img = slide ? slide.querySelector('img') : null;
+        if (!img) return;
+        const srcEl = sourceImgs[index] || null;
+        const srcRect = srcEl ? srcEl.getBoundingClientRect() : null;
+        if (rectInViewport(srcRect)){
+            img.style.transition = 'none';
+            img.style.transform = flipTransform(img, srcRect);
+            void img.offsetWidth;
+            img.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+            img.style.transform = 'translate(0px, 0px) scale(1)';
+            openAnimTimer = setTimeout(() => {
+                if (lightboxSlides[currentIndex] === slide && zoomScale === 1){
+                    img.style.transition = '';
+                    img.style.transform = '';
+                }
+            }, 600);
+        } else {
+            img.style.transition = 'none';
+            img.style.transform = 'scale(0.96)';
+            void img.offsetWidth;
+            img.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+            img.style.transform = 'translate(0px, 0px) scale(1)';
+            openAnimTimer = setTimeout(() => {
+                if (lightboxSlides[currentIndex] === slide && zoomScale === 1){
+                    img.style.transition = '';
+                    img.style.transform = '';
+                }
+            }, 500);
+        }
+    }
+
+    function closeLightbox(){
+        if (!lightbox.classList.contains('active')) return;
+        if (openAnimTimer){ clearTimeout(openAnimTimer); openAnimTimer = null; }
+        const slide = lightboxSlides[currentIndex];
+        const img = slide ? slide.querySelector('img') : null;
+        const srcEl = sourceImgs[currentIndex] || null;
+        const srcRect = srcEl ? srcEl.getBoundingClientRect() : null;
+        lightboxSlides.forEach(s => {
+            const video = s.querySelector('video');
+            if (video) video.pause();
+        });
+        // Snap back to fit first so the close animation starts from the centred work.
+        resetZoom();
+        lightbox.classList.remove('active');
+        if (img && rectInViewport(srcRect)){
+            img.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+            img.style.transform = flipTransform(img, srcRect);
+            if (closeTimer) clearTimeout(closeTimer);
+            closeTimer = setTimeout(() => { img.style.transition = ''; img.style.transform = ''; }, 450);
+        } else if (img){
+            if (closeTimer) clearTimeout(closeTimer);
+            closeTimer = setTimeout(() => { img.style.transition = ''; img.style.transform = ''; }, 500);
+        }
+    }
+
+    closeBtn.addEventListener('click', closeLightbox);
+
+    let mediaCursor = 0;
+    document.querySelectorAll('.artwork-frame:not(.no-zoom)').forEach(frame => {
+        const slides = frame.querySelectorAll('.art-slide');
+        const count = slides.length || 1;
+        const startIndex = mediaCursor;
+
+        frame.addEventListener('click', (e) => {
+            if (e.target.closest('a')) return;
+            let offsetIntoGroup = 0;
+            if (slides.length){
+                const activeSlide = frame.querySelector('.art-slide.active');
+                offsetIntoGroup = Array.from(slides).indexOf(activeSlide);
+                if (offsetIntoGroup < 0) offsetIntoGroup = 0;
+            }
+            openLightbox(startIndex + offsetIntoGroup);
+        });
+
+        mediaCursor += count;
+    });
+
+    let startX = 0;
+    let dragOffset = 0;
+    let isDragging = false;
+    let pinchState = null, panState = null, pinchMoved = false;
+    let lastTapTime = 0, lastTapX = 0, lastTapY = 0, lastDoubleTapTime = 0;
+
+    function touchDist(a, b){
+        return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    }
+
+    window.lightboxAPI = { go: goToLightboxSlide, index: () => currentIndex, isOpen: () => lightbox.classList.contains('active'), close: closeLightbox };
+
+    lightbox.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2 && currentImg()){
+            pinchState = { startDist: touchDist(e.touches[0], e.touches[1]), startScale: zoomScale };
+            pinchMoved = false;
+            isDragging = false;
+            panState = null;
+            // Snap the track back if a swipe drag was already under way.
+            dragOffset = 0;
+            positionLightbox(0, false);
+            e.preventDefault();
+        } else if (e.touches.length === 1){
+            if (zoomScale > 1 && currentImg()){
+                panState = { x: e.touches[0].clientX, y: e.touches[0].clientY, tx: zoomTX, ty: zoomTY, moved: false };
+                isDragging = false;
+            } else {
+                startX = e.touches[0].clientX;
+                isDragging = true;
+            }
+            dragOffset = 0;
+        }
+    }, { passive: false });
+
+    lightbox.addEventListener('touchmove', (e) => {
+        if (pinchState && e.touches.length >= 2){
+            e.preventDefault();
+            const d = touchDist(e.touches[0], e.touches[1]);
+            if (pinchState.startDist > 0){
+                const ns = pinchState.startScale * (d / pinchState.startDist);
+                if (Math.abs(ns - zoomScale) > 0.02) pinchMoved = true;
+                setZoom(ns, false);
+            }
+            return;
+        }
+        if (panState && e.touches.length === 1){
+            e.preventDefault();
+            const dx = e.touches[0].clientX - panState.x;
+            const dy = e.touches[0].clientY - panState.y;
+            if (Math.abs(dx) > 5 || Math.abs(dy) > 5) panState.moved = true;
+            zoomTX = panState.tx + dx;
+            zoomTY = panState.ty + dy;
+            applyZoom(false);
+            return;
+        }
+        if (!isDragging) return;
+        dragOffset = e.touches[0].clientX - startX;
+        positionLightbox(dragOffset, false);
+    }, { passive: false });
+
+    lightbox.addEventListener('touchend', (e) => {
+        if (pinchState){
+            if (e.touches.length < 2) pinchState = null;
+            dragOffset = 0;
+            isDragging = false;
+            return;
+        }
+        if (panState){
+            const wasPan = panState.moved;
+            panState = null;
+            if (wasPan){ dragOffset = 0; return; }
+        } else if (isDragging){
+            isDragging = false;
+            const swipeThreshold = 60;
+            const swiped = Math.abs(dragOffset) > swipeThreshold;
+            if (swiped){
+                if (dragOffset < 0 && currentIndex < lightboxSlides.length - 1){
+                    currentIndex++;
+                } else if (dragOffset > 0 && currentIndex > 0){
+                    currentIndex--;
+                }
+            }
+            dragOffset = 0;
+            goToLightboxSlide(currentIndex);
+            if (swiped) return;
+        }
+        // Double-tap to zoom in / out (images only, not on the close button or arrows).
+        const t = e.changedTouches && e.changedTouches[0];
+        if (t && currentImg() && !e.target.closest('.lightbox-close, .lightbox-arrow')){
+            const now = Date.now();
+            const dt = now - lastTapTime;
+            const dist = Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY);
+            if (dt < 320 && dist < 50){
+                lastTapTime = 0;
+                lastDoubleTapTime = now;
+                if (zoomScale > 1) setZoom(1, true); else setZoom(2.5, true);
+            } else {
+                lastTapTime = now;
+                lastTapX = t.clientX;
+                lastTapY = t.clientY;
+            }
+        }
+    }, { passive: true });
+
+    lightbox.addEventListener('touchcancel', () => {
+        pinchState = null;
+        panState = null;
+        isDragging = false;
+        dragOffset = 0;
+    }, { passive: true });
+
+    // Scroll-wheel / trackpad pinch zoom (desktop), images only.
+    lightbox.addEventListener('wheel', (e) => {
+        if (!currentImg()) return;
+        e.preventDefault();
+        setZoom(zoomScale * Math.exp(-e.deltaY * 0.002), false);
+    }, { passive: false });
+
+    lightbox.addEventListener('dblclick', (e) => {
+        if (Date.now() - lastDoubleTapTime < 500) return;
+        if (!currentImg() || e.target.closest('.lightbox-close, .lightbox-arrow')) return;
+        if (zoomScale > 1) setZoom(1, true); else setZoom(2.5, true);
+    });
+
+    // Stop Safari page pinch-zoom while the lightbox is open.
+    lightbox.addEventListener('gesturestart', (e) => { e.preventDefault(); }, { passive: false });
+
+    // Mouse drag to pan when zoomed (desktop).
+    let mousePan = null;
+    lightbox.addEventListener('mousedown', (e) => {
+        if (zoomScale > 1 && currentImg() && e.target.tagName === 'IMG'){
+            mousePan = { x: e.clientX, y: e.clientY, tx: zoomTX, ty: zoomTY };
+        }
+    });
+    window.addEventListener('mousemove', (e) => {
+        if (!mousePan) return;
+        zoomTX = mousePan.tx + (e.clientX - mousePan.x);
+        zoomTY = mousePan.ty + (e.clientY - mousePan.y);
+        applyZoom(false);
+    });
+    window.addEventListener('mouseup', () => { mousePan = null; });
+
+    window.addEventListener('resize', () => {
+        if (lightbox.classList.contains('active')) resetZoom();
+    });
 })();
 </script>
 
-<script src="js/lang.js?v=13"></script>
+<script src="js/desktop.js" defer></script>
+<script src="js/lang.js?v=16"></script>
 <script src="js/menu.js"></script>
+
 </body>
 </html>

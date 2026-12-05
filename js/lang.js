@@ -82,11 +82,18 @@
     { sel: '.page-v .volumes-intro', ja: ['本'] },
     { sel: '.page-v .volumes-signup-line', ja: ['新しい本を、メールで。'] },
     // selected-works.html
-    { sel: '.page-selected-works .selected-works-title', ja: ['主な作品'] },
-    { sel: '.page-selected-works .work-title', ja: ['エディトリアル', '無題', '人間の等景な内臓'] },
-    { sel: '.page-selected-works .work-meta', ja: ['デジタルアート、3Dアート · 2026', 'デジタルアート、コラージュ、AIトラッキングモデル · 2026', 'デジタルアート、3Dアニメーション、コラージュ · 2026'] },
-    { sel: '.page-selected-works .work-status', ja: ['非売品', '価格はお問い合わせください', '非売品'] },
-    { sel: '.page-selected-works .work-related', ja: ['麗人 &rarr;', '身請け &rarr;'] },
+    { sel: '.page-selected-works .poster-content h1', ja: ['主な作品'] },
+    { sel: '.page-selected-works .poster-subtitle', ja: ['エヴァン・バトラー'] },
+    { sel: '.page-selected-works .commentary-label', ja: ['主な作品 · エヴァン・バトラー · 2026年'] },
+    { sel: '.page-selected-works .chapter-tag', ja: ['はじめに', '第一章', '第二章', '第三章'] },
+    { sel: '.page-selected-works .art-info h2', ja: ['エディトリアル', '無題', '人間の等景な内臓'] },
+    { sel: '.page-selected-works .art-info p', ja: [
+      'デジタルアート、3Dアート · 2026 · 非売品',
+      '<a href="volume3.html">麗人 &rarr;</a>',
+      'デジタルアート、コラージュ、AIトラッキングモデル · 2026 · 価格はお問い合わせください',
+      '<a href="gangster.html">身請け &rarr;</a>',
+      'デジタルアート、3Dアニメーション、コラージュ · 2026 · 非売品'
+    ] },
     // volume/wiki page labels, tags, titles (names stay, words translate)
     { sel: '.page-shop .commentary-label-text', ja: [' · ショップ'] },
     { sel: '.page-shop .chapter-tag', ja: ['ショップ'] },
