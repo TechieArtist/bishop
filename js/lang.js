@@ -83,14 +83,16 @@
     { sel: '.page-v .volumes-signup-line', ja: ['新しい本を、メールで。'] },
     // selected-works.html
     { sel: '.page-selected-works .poster-content h1', ja: ['主な作品'] },
-    { sel: '.page-selected-works .poster-subtitle', ja: ['エヴァン・バトラー'] },
     { sel: '.page-selected-works .art-info h2', ja: ['エディトリアル', '無題', '人間の等景な内臓'] },
     { sel: '.page-selected-works .art-info p', ja: [
       'デジタルアート、3Dアート · 2026 · 非売品',
-      '<a href="volume3.html">麗人 &rarr;</a>',
       'デジタルアート、コラージュ、AIトラッキングモデル · 2026 · 価格はお問い合わせください',
-      '<a href="gangster.html">身請け &rarr;</a>',
       'デジタルアート、3Dアニメーション、コラージュ · 2026 · 非売品'
+    ] },
+    { sel: '.page-selected-works .book-read-link a', ja: [
+      '<em>Vermillion</em>を読む（英語）&rarr;',
+      '<em>The Price of Life</em>を読む（英語）&rarr;',
+      '<em>Isometric Innards of Man</em>を読む（英語）&rarr;'
     ] },
     // volume/wiki page labels, tags, titles (names stay, words translate)
     { sel: '.page-shop .commentary-label-text', ja: [' · ショップ'] },
