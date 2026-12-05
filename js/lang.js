@@ -97,9 +97,9 @@
     { sel: '.page-selected-works .closing-note', ja: ['寸法可変とは、設置時に会場に合わせてサイズを決めることを意味します。縦横比は固定です。展示仕様はお問い合わせください。非売品の作品は展覧会への貸出が可能です。'] },
     { sel: '.page-selected-works .closing-enquiry', ja: ['展覧会、貸出、購入に関するお問い合わせ<br><a href="mailto:bishopb429@gmail.com">bishopb429@gmail.com</a>'] },
     { sel: '.page-selected-works .book-read-link a', ja: [
-      '<em>Vermillion</em>を読む（英語）&rarr;',
-      '<em>The Price of Life</em>を読む（英語）&rarr;',
-      '<em>Isometric Innards of Man</em>を読む（英語）&rarr;'
+      'アートブック：<em>Vermillion</em>を読む（英語）&rarr;',
+      'アートブック：<em>The Price of Life</em>を読む（英語）&rarr;',
+      'アートブック：<em>Isometric Innards of Man</em>を読む（英語）&rarr;'
     ] },
     // volume/wiki page labels, tags, titles (names stay, words translate)
     { sel: '.page-shop .commentary-label-text', ja: [' · ショップ'] },
