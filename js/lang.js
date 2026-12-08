@@ -33,7 +33,7 @@
 
     // ----- about: CV -----
     { sel: '.cv-title', ja: ['略歴'] },
-    { sel: '.cv-heading', ja: ['学歴', '個展', '主な作品'] },
+    { sel: '.cv-heading', ja: ['学歴', '個展', '主な作品', '本'] },
     { sel: '.cv-list li', ja: [
       '<span class="cv-year"></span><span class="cv-text">独学</span>',
       '<span class="cv-year">2024</span><span class="cv-text">東京工業大学 AIシステム講座</span>',
@@ -45,7 +45,14 @@
       '<span class="cv-year">2026</span><span class="cv-text"><em>Dante\'s Inferno</em> — デジタルアート · 映像</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>Hungry Gull and the Water Vessel</em> — デジタルアート · アニメーション</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>Venus\'s Cycle</em> — AIアニメーション · 映像</span>',
-      '<span class="cv-year">2026</span><span class="cv-text"><em>Vagabond</em> — AIアニメーション · 3Dアニメーション · クレヨン</span>'
+      '<span class="cv-year">2026</span><span class="cv-text"><em>Vagabond</em> — AIアニメーション · 3Dアニメーション · クレヨン</span>',
+      '<span class="cv-year">2026</span><span class="cv-text"><em>Editorial</em> — デジタルアート、3Dアート</span>',
+      '<span class="cv-year">2026</span><span class="cv-text"><em>Untitled</em> — デジタルアート、コラージュ、AIトラッキングモデル</span>',
+      '<span class="cv-year">2026</span><span class="cv-text"><em>Isometric Innards of Man</em> — デジタルアート、3Dアニメーション、コラージュ</span>',
+      '<span class="cv-year">2026</span><span class="cv-text"><em>ベイビー、目を閉じて</em> — 公開中</span>',
+      '<span class="cv-year">2026</span><span class="cv-text"><em>俳句と詩</em> — 継続中</span>',
+      '<span class="cv-year">2027</span><span class="cv-text"><em>The Model（麗人）</em> — 執筆中</span>',
+      '<span class="cv-year"></span><span class="cv-text"><em>Gangster（身請け）</em> — 執筆中</span>'
     ] },
     { sel: '.cv-download', ja: ['略歴をダウンロード（PDF）'] },
 
