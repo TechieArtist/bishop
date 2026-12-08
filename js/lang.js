@@ -85,9 +85,9 @@
     ] },
 
     // ----- V pages (page-scoped: each rule matches exactly one page) -----
-    // v.html
-    { sel: '.page-v .volumes-intro', ja: ['本'] },
-    { sel: '.page-v .volumes-signup-line', ja: ['新しい本を、メールで。'] },
+    // books.html
+    { sel: '.page-books .volumes-intro', ja: ['本'] },
+    { sel: '.page-books .volumes-signup-line', ja: ['新しい本を、メールで。'] },
     // selected-works.html
     { sel: '.page-selected-works .poster-content h1', ja: ['主な作品'] },
     { sel: '.page-selected-works .art-info h2', ja: ['エディトリアル', '無題', '人間の等景な内臓'] },

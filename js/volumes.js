@@ -12,7 +12,7 @@
 // first, then the volume's page fades in on arrival.
 //
 // To add a volume, add one <figure class="volume-card"> inside
-// #volumeStage in v.html with its cover, data-title and data-title-ja. To remove
+// #volumeStage in books.html with its cover, data-title and data-title-ja. To remove
 // one, delete its figure.
 (function () {
   var stage = document.getElementById('volumeStage');

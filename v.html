@@ -1,118 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Books by Evan Butler.">
-  <meta name="color-scheme" content="light dark">
   <title>Books — Evan Butler</title>
-  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
-<link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/menu.css?v=3">
-  <link rel="stylesheet" href="css/v.css?v=11">
-  <meta property="og:type" content="book">
-  <meta property="og:title" content="Books — Evan Butler">
-  <meta property="og:description" content="Baby, close your eyes · The Model · Gangster · Haiku and Poems">
-  <meta property="og:image" content="https://evanatelier.com/assets/images/TheModelCover.jpg">
-  <meta property="og:url" content="https://evanatelier.com/v">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- Umami analytics -->
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="5d42d94d-6670-422f-8c96-4e17614e61c8"></script>
+  <link rel="canonical" href="https://evanatelier.com/books">
+  <meta http-equiv="refresh" content="0; url=books">
+  <script>window.location.replace('books' + window.location.search + window.location.hash);</script>
 </head>
-<body class="page-v">
-<div class="page-transition" id="pageTransition"></div>
-
-<header>
-  <a href="./" class="brand">Evan Butler</a>
-  <div class="menu-btn"></div>
-  <div class="navigation">
-    <div class="navigation-items">
-      <a href="./">Home</a>
-      <a href="about">About</a>
-      <a href="contact">Contact</a>
-      <span class="nav-divider" aria-hidden="true"></span>
-      <a href="exhibition">Exhibition</a>
-      <a href="selected-works">Selected Works</a>
-      <a href="v" class="active">Books</a>
-    </div>
-  </div>
-</header>
-
-<main class="volumes">
-  <p class="volumes-intro">Books</p>
-  <div class="volume-row" id="volumeRow">
-    <button class="volume-arrow prev" id="volumePrev" type="button" aria-label="Previous book">&#8249;</button>
-    <div class="volume-stage" id="volumeStage">
-      <div class="orbit-ring" aria-hidden="true"></div>
-      <figure class="volume-card" data-title="Baby, close your eyes" data-title-ja="ベイビー、目を閉じて" data-page="volume2" data-status="Out now" data-status-ja="公開中">
-        <img src="assets/images/Volume2Cover.jpg" alt="Baby, close your eyes — cover">
-      </figure>
-      <figure class="volume-card" data-title="The Model" data-title-ja="麗人" data-page="volume3" data-status="In progress" data-status-ja="執筆中">
-        <img src="assets/images/TheModelCover.jpg" alt="The Model — cover">
-      </figure>
-      <figure class="volume-card" data-title="Gangster" data-title-ja="身請け" data-page="gangster" data-status="In progress" data-status-ja="執筆中">
-        <img src="assets/images/GangsterCover.jpg" alt="Gangster — cover">
-      </figure>
-      <figure class="volume-card" data-title="Haiku and Poems" data-title-ja="俳句と詩" data-page="haiku-and-poems" data-status="Ongoing" data-status-ja="継続中">
-        <img src="assets/images/HaikuAndPoemsCover.jpg?v=2" alt="Haiku and Poems — cover">
-      </figure>
-    </div>
-    <button class="volume-arrow next" id="volumeNext" type="button" aria-label="Next book">&#8250;</button>
-  </div>
-  <h1 class="volume-title" id="volumeTitle" aria-live="polite">Baby, close your eyes</h1>
-  <p class="volume-status" id="volumeStatus" aria-live="polite">Out now</p>
-  <a class="author-block" href="about">
-    <img class="author-photo" src="assets/images/EvanPortrait.jpg" alt="Evan Butler">
-    <span class="author-name">Evan Butler</span>
-    <span class="author-line">Artist and writer · 美術家と作家</span>
-  </a>
-  <div class="volumes-signup">
-    <p class="volumes-signup-line">New books, by email.</p>
-    <script async data-uid="6b8a9ddfd4" src="https://v-71.kit.com/6b8a9ddfd4/index.js"></script>
-  </div>
-</main>
-
-<script type="text/javascript">
-    //Javacript for responsive navigation menu
-    const menuBtn = document.querySelector(".menu-btn");
-    const navigation = document.querySelector(".navigation");
-
-    menuBtn.addEventListener("click", () => {
-      menuBtn.classList.toggle("active");
-      navigation.classList.toggle("active");
-    });
-</script>
-
-<script>
-const pageTransition = document.getElementById('pageTransition');
-
-window.addEventListener('DOMContentLoaded', () => {
-  requestAnimationFrame(() => {
-    pageTransition.classList.add('fade-in');
-  });
-});
-
-document.querySelectorAll('a[href]').forEach(link => {
-  const href = link.getAttribute('href');
-  const isInternal = href && !href.startsWith('http') && !href.startsWith('#') && !href.startsWith('mailto:');
-
-  if (isInternal){
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      pageTransition.classList.remove('fade-in');
-      pageTransition.classList.add('fade-out');
-
-      setTimeout(() => {
-        window.location.href = href;
-      }, 600);
-    });
-  }
-});
-</script>
-
-<script src="js/lang.js?v=25"></script>
-<script src="js/menu.js"></script>
-<script src="js/volumes.js?v=8"></script>
+<body>
+  <p><a href="books">Books</a></p>
 </body>
 </html>
