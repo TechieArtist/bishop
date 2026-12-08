@@ -51,15 +51,11 @@
      live in their own layout, worked out separately. -->
 <div class="books-shelf single">
 <div class="book">
-  <a class="book-cover-link" href="the-model-reader" aria-label="Read The Model">
   <figure class="book-cover book-cover-physical">
     <img src="assets/images/TheModelBook.webp" alt="The Model — cover">
   </figure>
-  </a>
 
   <p class="book-status"><span class="status-pill status-out" id="statusModelEn">In progress</span><span class="status-pill status-out" id="statusModelJa" hidden>執筆中</span></p>
-  <p class="book-read-wrap"><a class="book-read" id="readLink" href="the-model-reader" data-en-href="the-model-reader">Read →</a></p>
-  <p class="book-download-wrap"><a class="book-download" id="downloadLink" href="assets/books/the-model.epub" download>Download EPUB</a></p>
   <a class="author-block" href="about">
     <img class="author-photo" src="assets/images/EvanPortrait.jpg" alt="Evan Butler">
     <span class="author-name">Evan Butler</span>
@@ -143,7 +139,6 @@ document.querySelectorAll('a[href]').forEach(link => {
   var labelJa = document.getElementById('modelLabelJa');
   var statusEn = document.getElementById('statusModelEn');
   var statusJa = document.getElementById('statusModelJa');
-  var readLink = document.getElementById('readLink');
   function show(lang) {
     var isJa = lang === 'ja';
     if (en) en.hidden = isJa;
@@ -152,7 +147,6 @@ document.querySelectorAll('a[href]').forEach(link => {
     if (labelJa) labelJa.hidden = !isJa;
     if (statusEn) statusEn.hidden = isJa;
     if (statusJa) statusJa.hidden = !isJa;
-    if (readLink) { readLink.href = isJa ? 'the-model-reader' : readLink.getAttribute('data-en-href'); readLink.textContent = isJa ? '読む（英語）→' : 'Read →'; }
   }
   show(document.documentElement.lang || 'en');
   if (window.MutationObserver) {
