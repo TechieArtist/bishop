@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Baby, close your eyes — a short story by Evan Butler.">
+<meta name="description" content="Baby, close your eyes — Revised edition coming 2027.">
 <title>Baby, close your eyes · Evan Butler</title>
 <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/books.css?v=11">
   <meta property="og:type" content="book">
   <meta property="og:title" content="Baby, close your eyes — Evan Butler">
-  <meta property="og:description" content="Rinne is a nurse who sees the vitality of the people around her as a coloured halo above their heads.">
+  <meta property="og:description" content="Revised edition coming 2027.">
   <meta property="og:image" content="https://evanatelier.com/assets/images/Volume2Cover.jpg">
   <meta property="og:url" content="https://evanatelier.com/volume2">
   <meta name="twitter:card" content="summary_large_image">
@@ -45,38 +45,22 @@
 
 
 
-<!-- The book, in the Books-page format: the cover rendered as a 3D book,
-     a status pill under it, then the pull title and blurb. The cover is
-     the link to the reader. The artworks live in their own layout,
-     worked out separately. -->
+<!-- Revised edition placeholder: the cover and the notice only.
+     The page stays up; the current text is replaced until the
+     revised edition arrives. -->
 <div class="books-shelf single">
 <div class="book">
-  <a class="book-cover-link" id="babyCoverLink" href="baby-close-your-eyes" aria-label="Read Baby, close your eyes">
   <figure class="book-cover book-cover-physical">
     <img src="assets/images/BabyBook.webp" alt="Baby, close your eyes — cover">
   </figure>
-  </a>
-
-  <p class="book-status"><span class="status-pill status-out" id="statusBabyEn">Out now</span><span class="status-pill status-out" id="statusBabyJa" hidden>公開中</span></p>
-  <p class="book-read-wrap"><a class="book-read" id="readLink" href="baby-close-your-eyes" data-en-href="baby-close-your-eyes">Read →</a></p>
-  <p class="book-download-wrap"><a class="book-download" id="downloadLink" href="assets/books/baby-close-your-eyes.epub" data-ja-href="assets/books/baby-close-your-eyes-ja.epub" download>Download EPUB</a></p>
-  <a class="author-block" href="about">
-    <img class="author-photo" src="assets/images/EvanPortrait.jpg" alt="Evan Butler">
-    <span class="author-name">Evan Butler</span>
-    <span class="author-line">Artist and writer · 美術家と作家</span>
-  </a>
 
   <section class="story" id="story">
-    <p class="story-label">Short Story — 読み切り</p>
-    <h2 class="story-title">Baby, close your eyes</h2>
-    <p class="story-subtitle">ベイビー、目を閉じて</p>
-
     <div class="story-summary" lang="en" id="storyEn">
-      <p>Rinne is a nurse who sees the vitality of the people around her as a coloured halo above their heads. The story follows her through one hospital shift, one night at home, and one night back in the ER.</p>
+      <p>Revised edition coming 2027.</p>
     </div>
 
     <div class="story-summary" lang="ja" id="storyJa" hidden>
-      <p>りんねは看護師で、まわりの人の生命力が、頭の上に色のハローとして見える。物語は、病院での勤務、家での一夜、そしてERに戻る一夜をたどる。</p>
+      <p>改訂版は2027年に出ます。</p>
     </div>
   </section>
 </div>
@@ -132,26 +116,16 @@ document.querySelectorAll('a[href]').forEach(link => {
 </script>
 
 <script>
-// The blurb, status pill, and cover link follow the site's language:
+// The revised-edition notice follows the site's language:
 // lang.js records the JP/EN toggle on <html lang>. Show the matching
 // text on load and whenever the toggle changes.
 (function () {
   var en = document.getElementById('storyEn');
   var ja = document.getElementById('storyJa');
-  var statusEn = document.getElementById('statusBabyEn');
-  var statusJa = document.getElementById('statusBabyJa');
-  var readLink = document.getElementById('readLink');
-  var downloadLink = document.getElementById('downloadLink');
-  var coverLink = document.getElementById('babyCoverLink');
   function show(lang) {
     var isJa = lang === 'ja';
     if (en) en.hidden = isJa;
     if (ja) ja.hidden = !isJa;
-    if (statusEn) statusEn.hidden = isJa;
-    if (statusJa) statusJa.hidden = !isJa;
-    if (readLink) { readLink.href = isJa ? 'baby-close-your-eyes-ja' : readLink.getAttribute('data-en-href'); readLink.textContent = isJa ? '読む →' : 'Read →'; }
-    if (downloadLink) { downloadLink.href = isJa ? downloadLink.getAttribute('data-ja-href') : 'assets/books/baby-close-your-eyes.epub'; downloadLink.textContent = isJa ? 'EPUBをダウンロード' : 'Download EPUB'; }
-    if (coverLink) coverLink.href = isJa ? 'baby-close-your-eyes-ja' : 'baby-close-your-eyes';
   }
   show(document.documentElement.lang || 'en');
   if (window.MutationObserver) {
