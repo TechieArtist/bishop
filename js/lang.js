@@ -101,7 +101,7 @@
     ] },
     { sel: '.page-selected-works .view-work', ja: ['<svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H3v6M3 3l6 6M15 3h6v6M21 3l-6 6M9 21H3v-6M3 21l6-6M15 21h6v-6M21 21l-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>フルスクリーンで見る', '<svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H3v6M3 3l6 6M15 3h6v6M21 3l-6 6M9 21H3v-6M3 21l6-6M15 21h6v-6M21 21l-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>フルスクリーンで見る', '<svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H3v6M3 3l6 6M15 3h6v6M21 3l-6 6M9 21H3v-6M3 21l6-6M15 21h6v-6M21 21l-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>フルスクリーンで見る'] },
     { sel: '.page-selected-works .closing-note', ja: ['寸法可変とは、設置時に会場に合わせてサイズを決めることを意味します。縦横比は固定です。展示仕様はお問い合わせください。非売品の作品は展覧会への貸出が可能です。'] },
-    { sel: '.page-selected-works .closing-enquiry', ja: ['展覧会、貸出、購入に関するお問い合わせ<br><a href="mailto:bishopb429@gmail.com">bishopb429@gmail.com</a>'] },
+    { sel: '.page-selected-works .closing-enquiry', ja: ['展覧会、貸出、購入に関するお問い合わせ<br><a href="mailto:work@evanatelier.com">work@evanatelier.com</a>'] },
     { sel: '.page-selected-works .book-label', ja: ['付随するアートブック','付随するアートブック','付随するアートブック'] },
     { sel: '.page-selected-works .book-read-link .book-title', ja: [
       '<em>Vermillion</em>',
