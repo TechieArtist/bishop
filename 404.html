@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found — Evan Butler</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/css/aboutstyle.css?v=7">
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png?v=3">
+  <link rel="apple-touch-icon" href="/assets/images/favicon.png?v=3">
+  <link rel="stylesheet" href="/css/menu.css?v=3">
+</head>
+<body>
+
+<header>
+  <a href="/" class="brand">Evan Butler</a>
+  <div class="menu-btn"></div>
+  <div class="navigation">
+    <div class="navigation-items">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a href="/exhibition">Exhibition</a>
+      <a href="/selected-works">Selected Works</a>
+      <a href="/books">Books</a>
+    </div>
+  </div>
+</header>
+
+<section class="contact-info">
+  <div class="contact-box">
+    <h1>Page not found</h1>
+    <div class="contact-place">This page doesn't exist, or it has moved.</div>
+
+    <hr class="section-divider">
+
+    <nav class="contact-categories" aria-label="Where to go next">
+      <a class="contact-category" href="/">Home</a>
+      <a class="contact-category" href="/selected-works">Selected Works</a>
+      <a class="contact-category" href="/exhibition">Exhibition</a>
+      <a class="contact-category" href="/books">Books</a>
+    </nav>
+  </div>
+</section>
+
+<script>
+const menuBtn = document.querySelector(".menu-btn");
+const navigation = document.querySelector(".navigation");
+menuBtn.addEventListener("click", () => {
+  menuBtn.classList.toggle("active");
+  navigation.classList.toggle("active");
+});
+</script>
+<script src="/js/menu.js"></script>
+</body>
+</html>
