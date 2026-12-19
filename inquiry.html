@@ -82,7 +82,7 @@
       Message / メッセージ
       <textarea name="message" id="inqMessage" required></textarea>
     </label>
-    <input class="inquiry-honey" type="text" name="_honey" id="inqHoney" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input class="inquiry-honey" type="checkbox" name="botcheck" id="inqHoney" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="inquiry-submit" type="submit" id="inqSubmit">Send inquiry / 送信</button>
     <p class="inquiry-status" id="inqStatus" role="status" aria-live="polite" hidden></p>
   </form>
@@ -166,7 +166,7 @@ document.querySelectorAll('a[href]').forEach(link => {
     var message = document.getElementById('inqMessage').value.trim();
     var type = typeSel.value;
     var work = workSel.value;
-    var honey = document.getElementById('inqHoney').value;
+    var botcheck = document.getElementById('inqHoney').checked;
 
     status.hidden = false;
     if (!name || !email || !message || email.indexOf('@') === -1) {
@@ -188,22 +188,22 @@ document.querySelectorAll('a[href]').forEach(link => {
     submit.textContent = 'Sending…';
     status.textContent = '';
 
-    fetch('https://formsubmit.co/ajax/work@evanatelier.com', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
       },
       body: JSON.stringify({
+        access_key: '519a13ae-dfda-463f-87a7-e5bf94954ba6',
         name: name,
         email: email,
-        type: type,
-        work: work,
-        message: message,
-        _subject: subject,
-        _replyto: email,
-        _template: 'table',
-        _honey: honey
+        replyto: email,
+        subject: subject,
+        message: 'Inquiry type: ' + type + '\n' +
+                 'Work: ' + work + '\n\n' +
+                 message,
+        botcheck: botcheck
       })
     }).then(function (res) {
       return res.json().then(function (data) {
