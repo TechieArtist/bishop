@@ -6,7 +6,7 @@
   <title>Contact — Evan Butler</title>
   <meta name="description" content="Contact Evan Butler for exhibition and press inquiries. Brooklyn, New York.">
   <link rel="stylesheet" href="css/aboutstyle.css?v=7">
-  <link rel="stylesheet" href="css/inquiry.css?v=2">
+  <link rel="stylesheet" href="css/inquiry.css?v=3">
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=4">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
 <link rel="stylesheet" href="css/menu.css?v=3">
@@ -47,18 +47,6 @@
   <div class="contact-box">
     <h1>Contact</h1>
     <div class="contact-place">Brooklyn, New York</div>
-
-    <hr class="section-divider">
-
-    <p class="contact-lead">For exhibition, loan, acquisition, publishing, and press inquiries:</p>
-    <a class="contact-email" href="mailto:work@evanatelier.com">work@evanatelier.com</a>
-
-    <nav class="contact-categories" aria-label="Inquiry types">
-      <a class="contact-category" href="#inquiryForm" data-type="Exhibition">Exhibition / loan inquiry</a>
-      <a class="contact-category" href="#inquiryForm" data-type="Acquisition">Acquisition inquiry</a>
-      <a class="contact-category" href="#inquiryForm" data-type="Publishing">Publishing inquiry</a>
-      <a class="contact-category" href="#inquiryForm" data-type="Press">Press inquiry</a>
-    </nav>
 
     <div class="contact-form-wrap">
   <form class="inquiry-form" id="inquiryForm" novalidate>
@@ -244,17 +232,10 @@ document.querySelectorAll('a[href]').forEach(link => {
     });
   });
 
-  document.querySelectorAll('.contact-category[data-type]').forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (typeMap[link.dataset.type.toLowerCase()]) typeSel.value = typeMap[link.dataset.type.toLowerCase()];
-      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
 })();
 </script>
 
-<script src="js/lang.js?v=33"></script>
+<script src="js/lang.js?v=34"></script>
 <script src="js/menu.js"></script>
 <!-- Kit sticky bar: V Volumes Announcements -->
 <script async data-uid="3893e690ee" src="https://v-71.kit.com/3893e690ee/index.js"></script>

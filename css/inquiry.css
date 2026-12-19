@@ -1,4 +1,7 @@
 /* Inquiry form page — compact, form first, no hero void. */
+/* Solid header ground (contact + inquiry only; this sheet loads nowhere
+   else) so scrolled content doesn't show through the fixed header. */
+header{ background:var(--ab-bg); }
 .page-inquiry .media-icons{ display:none; }
 .inquiry-wrap{ max-width:640px; margin:0 auto; padding:120px 24px 140px; }
 .inquiry-wrap h1{ font-size:2.6rem; line-height:1.15; margin:0 0 8px; }
@@ -40,6 +43,10 @@
 }
 
 /* Inquiry form embedded on Contact */
-.contact-form-wrap{ max-width:640px; margin-top:44px; text-align:left; scroll-margin-top:110px; }
+/* Center the whole contact column: mobile .contact-box is max-width:90%
+   with no auto margins in aboutstyle.css, which left-shifted everything
+   (centered text inside a left-hugging box read as off-center). */
+@media (max-width:768px){ .contact-box{ margin-inline:auto; } }
+.contact-form-wrap{ width:100%; max-width:640px; margin:44px auto 0; text-align:left; scroll-margin-top:110px; }
 .contact-form-wrap .inquiry-form{ scroll-margin-top:110px; }
 @media (max-width:768px){ .contact-form-wrap{ margin-top:36px; } }
