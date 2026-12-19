@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inquiry — Evan Butler</title>
+  <meta name="description" content="Inquiry form for Evan Butler — acquisition, exhibition and loan, publishing, and press inquiries.">
+  <link rel="stylesheet" href="css/aboutstyle.css?v=7">
+  <link rel="stylesheet" href="css/inquiry.css?v=1">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=4">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
+<link rel="stylesheet" href="css/menu.css?v=3">
+  <!-- Umami analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="5d42d94d-6670-422f-8c96-4e17614e61c8"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Evan Butler">
+<meta property="og:title" content="Inquiry — Evan Butler">
+<meta property="og:description" content="Inquiry form for Evan Butler — acquisition, exhibition and loan, publishing, and press inquiries.">
+<meta property="og:image" content="https://evanatelier.com/assets/images/share/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://evanatelier.com/inquiry">
+<link rel="canonical" href="https://evanatelier.com/inquiry">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="page-inquiry">
+<div class="page-transition" id="pageTransition"></div>
+
+<header>
+  <a href="./" class="brand">Evan Butler</a>
+  <div class="menu-btn"></div>
+  <div class="navigation">
+    <div class="navigation-items">
+      <a href="./">Home</a>
+      <a href="about">About</a>
+      <a href="contact">Contact</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a href="exhibition">Exhibition</a>
+      <a href="selected-works">Selected Works</a>
+      <a href="books">Books</a>
+    </div>
+  </div>
+</header>
+
+<main class="inquiry-wrap">
+  <h1>Inquiry</h1>
+  <p class="inquiry-lead">Acquisition, exhibition and loan, publishing, and press inquiries. お問い合わせはこちらから。</p>
+
+  <form class="inquiry-form" id="inquiryForm" novalidate>
+    <label>
+      Name / お名前
+      <input type="text" name="name" id="inqName" autocomplete="name" required>
+    </label>
+    <label>
+      Email / メールアドレス
+      <input type="email" name="email" id="inqEmail" autocomplete="email" required>
+    </label>
+    <label>
+      Inquiry type / お問い合わせの種類
+      <select name="type" id="inqType">
+        <option value="Acquisition">Acquisition / 購入</option>
+        <option value="Exhibition / loan">Exhibition / loan / 展覧会・貸出</option>
+        <option value="Publishing">Publishing / 出版</option>
+        <option value="Press">Press / 取材</option>
+        <option value="Other">Other / その他</option>
+      </select>
+    </label>
+    <label>
+      Work / 作品
+      <select name="work" id="inqWork">
+        <option value="Editorial">Editorial</option>
+        <option value="Untitled">Untitled</option>
+        <option value="Isometric Innards of Man">Isometric Innards of Man</option>
+        <option value="Vermillion art book">Vermillion art book</option>
+        <option value="The Price of Life">The Price of Life</option>
+        <option value="Isometric art book">Isometric art book</option>
+        <option value="Not work-specific" selected>Not work-specific / 作品を指定しない</option>
+      </select>
+    </label>
+    <label>
+      Message / メッセージ
+      <textarea name="message" id="inqMessage" required></textarea>
+    </label>
+    <input class="inquiry-honey" type="text" name="_honey" id="inqHoney" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="inquiry-submit" type="submit" id="inqSubmit">Send inquiry / 送信</button>
+    <p class="inquiry-status" id="inqStatus" role="status" aria-live="polite" hidden></p>
+  </form>
+
+  <p class="inquiry-fallback">Prefer email? <a href="mailto:work@evanatelier.com">work@evanatelier.com</a></p>
+</main>
+
+<div class="media-icons">
+  <a href="https://www.facebook.com/evan.butler.9619" aria-label="Evan Butler on Facebook"><i class="fab fa-facebook-f"></i></a>
+  <a href="https://www.instagram.com/evan.t.butler" aria-label="Evan Butler on Instagram"><i class="fab fa-instagram"></i></a>
+</div>
+
+<script>
+const menuBtn = document.querySelector(".menu-btn");
+const navigation = document.querySelector(".navigation");
+menuBtn.addEventListener("click", () => {
+  menuBtn.classList.toggle("active");
+  navigation.classList.toggle("active");
+});
+</script>
+
+<script>
+const pageTransition = document.getElementById('pageTransition');
+window.addEventListener('DOMContentLoaded', () => {
+  requestAnimationFrame(() => { pageTransition.classList.add('fade-in'); });
+});
+document.querySelectorAll('a[href]').forEach(link => {
+  const href = link.getAttribute('href');
+  const isInternal = href && !href.startsWith('http') && !href.startsWith('#') && !href.startsWith('mailto:');
+  if (isInternal){
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      pageTransition.classList.remove('fade-in');
+      pageTransition.classList.add('fade-out');
+      setTimeout(() => { window.location.href = href; }, 600);
+    });
+  }
+});
+</script>
+
+<script>
+(function () {
+  var form = document.getElementById('inquiryForm');
+  var status = document.getElementById('inqStatus');
+  var submit = document.getElementById('inqSubmit');
+  var typeSel = document.getElementById('inqType');
+  var workSel = document.getElementById('inqWork');
+
+  // Prefill from URL params: ?work=Editorial|Untitled|Isometric
+  // and ?type=Acquisition|Exhibition|Publishing|Press
+  var params = new URLSearchParams(window.location.search);
+  var workMap = {
+    'editorial': 'Editorial',
+    'untitled': 'Untitled',
+    'isometric': 'Isometric Innards of Man',
+    'isometric innards of man': 'Isometric Innards of Man',
+    'vermillion': 'Vermillion art book',
+    'vermillion art book': 'Vermillion art book',
+    'the price of life': 'The Price of Life',
+    'price of life': 'The Price of Life',
+    'isometric art book': 'Isometric art book'
+  };
+  var typeMap = {
+    'acquisition': 'Acquisition',
+    'exhibition': 'Exhibition / loan',
+    'exhibition / loan': 'Exhibition / loan',
+    'loan': 'Exhibition / loan',
+    'publishing': 'Publishing',
+    'press': 'Press',
+    'other': 'Other'
+  };
+  var w = (params.get('work') || '').toLowerCase();
+  if (workMap[w]) workSel.value = workMap[w];
+  var t = (params.get('type') || '').toLowerCase();
+  if (typeMap[t]) typeSel.value = typeMap[t];
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('inqName').value.trim();
+    var email = document.getElementById('inqEmail').value.trim();
+    var message = document.getElementById('inqMessage').value.trim();
+    var type = typeSel.value;
+    var work = workSel.value;
+    var honey = document.getElementById('inqHoney').value;
+
+    status.hidden = false;
+    if (!name || !email || !message || email.indexOf('@') === -1) {
+      status.textContent = 'Please fill in your name, a valid email, and a message.';
+      return;
+    }
+
+    var works2026 = ['Editorial', 'Untitled', 'Isometric Innards of Man'];
+    var subject;
+    if (work === 'Not work-specific') {
+      subject = type + ' inquiry';
+    } else if (works2026.indexOf(work) !== -1) {
+      subject = type + ' inquiry — ' + work + ', 2026';
+    } else {
+      subject = type + ' inquiry — ' + work;
+    }
+
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+    status.textContent = '';
+
+    fetch('https://formsubmit.co/ajax/work@evanatelier.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        type: type,
+        work: work,
+        message: message,
+        _subject: subject,
+        _replyto: email,
+        _template: 'table',
+        _honey: honey
+      })
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok || String(data.success) !== 'true') {
+          throw new Error(data.message || 'Send failed');
+        }
+        form.querySelectorAll('input, select, textarea').forEach(function (el) { el.disabled = true; });
+        submit.textContent = 'Sent';
+        status.textContent = 'Thank you. Your inquiry has been sent. Replies come from work@evanatelier.com.';
+      });
+    }).catch(function () {
+      submit.disabled = false;
+      submit.textContent = 'Send inquiry / 送信';
+      status.innerHTML = 'Something went wrong and your inquiry was not sent. ' +
+        'Please email <a href="mailto:work@evanatelier.com">work@evanatelier.com</a> instead.';
+    });
+  });
+})();
+</script>
+
+<script src="js/lang.js?v=32"></script>
+<script src="js/menu.js"></script>
+<!-- Kit sticky bar: V Volumes Announcements -->
+<script async data-uid="3893e690ee" src="https://v-71.kit.com/3893e690ee/index.js"></script>
+</body>
+</html>
