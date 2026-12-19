@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://evanatelier.com/</loc>
+  </url>
+  <url>
+    <loc>https://evanatelier.com/about</loc>
+    <image:image>
+      <image:loc>https://evanatelier.com/assets/images/EvanPortrait.jpg</image:loc>
+      <image:title>Evan Butler</image:title>
+      <image:caption>Portrait of Evan Butler, artist and writer</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://evanatelier.com/selected-works</loc>
+    <image:image>
+      <image:loc>https://evanatelier.com/assets/images/VermillionEditorial.jpg</image:loc>
+      <image:title>Editorial, 2026 — Evan Butler</image:title>
+      <image:caption>Editorial (2026) by Evan Butler, edition of 1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://evanatelier.com/assets/images/Untitled2026Poster.jpg</image:loc>
+      <image:title>Untitled, 2026 — Evan Butler</image:title>
+      <image:caption>Untitled (2026) by Evan Butler, edition of 1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://evanatelier.com/assets/images/IsometricInnardsPoster.jpg</image:loc>
+      <image:title>Isometric Innards of Man, 2026 — Evan Butler</image:title>
+      <image:caption>Isometric Innards of Man (2026) by Evan Butler, edition of 1</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://evanatelier.com/books</loc>
+  </url>
+  <url>
+    <loc>https://evanatelier.com/shop</loc>
+    <image:image>
+      <image:loc>https://evanatelier.com/assets/images/VermillionArtBookCover.jpg</image:loc>
+      <image:title>Vermillion art book — Evan Butler</image:title>
+      <image:caption>Cover of Vermillion, the art book by Evan Butler</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://evanatelier.com/contact</loc>
+  </url>
+  <url>
+    <loc>https://evanatelier.com/exhibition</loc>
+  </url>
+  <url>
+    <loc>https://evanatelier.com/inquiry</loc>
+  </url>
+</urlset>
