@@ -23,3 +23,33 @@
 .buy-button{display:inline-block;margin-top:10px;padding:12px 28px;border:1px solid currentColor;text-decoration:none;letter-spacing:.04em}
 .buy-button:hover{opacity:.75}
 .product-note{font-size:.9rem;opacity:.8}
+
+.preview-gallery{margin-top:36px;display:grid;gap:28px}
+.preview-gallery figure{margin:0}
+.preview-gallery img{width:100%;display:block}
+.preview-gallery figcaption{margin-top:8px;font-size:.85rem;opacity:.75;text-align:center;letter-spacing:.03em}
+
+/* Shop polish 2026-12-19: product first, no inherited hero void */
+body.page-shop .commentary{padding:110px 20px 0;max-width:760px;margin:0 auto}
+body.page-shop .commentary-label,body.page-shop .commentary-dash{display:none}
+body.page-shop .chapter-tag{margin:0 0 6px}
+body.page-shop .chapter-title{margin:0;font-size:2rem}
+body.page-shop .media-icons{display:none}
+.shop{padding-top:18px}
+.shop-principle{font-size:1rem;text-align:left;margin:0 0 28px;opacity:.85}
+.product{display:flex;flex-direction:column}
+.product .story-label{order:1}
+.product .story-title{order:2;text-align:left;margin:4px 0 14px}
+.product-cover{order:3;width:min(300px,72vw);margin:0 auto}
+.product .story-summary{order:4;text-align:left;margin:18px 0 0}
+.product .preview-gallery{order:5}
+.buy-button{background:#111;color:#fff;border-color:#111}
+@media (prefers-color-scheme:dark){.buy-button{background:#fff;color:#111;border-color:#fff}}
+@media (min-width:701px){
+  .product{display:grid;grid-template-columns:300px 1fr;column-gap:36px;align-items:start}
+  .product .story-label{grid-column:1/-1}
+  .product-cover{grid-column:1;grid-row:2/span 2;width:300px}
+  .product .story-title{grid-column:2;grid-row:2;margin-top:0}
+  .product .story-summary{grid-column:2;grid-row:3;margin-top:0}
+  .product .preview-gallery{grid-column:1/-1}
+}
