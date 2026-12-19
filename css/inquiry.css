@@ -50,3 +50,9 @@ header{ background:var(--ab-bg); }
 .contact-form-wrap{ width:100%; max-width:640px; margin:44px auto 0; text-align:left; scroll-margin-top:110px; }
 .contact-form-wrap .inquiry-form{ scroll-margin-top:110px; }
 @media (max-width:768px){ .contact-form-wrap{ margin-top:36px; } }
+
+/* Contact socials: Instagram + X, icon + handle, centered row */
+.contact-socials{ flex-direction:row; justify-content:center; align-items:center; flex-wrap:wrap; gap:18px 34px; margin-top:8px; }
+.contact-socials .contact-link{ display:inline-flex; align-items:center; gap:9px; }
+.contact-socials .ig-icon{ width:1.25em; height:1.25em; flex:none; }
+.contact-socials .x-icon{ width:1.05em; height:1.05em; fill:currentColor; flex:none; }
