@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
 <link rel="stylesheet" href="css/menu.css?v=3">
 <link rel="stylesheet" href="css/volume.css?v=13">
-<link rel="stylesheet" href="css/shop.css?v=4">
+<link rel="stylesheet" href="css/shop.css?v=5">
   <!-- Umami analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="5d42d94d-6670-422f-8c96-4e17614e61c8"></script>
 </head>
@@ -56,10 +56,13 @@
 
 
     <!-- VERMILLION ART BOOK — checkout via Blurb Bookstore.
-         When the listing is live: replace the notify mailto href
-         with the Blurb listing URL and change the button text to
-         "Buy — printed and shipped by Blurb" (JA: 購入 — 印刷・発送はBlurb).
-         Add the price line then; do not show a price before it is set. -->
+         Notify signup is the Kit form "Vermillion Art Book — Notify"
+         (one shared embed, moved between the EN/JA slots by the
+         language script at the foot of the page).
+         When the Blurb listing is live: replace this Kit form with
+         a Buy button linking to the listing URL, text
+         "Buy — printed and shipped by Blurb" (JA: 購入 — 印刷・発送はBlurb),
+         and add the price line then; do not show a price before it is set. -->
     <section class="story product">
       <p class="story-label">Art book &middot; In progress</p>
       <img class="product-cover" src="assets/images/VermillionArtBookCover.jpg" alt="Vermillion art book cover">
@@ -68,7 +71,12 @@
         <p>The art book accompanying <em>Editorial</em> (2026), an edition-of-1 digital work. First-person writing on the climate the work was made in and the decisions behind it, with plates, studies, and references.</p>
         <p>8&times;10 in &middot; Softcover</p>
         <p>Available soon. Printed and shipped by Blurb.</p>
-        <p><a class="buy-button" href="mailto:work@evanatelier.com?subject=Vermillion%20art%20book%20%E2%80%94%20notify%20me">Get notified when it&rsquo;s ready</a></p>
+        <div class="notify-slot" id="notifySlotEn">
+          <p class="notify-heading">Get notified when it&rsquo;s ready.</p>
+          <div class="notify-form" id="vermillionNotify">
+            <script async data-uid="0d9629ebcf" src="https://v-71.kit.com/0d9629ebcf/index.js"></script>
+          </div>
+        </div>
         <p class="product-note">The work itself is an edition of 1. <a class="story-link" href="selected-works">Price on inquiry &rarr;</a></p>
       </div>
       <div class="preview-gallery">
@@ -104,7 +112,9 @@
         <p>エディション1点のデジタル作品《Editorial》（2026）に伴うアートブック。作品が生まれた空気と、その決断について一人称で書かれ、図版、習作、参照資料を収録。</p>
         <p>8&times;10インチ &middot; ソフトカバー</p>
         <p>近日発売。印刷・発送はBlurb。</p>
-        <p><a class="buy-button" href="mailto:work@evanatelier.com?subject=Vermillion%20art%20book%20%E2%80%94%20notify%20me">完成したら知らせを受け取る</a></p>
+        <div class="notify-slot" id="notifySlotJa">
+          <p class="notify-heading">準備ができたらお知らせします。</p>
+        </div>
         <p class="product-note">作品自体はエディション1点です。<a class="story-link" href="selected-works">価格はお問い合わせください &rarr;</a></p>
       </div>
       <div class="preview-gallery">
@@ -187,10 +197,16 @@ document.querySelectorAll('a[href]').forEach(link => {
 (function () {
   var en = document.getElementById('shopEn');
   var ja = document.getElementById('shopJa');
+  var notify = document.getElementById('vermillionNotify');
+  var slotEn = document.getElementById('notifySlotEn');
+  var slotJa = document.getElementById('notifySlotJa');
   function show(lang) {
     var isJa = lang === 'ja';
     if (en) en.hidden = isJa;
     if (ja) ja.hidden = !isJa;
+    // One shared Kit embed: move it under the visible heading.
+    var slot = isJa ? slotJa : slotEn;
+    if (notify && slot && notify.parentNode !== slot) slot.appendChild(notify);
   }
   show(document.documentElement.lang || 'en');
   if (window.MutationObserver) {

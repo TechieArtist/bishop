@@ -53,3 +53,17 @@ body.page-shop .media-icons{display:none}
   .product .story-summary{grid-column:2;grid-row:3;margin-top:0}
   .product .preview-gallery{grid-column:1/-1}
 }
+
+/* Kit notify form (Vermillion) — one shared embed in the product block */
+.notify-slot{margin-top:18px}
+.notify-heading{margin:0 0 10px;font-weight:500;letter-spacing:.02em}
+.notify-form{max-width:100%}
+.notify-form .formkit-form{max-width:100%!important;margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:none!important}
+.notify-form .formkit-fields{display:flex;gap:8px;flex-wrap:wrap}
+.notify-form .formkit-field{flex:1 1 200px;margin:0!important}
+.notify-form .formkit-input{width:100%;box-sizing:border-box}
+.notify-form .formkit-submit{flex:0 0 auto;margin:0!important}
+.notify-form .formkit-powered-by-convertkit-container{display:none!important}
+@media (max-width:480px){.notify-form .formkit-submit{flex:1 1 100%}}
+.notify-form .formkit-alert{margin:0!important}
+.notify-form .formkit-fields{margin-top:0!important}
