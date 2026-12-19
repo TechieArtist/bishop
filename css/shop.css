@@ -26,7 +26,7 @@
 
 .preview-gallery{margin-top:36px;display:grid;gap:28px}
 .preview-gallery figure{margin:0}
-.preview-gallery img{width:100%;display:block}
+.preview-gallery img{width:100%;height:auto;display:block}
 .preview-gallery figcaption{margin-top:8px;font-size:.85rem;opacity:.75;text-align:center;letter-spacing:.03em}
 
 /* Shop polish 2026-12-19: product first, no inherited hero void */
