@@ -38,3 +38,8 @@
   .inquiry-wrap h1{ font-size:2.1rem; }
   .inquiry-submit{ width:100%; }
 }
+
+/* Inquiry form embedded on Contact */
+.contact-form-wrap{ max-width:640px; margin-top:44px; text-align:left; scroll-margin-top:110px; }
+.contact-form-wrap .inquiry-form{ scroll-margin-top:110px; }
+@media (max-width:768px){ .contact-form-wrap{ margin-top:36px; } }
