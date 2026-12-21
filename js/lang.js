@@ -44,7 +44,7 @@
       '<span class="cv-year">2026</span><span class="cv-text"><em>Hungry Gull and the Water Vessel</em> — デジタルアート · アニメーション</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>Venus\'s Cycle</em> — AIアニメーション · 映像</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>Vagabond</em> — AIアニメーション · 3Dアニメーション · クレヨン</span>',
-      '<span class="cv-year">2026</span><span class="cv-text"><em>Editorial</em> — デジタルアート、3Dアート</span>',
+      '<span class="cv-year">2026</span><span class="cv-text"><em>Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt</em> — デジタルアート、3Dアート</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>Untitled</em> — デジタルアート、コラージュ、AIトラッキングモデル</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>Isometric Innards of Man</em> — デジタルアート、3Dアニメーション、コラージュ</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>ベイビー、目を閉じて</em> — 公開中</span>',
@@ -88,11 +88,11 @@
     { sel: '.page-books .volumes-signup-line', ja: ['新しい本を、メールで。'] },
     // selected-works.html
     { sel: '.page-selected-works .poster-content h1', ja: ['主な作品'] },
-    { sel: '.page-selected-works .art-info h2', ja: ['エディトリアル', '無題', '人間の等景な内臓'] },
+    { sel: '.page-selected-works .art-info h2', ja: ['Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt', '無題', '人間の等景な内臓'] },
     { sel: '.page-selected-works .art-info p:not(.work-view)', ja: [
       'デジタルアート、3Dアート · 2026 · 価格はお問い合わせください',
       '寸法可変 · エディション1点',
-      '<a href="inquiry?work=Editorial&type=Acquisition">お問い合わせ</a>',
+      '<a href="inquiry?work=Vermillion%20Zyu%20Hung%20Spring%2FSummer%202026%20%E2%80%94%20Aureate%20Maja%20Skirt&type=Acquisition">お問い合わせ</a>',
       'デジタルアート、コラージュ、AIトラッキングモデル · 2026 · 価格はお問い合わせください',
       'シングルチャンネル・ビデオ · 0:08 · 無音 · 寸法可変 · エディション1点',
       '<a href="inquiry?work=Untitled&type=Acquisition">お問い合わせ</a>',

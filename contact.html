@@ -71,7 +71,7 @@
     <label>
       Work / 作品
       <select name="work" id="inqWork">
-        <option value="Editorial">Editorial</option>
+        <option value="Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt">Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt</option>
         <option value="Untitled">Untitled</option>
         <option value="Isometric Innards of Man">Isometric Innards of Man</option>
         <option value="Vermillion art book">Vermillion art book</option>
@@ -140,11 +140,13 @@ document.querySelectorAll('a[href]').forEach(link => {
   var typeSel = document.getElementById('inqType');
   var workSel = document.getElementById('inqWork');
 
-  // Prefill from URL params: ?work=Editorial|Untitled|Isometric
+  // Prefill from URL params: ?work=<full campaign title>|Editorial (legacy)|Untitled|Isometric
   // and ?type=Acquisition|Exhibition|Publishing|Press
   var params = new URLSearchParams(window.location.search);
   var workMap = {
-    'editorial': 'Editorial',
+    'editorial': 'Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt',
+    'aureate maja skirt': 'Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt',
+    'vermillion zyu hung spring/summer 2026 — aureate maja skirt': 'Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt',
     'untitled': 'Untitled',
     'isometric': 'Isometric Innards of Man',
     'isometric innards of man': 'Isometric Innards of Man',
@@ -183,12 +185,12 @@ document.querySelectorAll('a[href]').forEach(link => {
       return;
     }
 
-    var works2026 = ['Editorial', 'Untitled', 'Isometric Innards of Man'];
+    var works2026 = ['Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt', 'Untitled', 'Isometric Innards of Man'];
     var subject;
     if (work === 'Not work-specific') {
       subject = type + ' inquiry';
     } else if (works2026.indexOf(work) !== -1) {
-      subject = type + ' inquiry — ' + work + ', 2026';
+      subject = type + ' inquiry — ' + work + (work.indexOf('2026') === -1 ? ', 2026' : '');
     } else {
       subject = type + ' inquiry — ' + work;
     }
