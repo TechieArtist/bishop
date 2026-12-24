@@ -27,12 +27,13 @@
 .page-canon .poster-content h1{font-family:"Hahmlet",serif;font-size:2rem;margin:0;color:#fff}
 @media (max-width:768px){.page-canon .poster{padding-top:104px}.page-canon .poster-content h1{font-size:1.7rem}}
 .page-canon .catalogue{padding-top:18px}
-html:has(body.page-canon),body.page-canon{height:auto;min-height:100vh}
-body.page-canon{font-family:"Poppins",sans-serif;color:#fff;background-attachment:fixed}
+body.page-canon{font-family:"Poppins",sans-serif;color:#fff}
 body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba(0,0,0,.38) 62%,rgba(0,0,0,0))}
 .page-canon .art-info h2{font-family:"Poppins",sans-serif;color:#fff}
 .page-canon .art-info p{color:#ddd}
 .page-canon .art-info p.work-spec{color:#ddd;font-size:.92rem}
+.page-canon .accompanying-book a{display:block;text-decoration:none;color:inherit}
+.page-canon .accompanying-book a:hover .book-title{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .page-canon .work-note{color:#aaa;font-size:.85rem}
 .page-canon .work-inquire{margin-top:2px}
 .page-canon .work-inquire a{color:#ddd;font-size:.92rem;letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px}
@@ -252,6 +253,12 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
       </div>
       <div class="right"></div>
     </div>
+      <div class="accompanying-book">
+      <a href="vermillion-art-book">
+        <img src="assets/images/SelectedVermillionBook.png" alt="Vermillion, 2026 — Evan Butler" loading="lazy">
+        <p class="book-read-link"><span class="book-label">Accompanying art book</span><span class="book-title"><em>Vermillion</em></span></p>
+      </a>
+    </div>
   </section>
 
   <!-- Canon 2: Untitled, 2023 (blindfold portrait). Master 1920x2522px, prints 13x17in. -->
@@ -310,6 +317,12 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
       </div>
       <div class="right"></div>
     </div>
+      <div class="accompanying-book">
+      <a href="price-of-life-art-book">
+        <img src="assets/images/SelectedPriceOfLifeBook.png" alt="The Price of Life, 2026 — Evan Butler" loading="lazy">
+        <p class="book-read-link"><span class="book-label">Accompanying art book</span><span class="book-title"><em>The Price of Life</em></span></p>
+      </a>
+    </div>
   </section>
 
   <!-- Canon 5: Isometric Innards of Man (still for sale; video retained by artist).
@@ -331,6 +344,12 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
       </div>
       <div class="right"></div>
     </div>
+      <div class="accompanying-book">
+      <a href="isometric-art-book">
+        <img src="assets/images/SelectedIsometricBook.png" alt="Isometric Innards of Man, 2026 — Evan Butler" loading="lazy">
+        <p class="book-read-link"><span class="book-label">Accompanying art book</span><span class="book-title"><em>Isometric Innards of Man</em></span></p>
+      </a>
+    </div>
   </section>
 
 </div>
@@ -341,7 +360,7 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
     <span class="author-name">Evan Butler</span>
     <span class="author-line">Artist and writer · 美術家と作家</span>
   </a>
-  <p class="closing-note">Each still work is printed at the native size of its file — never upscaled, never enlarged by AI — and framed at 20 × 24 in (Breaking, 24 × 20 in), the mat filling the difference. The rest of the work is shown to galleries and serious collectors on request.</p>
+  <p class="closing-note">Each still work is an archival pigment print at the native size of its file — never upscaled, never enlarged by AI — framed at 20 × 24 in (Breaking, 24 × 20 in), the mat filling the difference. The rest of the work is shown to galleries and serious collectors on request.</p>
   <p class="closing-enquiry"><a href="inquiry?type=Portfolio">Request the portfolio</a><br>
   For exhibition, loan, or acquisition inquiries<br><a href="mailto:work@evanatelier.com">work@evanatelier.com</a></p>
 </section>
@@ -411,7 +430,7 @@ document.querySelectorAll('a[href]').forEach(link => {
 </script>
 
 <script src="js/desktop.js" defer></script>
-<script src="js/lang.js?v=37"></script>
+<script src="js/lang.js?v=38"></script>
 <script src="js/menu.js"></script>
 </body>
 </html>
