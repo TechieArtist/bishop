@@ -111,6 +111,7 @@
       '<a href="inquiry?work=Isometric&type=Acquisition">お問い合わせ</a>'
     ] },
     { sel: '.page-selected-works .book-label', ja: ['付随アートブック', '付随アートブック', '付随アートブック'] },
+    { sel: '.page-selected-works .book-purchase a', ja: ['購入する', '購入する', '購入する'] },
     { sel: '.page-selected-works .book-title', ja: ['<em>Vermillion</em>', '<em>The Price of Life</em>', '<em>人間の等景な内臓</em>'] },
     { sel: '.page-selected-works .closing-note', ja: ['静止画作品はそれぞれ、ファイル本来のサイズのアーカイバル顔料プリントです。アップスケールもAIによる拡大も行いません。額装は20 × 24インチ（Breakingは24 × 20インチ）で、差はマットが埋めます。その他の作品は、ギャラリーと真剣なコレクターの方にリクエストに応じてお見せします。各作品には、最終書き出しの分まで日付が記されています。'] },
     { sel: '.page-selected-works .closing-enquiry', ja: ['<a href="inquiry?type=Portfolio">ポートフォリオをリクエスト</a><br>展覧会、貸出、購入に関するお問い合わせ<br><a href="mailto:work@evanatelier.com">work@evanatelier.com</a>'] },

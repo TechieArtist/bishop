@@ -37,10 +37,11 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
 .page-canon .accompanying-book a:hover .book-title{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .page-canon .work-note{color:#aaa;font-size:.85rem}
 .page-canon .work-inquire{margin-top:12px}
-.page-canon .work-inquire a,.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:.85rem;letter-spacing:.06em;text-decoration:none;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px);transition:background .25s ease,border-color .25s ease}
-.page-canon .work-inquire a:hover,.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]:hover{background:rgba(0,0,0,.78);border-color:rgba(255,255,255,.6);color:#fff}
-.page-canon .work-inquire a:active,.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]:active{background:rgba(0,0,0,.88)}
-.page-canon .work-inquire a:focus-visible,.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.page-canon .work-inquire a,.page-canon .book-purchase a,.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:.85rem;letter-spacing:.06em;text-decoration:none;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px);transition:background .12s ease,border-color .12s ease,color .12s ease}
+.page-canon .work-inquire a:hover,.page-canon .book-purchase a:hover,.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]:hover{background:rgba(0,0,0,.78);border-color:rgba(255,255,255,.6);color:#fff}
+.page-canon .work-inquire a:active,.page-canon .book-purchase a:active,.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]:active{background:#fff;border-color:#fff;color:#000}
+.page-canon .book-purchase{margin-top:16px;text-align:center}
+.page-canon .work-inquire a:focus-visible,.page-canon .book-purchase a:focus-visible,.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .page-canon .selected-closing{max-width:760px;margin:0 auto;padding:20px 24px 90px;text-align:center;border-top:1px solid rgba(255,255,255,.28)}
 .page-canon .author-block{display:flex;flex-direction:column;align-items:center;gap:6px;margin:54px auto 30px;text-decoration:none;color:inherit}
 .page-canon .author-photo{width:92px;height:92px;object-fit:cover;border-radius:50%}
@@ -61,6 +62,19 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
 .canon-plate-img:hover{opacity:1}
 @media (min-width:1041px){
   .page-canon .artwork > .canon-plate{grid-column:1;grid-row:1;justify-self:center}
+}
+
+/* Slight overall scale-down (Evan, 2026-12-24); Instagram in-app view as reference. */
+.page-canon .canon-plate{width:min(500px,86%)}
+.page-canon .canon-plate.is-landscape{width:min(600px,94%)}
+.page-canon .accompanying-book img{width:min(310px,66vw)}
+@media (max-width:768px){
+  .page-canon .poster-content h1{font-size:1.55rem}
+  .page-canon .art-info h2{font-size:1.7rem;line-height:1.25}
+  .page-canon .art-info p.work-year,.page-canon .art-info p.work-medium,.page-canon .art-info p.work-edition{font-size:.86rem;line-height:1.55}
+  .page-canon .work-inquire a,.page-canon .book-purchase a,.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]{min-height:36px;padding:0 15px;font-size:.8rem}
+  .page-canon .book-read-link .book-title{font-size:.88rem}
+  .page-canon .closing-note{font-size:.88rem}
 }
 </style>
   <!-- Umami analytics -->
@@ -208,6 +222,7 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
         <img src="assets/images/SelectedVermillionBook.png" alt="Vermillion, 2026 — Evan Butler" loading="lazy">
         <p class="book-read-link"><span class="book-label">Accompanying art book</span><span class="book-title"><em>Vermillion</em></span></p>
       </a>
+      <p class="book-purchase"><a href="shop">Purchase</a></p>
     </div>
   </section>
 
@@ -270,6 +285,7 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
         <img src="assets/images/SelectedPriceOfLifeBook.png" alt="The Price of Life, 2026 — Evan Butler" loading="lazy">
         <p class="book-read-link"><span class="book-label">Accompanying art book</span><span class="book-title"><em>The Price of Life</em></span></p>
       </a>
+      <p class="book-purchase"><a href="shop">Purchase</a></p>
     </div>
   </section>
 
@@ -295,6 +311,7 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
         <img src="assets/images/SelectedIsometricBook.png" alt="Isometric Innards of Man, 2026 — Evan Butler" loading="lazy">
         <p class="book-read-link"><span class="book-label">Accompanying art book</span><span class="book-title"><em>Isometric Innards of Man</em></span></p>
       </a>
+      <p class="book-purchase"><a href="shop">Purchase</a></p>
     </div>
   </section>
 
@@ -466,7 +483,7 @@ document.querySelectorAll('a[href]').forEach(link => {
 </script>
 
 <script src="js/desktop.js" defer></script>
-<script src="js/lang.js?v=42"></script>
+<script src="js/lang.js?v=43"></script>
 <script src="js/menu.js"></script>
 </body>
 </html>
