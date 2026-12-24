@@ -395,15 +395,8 @@ section{
 
 
 /* Media query for devices with a maximum width of 768px */
-@media (max-width: 768px) {
-  .video-slide {
-      display: none; /* Hide videos on mobile */
-  }
-  .mobile-gif {
-      display: block; /* Show the GIF background div on mobile */
-  }
-
-}
+/* One hero, no slider (Evan, 2026-12-24): Hungry Gull stays
+   visible on mobile too — no Buildings GIF swap. */
 
 
 
