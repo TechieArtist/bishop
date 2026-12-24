@@ -138,7 +138,7 @@ section{
   left: 0;
   width: 100%; /* Cover the full width of the .home section */
   height: 100%; /* Cover the full height of the .home section */
-  background-image: url('../assets/images/home-hero-mobile.gif'); /* Set the background GIF */
+  background-image: url('../assets/images/Buildingsbw.GIF'); /* Set the background GIF */
   background-size: cover; /* Ensure the background covers the div */
   background-position: center; /* Center the background image */
   z-index: 1; /* Ensure the GIF is behind all other content */
@@ -522,83 +522,4 @@ section{
 .page-transition.fade-out{
     opacity: 1;
     pointer-events: all;
-}
-
-
-/* ===== HOME: no artwork, Books white/black ground =====
-   Scoped to body.page-home so Books (which also loads style.css)
-   is untouched. Values match css/v.css: #fff/#000 light,
-   #000/#fff dark, following prefers-color-scheme. */
-body.page-home{
-  color-scheme: light dark;
-  --home-bg: #fff;
-  --home-fg: #000;
-  background: var(--home-bg);
-  color: var(--home-fg);
-}
-@media (prefers-color-scheme: dark){
-  body.page-home{
-    --home-bg: #000;
-    --home-fg: #fff;
-  }
-}
-body.page-home .home{
-  background: var(--home-bg);
-}
-body.page-home .home:before{
-  display: none;
-}
-body.page-home header{
-  color: var(--home-fg);
-}
-body.page-home header .brand,
-body.page-home header .navigation .navigation-items a,
-body.page-home header .lang-toggle{
-  color: var(--home-fg);
-}
-body.page-home header .navigation .navigation-items a:before{
-  background: var(--home-fg);
-}
-body.page-home .home .content{
-  display: block;
-  color: var(--home-fg);
-}
-body.page-home .home .content.active{
-  animation: none;
-}
-body.page-home .home .content a{
-  background: var(--home-fg);
-  color: var(--home-bg);
-}
-body.page-home .home .media-icons a{
-  color: var(--home-fg);
-}
-body.page-home .page-transition{
-  background: var(--home-bg);
-}
-@media (max-width: 1040px){
-  /* hamburger is a white image: invert on the white ground,
-     leave it (and the CSS close icon) alone in dark mode */
-  body.page-home .menu-btn{
-    filter: invert(1);
-  }
-  body.page-home .menu-btn.active{
-    filter: none;
-  }
-}
-@media (max-width: 1040px) and (prefers-color-scheme: dark){
-  body.page-home .menu-btn{
-    filter: none;
-  }
-}
-
-/* Mobile home hero GIF (Evan, 2026-12-24): replaces old mobile hero;
-   GIF avoids video play-button/autoplay restrictions. */
-@media (max-width:768px){
-  body.page-home .mobile-gif{display:block;background-image:url('../assets/images/home-hero-mobile.gif');background-size:cover;background-position:center}
-  body.page-home .home .content{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.55)}
-  body.page-home .home .content a{background:#fff;color:#000;text-shadow:none}
-  body.page-home .home .media-icons a{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
-  body.page-home header .brand,body.page-home header .lang-toggle{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55)}
-  body.page-home .menu-btn{filter:none}
 }
