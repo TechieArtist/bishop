@@ -1,7 +1,7 @@
 (function () {
   var RULES = [
     // ----- all pages -----
-    { sel: '.navigation-items a', ja: ['ホーム', 'プロフィール', 'お問い合わせ', '展覧会', '主な作品', '本', 'ショップ'] },
+    { sel: '.navigation-items a', ja: ['ホーム', 'プロフィール', 'お問い合わせ', '主な作品', '本', 'ショップ'] },
     { sel: 'header .brand', ja: ['エヴァン・バトラー'] },
     { sel: '.site-footer p', ja: ['©2026 Evan Butler<br>ブルックリン、ニューヨーク'] },
 
