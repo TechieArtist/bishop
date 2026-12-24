@@ -35,9 +35,11 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
 .page-canon .accompanying-book a{display:block;text-decoration:none;color:inherit}
 .page-canon .accompanying-book a:hover .book-title{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .page-canon .work-note{color:#aaa;font-size:.85rem}
-.page-canon .work-inquire{margin-top:2px}
-.page-canon .work-inquire a{color:#ddd;font-size:.92rem;letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px}
-.page-canon .work-inquire a:hover{color:#fff}
+.page-canon .work-inquire{margin-top:12px}
+.page-canon .work-inquire a,.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:.85rem;letter-spacing:.06em;text-decoration:none;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px);transition:background .25s ease,border-color .25s ease}
+.page-canon .work-inquire a:hover,.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]:hover{background:rgba(0,0,0,.78);border-color:rgba(255,255,255,.6);color:#fff}
+.page-canon .work-inquire a:active,.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]:active{background:rgba(0,0,0,.88)}
+.page-canon .work-inquire a:focus-visible,.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .page-canon .selected-closing{max-width:760px;margin:0 auto;padding:20px 24px 90px;text-align:center;border-top:1px solid rgba(255,255,255,.28)}
 .page-canon .author-block{display:flex;flex-direction:column;align-items:center;gap:6px;margin:54px auto 30px;text-decoration:none;color:inherit}
 .page-canon .author-photo{width:92px;height:92px;object-fit:cover;border-radius:50%}
@@ -45,6 +47,7 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
 .page-canon .author-line{font-size:.82rem;letter-spacing:.06em;color:#ccc}
 .page-canon .closing-note{max-width:620px;margin:0 auto;color:#ccc;font-size:.94rem;line-height:1.75}
 .page-canon .closing-enquiry{margin-top:34px;color:#eee;line-height:1.8}
+.page-canon .closing-enquiry a[href="inquiry?type=Portfolio"]{margin-bottom:16px}
 .page-canon .closing-enquiry a{color:#fff;text-underline-offset:4px}
 .page-canon .site-footer{padding-top:34px;color:#eee;text-align:center}
 
