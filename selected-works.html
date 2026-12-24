@@ -52,67 +52,14 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
 .page-canon .closing-enquiry a{color:#fff;text-underline-offset:4px}
 .page-canon .site-footer{padding-top:34px;color:#eee;text-align:center}
 
-/* The Canon frame: every still at Evan's stated print size inside
-   a 20 x 24 in outer frame (Breaking rotated: 24 x 20 landscape);
-   the mat fills the difference. Diagram 2026-12-24: Campaign
-   8 x 9.5 in, Blindfold 13 x 17 in, Breaking still 17 x 12 in.
-   Image width % = print inches / frame inches. */
-/* Still works: plate alone by default; icon toggles to framed view.
-   The stage keeps the frame proportion in both states,
-   so toggling never shifts the layout below it. */
-.canon-plate{
-  position:relative;
-  aspect-ratio:20/24;
-  width:min(560px,100%);
-  margin:0 auto;
-}
-.canon-plate.is-landscape{
-  aspect-ratio:24/20;
-  width:min(640px,100%);
-}
-.canon-plate-img{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  object-fit:contain;
-  display:block;
-  opacity:1;
-  transition:opacity .45s ease,transform .45s ease;
-}
+/* Still works: plate alone (frame feature removed 2026-12-24);
+   tap/click opens the zoom lightbox. */
+.canon-plate{width:min(560px,100%);margin:0 auto;cursor:zoom-in}
+.canon-plate.is-landscape{width:min(640px,100%)}
+.canon-plate-img{display:block;width:100%;height:auto}
 .canon-plate-img:hover{opacity:1}
-.canon-frame{
-  position:absolute;inset:0;
-  background:#f4f1ea;
-  border:10px solid #111;
-  box-sizing:border-box;
-  box-shadow:0 18px 50px rgba(0,0,0,.55);
-  display:flex;align-items:center;justify-content:center;
-  opacity:0;transform:scale(.985);
-  pointer-events:none;
-  transition:opacity .45s ease,transform .45s ease;
-}
-.canon-frame img{display:block;height:auto;box-shadow:0 1px 6px rgba(0,0,0,.25)}
-.canon-frame img:hover{opacity:1}
-.page-canon .artwork .canon-frame img{width:auto}
-.canon-plate.is-framed .canon-plate-img{opacity:0;transform:scale(.985);pointer-events:none}
-.canon-plate.is-framed .canon-frame{opacity:1;transform:scale(1);pointer-events:auto}
-.frame-toggle{
-  position:absolute;right:12px;bottom:12px;z-index:2;
-  display:inline-flex;align-items:center;gap:7px;
-  min-height:44px;padding:0 14px;
-  border:1px solid rgba(255,255,255,.35);border-radius:999px;
-  background:rgba(0,0,0,.55);color:#fff;
-  font:inherit;font-size:.78rem;letter-spacing:.05em;
-  cursor:pointer;-webkit-tap-highlight-color:transparent;
-  backdrop-filter:blur(4px);
-}
-.frame-toggle:hover{background:rgba(0,0,0,.75)}
-.frame-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.frame-toggle svg{width:17px;height:17px;flex:none}
 @media (min-width:1041px){
   .page-canon .artwork > .canon-plate{grid-column:1;grid-row:1;justify-self:center}
-}
-@media (prefers-reduced-motion:reduce){
-  .canon-plate-img,.canon-frame{transition:none}
 }
 </style>
   <!-- Umami analytics -->
@@ -244,10 +191,6 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
   <section class="artwork">
     <div class="canon-plate">
       <img class="canon-plate-img" src="assets/images/VermillionEditorial.jpg" alt="The Woman in the Gold Skirt — Evan Butler">
-      <div class="canon-frame" aria-hidden="true">
-        <img src="assets/images/VermillionEditorial.jpg" style="width:40%" alt="">
-      </div>
-      <button type="button" class="frame-toggle" data-frame-toggle aria-pressed="false" aria-label="See framed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg><span>See framed</span></button>
     </div>
     <div class="art-info">
       <div class="left">
@@ -271,10 +214,6 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
   <section class="artwork">
     <div class="canon-plate">
       <img class="canon-plate-img" src="assets/images/Untitled2023.jpg" alt="Untitled, 2023 — Evan Butler">
-      <div class="canon-frame" aria-hidden="true">
-        <img src="assets/images/Untitled2023.jpg" style="width:65%" alt="">
-      </div>
-      <button type="button" class="frame-toggle" data-frame-toggle aria-pressed="false" aria-label="See framed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg><span>See framed</span></button>
     </div>
     <div class="art-info">
       <div class="left">
@@ -292,10 +231,6 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
   <section class="artwork">
     <div class="canon-plate is-landscape">
       <img class="canon-plate-img" src="assets/images/BreakingStill.jpg" alt="Breaking (割れる), 2025 — Evan Butler">
-      <div class="canon-frame" aria-hidden="true">
-        <img src="assets/images/BreakingStill.jpg" style="width:70.8%" alt="">
-      </div>
-      <button type="button" class="frame-toggle" data-frame-toggle aria-pressed="false" aria-label="See framed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg><span>See framed</span></button>
     </div>
     <div class="art-info">
       <div class="left">
@@ -342,10 +277,6 @@ body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba
   <section class="artwork">
     <div class="canon-plate">
       <img class="canon-plate-img" src="assets/images/IsometricInnardsPoster.jpg" alt="Isometric Innards of Man, 2026 — Evan Butler">
-      <div class="canon-frame" aria-hidden="true">
-        <img src="assets/images/IsometricInnardsPoster.jpg" style="width:40%" alt="">
-      </div>
-      <button type="button" class="frame-toggle" data-frame-toggle aria-pressed="false" aria-label="See framed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg><span>See framed</span></button>
     </div>
     <div class="art-info">
       <div class="left">
@@ -408,21 +339,6 @@ const fadeObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.artwork').forEach(work => fadeObserver.observe(work));
 </script>
 
-<script>
-// Still works: plate <-> framed toggle (label follows site language).
-document.querySelectorAll("[data-frame-toggle]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const plate = btn.closest(".canon-plate");
-    const framed = plate.classList.toggle("is-framed");
-    const ja = document.documentElement.lang === "ja";
-    const label = framed ? (ja ? "作品を見る" : "See work") : (ja ? "額装を見る" : "See framed");
-    btn.setAttribute("aria-pressed", String(framed));
-    btn.setAttribute("aria-label", label);
-    btn.querySelector("span").textContent = label;
-    plate.querySelector(".canon-frame").setAttribute("aria-hidden", String(!framed));
-  });
-});
-</script>
 
 <script type="text/javascript">
     //Javacript for responsive navigation menu
@@ -455,8 +371,86 @@ document.querySelectorAll('a[href]').forEach(link => {
 });
 </script>
 
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Zoom">
+  <div class="lightbox-close" id="lightboxClose">&times;</div>
+  <div class="lightbox-track" id="lightboxTrack"></div>
+</div>
+<script>
+(function(){
+  // Zoom lightbox restored 2026-12-24, adapted from exhibition.html:
+  // pinch / wheel / double-tap zoom, pan when zoomed, swipe between
+  // stills, close on backdrop tap, close button, or Esc. Videos excluded.
+  const lightbox=document.getElementById('lightbox');
+  const track=document.getElementById('lightboxTrack');
+  const closeBtn=document.getElementById('lightboxClose');
+  const plates=[...document.querySelectorAll('.canon-plate')];
+  const imgs=plates.map(pl=>pl.querySelector('.canon-plate-img'));
+  imgs.forEach(im=>{
+    const slide=document.createElement('div'); slide.className='lightbox-slide';
+    const img=document.createElement('img'); img.src=im.getAttribute('src'); img.alt=im.alt; img.draggable=false;
+    slide.appendChild(img); track.appendChild(slide);
+  });
+  const slides=[...track.querySelectorAll('.lightbox-slide')];
+  let current=0, scale=1, tx=0, ty=0;
+  const curImg=()=>slides[current].querySelector('img');
+  function position(off=0,anim=false){slides.forEach((sl,i)=>{sl.style.transition=anim?'transform .35s ease':'none';sl.style.transform=`translateX(calc(${(i-current)*100}% + ${off}px))`;});}
+  function clamp(){const im=curImg();const r=im.getBoundingClientRect();const fw=r.width/scale,fh=r.height/scale;
+    const mx=Math.max(0,(fw*scale-innerWidth)/2),my=Math.max(0,(fh*scale-innerHeight)/2);
+    tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty));if(scale<=1){tx=0;ty=0;}}
+  function apply(anim){const im=curImg();clamp();im.style.transition=anim?'transform .25s ease':'none';
+    im.style.transform=scale<=1?'':`translate(${tx}px,${ty}px) scale(${scale})`;
+    im.classList.toggle('zoomed',scale>1);}
+  function reset(){scale=1;tx=0;ty=0;slides.forEach(sl=>{const im=sl.querySelector('img');im.style.transform='';im.classList.remove('zoomed');});}
+  function setZoom(ns,anim){scale=Math.max(1,Math.min(6,ns));if(scale<=1){tx=0;ty=0;}apply(anim);}
+  function open(i){current=i;reset();position();lightbox.classList.add('active');document.body.style.overflow='hidden';}
+  function close(){reset();lightbox.classList.remove('active');document.body.style.overflow='';}
+  plates.forEach((pl,i)=>pl.addEventListener('click',()=>open(i)));
+  closeBtn.addEventListener('click',close);
+  lightbox.addEventListener('click',e=>{if(e.target===lightbox||e.target.classList.contains('lightbox-slide')||e.target===track)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lightbox.classList.contains('active'))close();});
+  let pinch=null,pan=null,drag=null,lastTap=0,lastX=0,lastY=0,lastDbl=0;
+  const dist=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+  lightbox.addEventListener('touchstart',e=>{
+    if(e.touches.length===2){pinch={d:dist(e.touches[0],e.touches[1]),s:scale};pan=null;drag=null;e.preventDefault();}
+    else if(e.touches.length===1){const t=e.touches[0];
+      if(scale>1)pan={x:t.clientX,y:t.clientY,tx,ty,moved:false};
+      else drag={x:t.clientX,off:0};}
+  },{passive:false});
+  lightbox.addEventListener('touchmove',e=>{
+    if(pinch&&e.touches.length>=2){e.preventDefault();setZoom(pinch.s*dist(e.touches[0],e.touches[1])/pinch.d,false);}
+    else if(pan&&e.touches.length===1){e.preventDefault();const t=e.touches[0];
+      if(Math.abs(t.clientX-pan.x)>5||Math.abs(t.clientY-pan.y)>5)pan.moved=true;
+      tx=pan.tx+(t.clientX-pan.x);ty=pan.ty+(t.clientY-pan.y);apply(false);}
+    else if(drag&&e.touches.length===1){drag.off=e.touches[0].clientX-drag.x;position(drag.off);}
+  },{passive:false});
+  lightbox.addEventListener('touchend',e=>{
+    if(pinch){if(e.touches.length<2)pinch=null;return;}
+    if(pan){const m=pan.moved;pan=null;if(m)return;}
+    else if(drag){const off=drag.off;drag=null;
+      if(Math.abs(off)>60){current=Math.max(0,Math.min(slides.length-1,current+(off<0?1:-1)));reset();}
+      position(0,true);if(Math.abs(off)>60)return;}
+    const t=e.changedTouches&&e.changedTouches[0];
+    if(t&&!e.target.closest('.lightbox-close')){
+      const now=Date.now();
+      if(now-lastTap<320&&Math.hypot(t.clientX-lastX,t.clientY-lastY)<50){lastTap=0;lastDbl=now;setZoom(scale>1?1:2.5,true);}
+      else{lastTap=now;lastX=t.clientX;lastY=t.clientY;}
+    }
+  },{passive:true});
+  lightbox.addEventListener('wheel',e=>{e.preventDefault();setZoom(scale*Math.exp(-e.deltaY*0.002),false);},{passive:false});
+  lightbox.addEventListener('dblclick',e=>{if(Date.now()-lastDbl<500||e.target.closest('.lightbox-close'))return;setZoom(scale>1?1:2.5,true);});
+  lightbox.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+  let mousePan=null;
+  lightbox.addEventListener('mousedown',e=>{if(scale>1&&e.target.tagName==='IMG')mousePan={x:e.clientX,y:e.clientY,tx,ty};});
+  addEventListener('mousemove',e=>{if(!mousePan)return;tx=mousePan.tx+e.clientX-mousePan.x;ty=mousePan.ty+e.clientY-mousePan.y;apply(false);});
+  addEventListener('mouseup',()=>mousePan=null);
+  addEventListener('resize',()=>{if(lightbox.classList.contains('active'))reset();});
+  window.canonZoom={open,close,isOpen:()=>lightbox.classList.contains('active'),index:()=>current,scale:()=>scale};
+})();
+</script>
+
 <script src="js/desktop.js" defer></script>
-<script src="js/lang.js?v=39"></script>
+<script src="js/lang.js?v=40"></script>
 <script src="js/menu.js"></script>
 </body>
 </html>
