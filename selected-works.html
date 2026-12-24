@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Selected digital art, 3D animation and video works by artist and writer Evan Butler, 2026.">
-<title>Selected Works — Evan Butler</title>
+<meta name="description" content="Canon — key works by artist and writer Evan Butler. Edition of 1 works, printed at native size and framed.">
+<title>Canon — Evan Butler</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Selected Works — Evan Butler">
-<meta property="og:description" content="Selected digital art, 3D animation and video works by artist and writer Evan Butler, 2026.">
+<meta property="og:title" content="Canon — Evan Butler">
+<meta property="og:description" content="Canon — key works by artist and writer Evan Butler. Edition of 1 works, printed at native size and framed.">
 <meta property="og:image" content="https://evanatelier.com/assets/images/VermillionEditorial.jpg">
 <meta property="og:url" content="https://evanatelier.com/selected-works">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,8 +17,99 @@
 <link rel="stylesheet" href="css/desktop.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
-
 <link rel="stylesheet" href="css/menu.css?v=3">
+<style>
+/* Canon page overrides. Ground: dark Whiteroom (Evan, 2026-12-24);
+   no Books white/black flip. */
+.page-canon .poster{height:auto;min-height:0;padding:118px 20px 22px;background:none}
+.page-canon .poster-overlay{display:none}
+.page-canon .poster-content{display:flex;align-items:baseline;justify-content:center;gap:16px;flex-wrap:wrap;padding:0}
+.page-canon .poster-content h1{font-family:"Hahmlet",serif;font-size:2rem;margin:0;color:#fff}
+@media (max-width:768px){.page-canon .poster{padding-top:104px}.page-canon .poster-content h1{font-size:1.7rem}}
+.page-canon .catalogue{padding-top:18px}
+html:has(body.page-canon),body.page-canon{height:auto;min-height:100vh}
+body.page-canon{font-family:"Poppins",sans-serif;color:#fff;background-attachment:fixed}
+body.page-canon header{background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba(0,0,0,.38) 62%,rgba(0,0,0,0))}
+.page-canon .art-info h2{font-family:"Poppins",sans-serif;color:#fff}
+.page-canon .art-info p{color:#ddd}
+.page-canon .art-info p.work-spec{color:#ddd;font-size:.92rem}
+.page-canon .work-note{color:#aaa;font-size:.85rem}
+.page-canon .work-inquire{margin-top:2px}
+.page-canon .work-inquire a{color:#ddd;font-size:.92rem;letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px}
+.page-canon .work-inquire a:hover{color:#fff}
+.page-canon .selected-closing{max-width:760px;margin:0 auto;padding:20px 24px 90px;text-align:center;border-top:1px solid rgba(255,255,255,.28)}
+.page-canon .author-block{display:flex;flex-direction:column;align-items:center;gap:6px;margin:54px auto 30px;text-decoration:none;color:inherit}
+.page-canon .author-photo{width:92px;height:92px;object-fit:cover;border-radius:50%}
+.page-canon .author-name{font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.page-canon .author-line{font-size:.82rem;letter-spacing:.06em;color:#ccc}
+.page-canon .closing-note{max-width:620px;margin:0 auto;color:#ccc;font-size:.94rem;line-height:1.75}
+.page-canon .closing-enquiry{margin-top:34px;color:#eee;line-height:1.8}
+.page-canon .closing-enquiry a{color:#fff;text-underline-offset:4px}
+.page-canon .site-footer{padding-top:34px;color:#eee;text-align:center}
+
+/* The Canon frame: every still at Evan's stated print size inside
+   a 20 x 24 in outer frame (Breaking rotated: 24 x 20 landscape);
+   the mat fills the difference. Diagram 2026-12-24: Campaign
+   8 x 9.5 in, Blindfold 13 x 17 in, Breaking still 17 x 12 in.
+   Image width % = print inches / frame inches. */
+/* Still works: plate alone by default; icon toggles to framed view.
+   The stage keeps the frame proportion in both states,
+   so toggling never shifts the layout below it. */
+.canon-plate{
+  position:relative;
+  aspect-ratio:20/24;
+  width:min(560px,100%);
+  margin:0 auto;
+}
+.canon-plate.is-landscape{
+  aspect-ratio:24/20;
+  width:min(640px,100%);
+}
+.canon-plate-img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:contain;
+  display:block;
+  opacity:1;
+  transition:opacity .45s ease,transform .45s ease;
+}
+.canon-plate-img:hover{opacity:1}
+.canon-frame{
+  position:absolute;inset:0;
+  background:#f4f1ea;
+  border:10px solid #111;
+  box-sizing:border-box;
+  box-shadow:0 18px 50px rgba(0,0,0,.55);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:scale(.985);
+  pointer-events:none;
+  transition:opacity .45s ease,transform .45s ease;
+}
+.canon-frame img{display:block;height:auto;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.canon-frame img:hover{opacity:1}
+.page-canon .artwork .canon-frame img{width:auto}
+.canon-plate.is-framed .canon-plate-img{opacity:0;transform:scale(.985);pointer-events:none}
+.canon-plate.is-framed .canon-frame{opacity:1;transform:scale(1);pointer-events:auto}
+.frame-toggle{
+  position:absolute;right:12px;bottom:12px;z-index:2;
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:44px;padding:0 14px;
+  border:1px solid rgba(255,255,255,.35);border-radius:999px;
+  background:rgba(0,0,0,.55);color:#fff;
+  font:inherit;font-size:.78rem;letter-spacing:.05em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  backdrop-filter:blur(4px);
+}
+.frame-toggle:hover{background:rgba(0,0,0,.75)}
+.frame-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.frame-toggle svg{width:17px;height:17px;flex:none}
+@media (min-width:1041px){
+  .page-canon .artwork > .canon-plate{grid-column:1;grid-row:1;justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .canon-plate-img,.canon-frame{transition:none}
+}
+</style>
   <!-- Umami analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="5d42d94d-6670-422f-8c96-4e17614e61c8"></script>
 <script type="application/ld+json">
@@ -27,108 +118,181 @@
   "@graph": [
     {
       "@type": "VisualArtwork",
-      "name": "Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt",
-      "creator": {
-        "@id": "https://evanatelier.com/#evan-butler"
-      },
+      "name": "The Woman in the Gold Skirt",
+      "creator": { "@id": "https://evanatelier.com/#evan-butler" },
       "dateCreated": "2026",
       "artMedium": "Digital art, 3D art",
       "image": "https://evanatelier.com/assets/images/VermillionEditorial.jpg",
       "url": "https://evanatelier.com/selected-works",
-      "description": "Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt, by Evan Butler. Dimensions variable. Edition of 1; price on inquiry."
+      "description": "The Woman in the Gold Skirt, by Evan Butler. Printed at native size, 8 x 9.5 in, framed 20 x 24 in. Edition of 1. $7,000.",
+      "offers": {
+        "@type": "Offer",
+        "price": "7000",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://evanatelier.com/selected-works"
+      }
     },
     {
       "@type": "VisualArtwork",
-      "name": "Untitled",
-      "creator": {
-        "@id": "https://evanatelier.com/#evan-butler"
-      },
+      "name": "Untitled, 2023",
+      "creator": { "@id": "https://evanatelier.com/#evan-butler" },
+      "dateCreated": "2023",
+      "artMedium": "Digital art",
+      "image": "https://evanatelier.com/assets/images/Untitled2023.jpg",
+      "url": "https://evanatelier.com/selected-works",
+      "description": "Untitled, 2023, by Evan Butler. Printed at native size, 13 x 17 in, framed 20 x 24 in. Edition of 1. $7,000.",
+      "offers": {
+        "@type": "Offer",
+        "price": "7000",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://evanatelier.com/selected-works"
+      }
+    },
+    {
+      "@type": "VisualArtwork",
+      "name": "Breaking",
+      "creator": { "@id": "https://evanatelier.com/#evan-butler" },
+      "dateCreated": "2025",
+      "artMedium": "Digital art",
+      "image": "https://evanatelier.com/assets/images/BreakingStill.jpg",
+      "url": "https://evanatelier.com/selected-works",
+      "description": "Breaking, 2025, by Evan Butler. Printed at native size, 17 x 12 in, framed 24 x 20 in. Edition of 1. $7,000.",
+      "offers": {
+        "@type": "Offer",
+        "price": "7000",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://evanatelier.com/selected-works"
+      }
+    },
+    {
+      "@type": "VisualArtwork",
+      "name": "Untitled, 2026",
+      "creator": { "@id": "https://evanatelier.com/#evan-butler" },
       "dateCreated": "2026",
       "artMedium": "Digital art, collage, AI tracking model; single-channel video, 0:08, silent",
       "image": "https://evanatelier.com/assets/images/Untitled2026Poster.jpg",
       "url": "https://evanatelier.com/selected-works",
-      "description": "Untitled, 2026, by Evan Butler. Dimensions variable. Edition of 1; price on inquiry."
+      "description": "Untitled, 2026, by Evan Butler. Single-channel video, 0:08, silent. Edition of 1. $3,500.",
+      "offers": {
+        "@type": "Offer",
+        "price": "3500",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://evanatelier.com/selected-works"
+      }
     },
     {
       "@type": "VisualArtwork",
       "name": "Isometric Innards of Man",
-      "creator": {
-        "@id": "https://evanatelier.com/#evan-butler"
-      },
+      "creator": { "@id": "https://evanatelier.com/#evan-butler" },
       "dateCreated": "2026",
-      "artMedium": "Digital art, 3D animation, collage; single-channel video loop, 0:17, silent",
+      "artMedium": "Digital art, 3D animation, collage",
       "image": "https://evanatelier.com/assets/images/IsometricInnardsPoster.jpg",
       "url": "https://evanatelier.com/selected-works",
-      "description": "Isometric Innards of Man, 2026, by Evan Butler. Dimensions variable. Edition of 1; price on inquiry."
+      "description": "Isometric Innards of Man, 2026, by Evan Butler. Still, edition of 1. $7,000. The video is retained by the artist.",
+      "offers": {
+        "@type": "Offer",
+        "price": "7000",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://evanatelier.com/selected-works"
+      }
     }
   ]
 }
 </script>
 </head>
- 
-<body class="page-selected-works">
+
+<body class="page-selected-works page-canon">
 <div class="page-transition" id="pageTransition"></div>
-
-
 <div id="topSentinel" style="position:absolute; top:0; height:1px; width:1px;"></div>
 
- 
 <header>
   <a href="./" class="brand">Evan Butler</a>
   <div class="menu-btn"></div>
-
-
- 
   <div class="navigation">
     <div class="navigation-items">
       <a href="./">Home</a>
       <a href="about">About</a>
       <a href="contact">Contact</a>
       <span class="nav-divider" aria-hidden="true"></span>
-      <a href="selected-works" class="active">Selected Works</a>
+      <a href="selected-works" class="active">Canon</a>
       <a href="books">Books</a>
       <a href="shop">Shop</a>
     </div>
   </div>
 </header>
 
-
 <section class="poster" style="background-image:none;">
   <div class="poster-overlay"></div>
   <div class="poster-content">
-    <h1>Selected Works</h1>
-    <p class="poster-dates">2026</p>
+    <h1>Canon</h1>
   </div>
 </section>
 
-
 <div class="catalogue" id="catalogue">
 
-  <!-- Selected Work 1: Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt -->
+  <!-- Canon 1: The Woman in the Gold Skirt (Vermillion Zyu Hung campaign). Master 1177x1403px, prints 8x9.5in. -->
   <section class="artwork">
-    <div class="artwork-frame">
-      <img src="assets/images/VermillionEditorial.jpg" alt="Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt — Evan Butler">
+    <div class="canon-plate">
+      <img class="canon-plate-img" src="assets/images/VermillionEditorial.jpg" alt="The Woman in the Gold Skirt — Evan Butler">
+      <div class="canon-frame" aria-hidden="true">
+        <img src="assets/images/VermillionEditorial.jpg" style="width:40%" alt="">
+      </div>
+      <button type="button" class="frame-toggle" data-frame-toggle aria-pressed="false" aria-label="See framed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg><span>See framed</span></button>
     </div>
-
     <div class="art-info">
       <div class="left">
-        <h2>Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt</h2>
-        <p>Digital art, 3D art · 2026 · Price on request</p>
-        <p class="work-spec">Dimensions variable · Edition of 1</p>
-        <p class="work-view"><button type="button" class="view-work" data-work-index="0"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H3v6M3 3l6 6M15 3h6v6M21 3l-6 6M9 21H3v-6M3 21l6-6M15 21h6v-6M21 21l-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>View full-screen</button></p>
-        <p class="work-inquire"><a href="inquiry?work=Vermillion%20Zyu%20Hung%20Spring%2FSummer%202026%20%E2%80%94%20Aureate%20Maja%20Skirt&type=Acquisition">Inquire</a></p>
+        <h2>The Woman in the Gold Skirt</h2>
+        <p class="work-spec">Digital art, 3D art · 2026 · 8 × 9.5 in, framed 20 × 24 in · Edition of 1 · $7,000</p>
+        <p class="work-inquire"><a href="inquiry?work=The%20Woman%20in%20the%20Gold%20Skirt&amp;type=Acquisition">Inquire</a></p>
       </div>
       <div class="right"></div>
     </div>
+  </section>
 
-    <div class="accompanying-book">
-      <img src="assets/images/SelectedVermillionBook.png" alt="Vermillion, 2026 — Evan Butler">
-      <p class="book-read-link"><span class="book-label">Accompanying art book</span><span class="book-title"><em>Vermillion</em></span></p>
+  <!-- Canon 2: Untitled, 2023 (blindfold portrait). Master 1920x2522px, prints 13x17in. -->
+  <section class="artwork">
+    <div class="canon-plate">
+      <img class="canon-plate-img" src="assets/images/Untitled2023.jpg" alt="Untitled, 2023 — Evan Butler">
+      <div class="canon-frame" aria-hidden="true">
+        <img src="assets/images/Untitled2023.jpg" style="width:65%" alt="">
+      </div>
+      <button type="button" class="frame-toggle" data-frame-toggle aria-pressed="false" aria-label="See framed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg><span>See framed</span></button>
+    </div>
+    <div class="art-info">
+      <div class="left">
+        <h2>Untitled, 2023</h2>
+        <p class="work-spec">Digital art · 2023 · 13 × 17 in, framed 20 × 24 in · Edition of 1 · $7,000</p>
+        <p class="work-inquire"><a href="inquiry?work=Untitled%2C%202023&amp;type=Acquisition">Inquire</a></p>
+      </div>
+      <div class="right"></div>
     </div>
   </section>
 
+  <!-- Canon 3: Breaking (still). Master 2719x1921px, prints 17x12in, frame 24x20 landscape. -->
+  <section class="artwork">
+    <div class="canon-plate is-landscape">
+      <img class="canon-plate-img" src="assets/images/BreakingStill.jpg" alt="Breaking (割れる), 2025 — Evan Butler">
+      <div class="canon-frame" aria-hidden="true">
+        <img src="assets/images/BreakingStill.jpg" style="width:70.8%" alt="">
+      </div>
+      <button type="button" class="frame-toggle" data-frame-toggle aria-pressed="false" aria-label="See framed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg><span>See framed</span></button>
+    </div>
+    <div class="art-info">
+      <div class="left">
+        <h2>Breaking (割れる)</h2>
+        <p class="work-spec">Digital art · 2025 · 17 × 12 in, framed 24 × 20 in · Edition of 1 · $7,000</p>
+        <p class="work-inquire"><a href="inquiry?work=Breaking&amp;type=Acquisition">Inquire</a></p>
+      </div>
+      <div class="right"></div>
+    </div>
+  </section>
 
-  <!-- Selected Work 2: Untitled -->
+  <!-- Canon 4: Untitled, 2026 (video). Price of Life is the art book, not the work. -->
   <section class="artwork">
     <div class="artwork-frame">
       <div class="video-frame-wrap">
@@ -138,53 +302,36 @@
         </video>
       </div>
     </div>
-
     <div class="art-info">
       <div class="left">
-        <h2>Untitled</h2>
-        <p>Digital art, collage, AI tracking model · 2026 · Price on request</p>
-        <p class="work-spec">Single-channel video · 0:08 · silent · dimensions variable · Edition of 1</p>
-        <p class="work-view"><button type="button" class="view-work" data-work-index="1"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H3v6M3 3l6 6M15 3h6v6M21 3l-6 6M9 21H3v-6M3 21l6-6M15 21h6v-6M21 21l-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>View full-screen</button></p>
-        <p class="work-inquire"><a href="inquiry?work=Untitled&type=Acquisition">Inquire</a></p>
+        <h2>Untitled, 2026</h2>
+        <p class="work-spec">Digital art, collage, AI tracking model · Single-channel video · 0:08 · silent · 2026 · Edition of 1 · $3,500</p>
+        <p class="work-inquire"><a href="inquiry?work=Untitled%2C%202026&amp;type=Acquisition">Inquire</a></p>
       </div>
       <div class="right"></div>
     </div>
-
-    <div class="accompanying-book">
-      <img src="assets/images/SelectedPriceOfLifeBook.png" alt="The Price of Life, 2026 — Evan Butler">
-      <p class="book-read-link"><span class="book-label">Accompanying art book</span><span class="book-title"><em>The Price of Life</em></span></p>
-    </div>
   </section>
 
-
-  <!-- Selected Work 3: Isometric Innards of Man -->
+  <!-- Canon 5: Isometric Innards of Man (still for sale; video retained by artist).
+       Still master dimensions unconfirmed: no print dimensions stated, framed proportion provisional. -->
   <section class="artwork">
-    <div class="artwork-frame">
-      <div class="video-frame-wrap">
-        <img src="assets/images/IsometricInnardsPoster.jpg" class="video-poster-bg" alt="Isometric Innards of Man, 2026 — Evan Butler">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/images/IsometricInnardsPoster.jpg" data-lazy-video>
-          <source src="assets/videos/IsometricInnards.mp4" type="video/mp4">
-        </video>
+    <div class="canon-plate">
+      <img class="canon-plate-img" src="assets/images/IsometricInnardsPoster.jpg" alt="Isometric Innards of Man, 2026 — Evan Butler">
+      <div class="canon-frame" aria-hidden="true">
+        <img src="assets/images/IsometricInnardsPoster.jpg" style="width:40%" alt="">
       </div>
+      <button type="button" class="frame-toggle" data-frame-toggle aria-pressed="false" aria-label="See framed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg><span>See framed</span></button>
     </div>
-
     <div class="art-info">
       <div class="left">
         <h2>Isometric Innards of Man</h2>
-        <p>Digital art, 3D animation, collage · 2026 · Price on request</p>
-        <p class="work-spec">Single-channel video loop · 0:17 · silent · dimensions variable · Edition of 1</p>
-        <p class="work-view"><button type="button" class="view-work" data-work-index="2"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H3v6M3 3l6 6M15 3h6v6M21 3l-6 6M9 21H3v-6M3 21l6-6M15 21h6v-6M21 21l-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>View full-screen</button></p>
-        <p class="work-inquire"><a href="inquiry?work=Isometric&type=Acquisition">Inquire</a></p>
+        <p class="work-spec">Digital art, 3D animation, collage · 2026 · Edition of 1 · $7,000</p>
+        <p class="work-note">The video is retained by the artist.</p>
+        <p class="work-inquire"><a href="inquiry?work=Isometric&amp;type=Acquisition">Inquire</a></p>
       </div>
       <div class="right"></div>
     </div>
-
-    <div class="accompanying-book">
-      <img src="assets/images/SelectedIsometricBook.png" alt="Isometric Innards of Man, 2026 — Evan Butler">
-      <p class="book-read-link"><span class="book-label">Accompanying art book</span><span class="book-title"><em>Isometric Innards of Man</em></span></p>
-    </div>
   </section>
-
 
 </div>
 
@@ -194,566 +341,77 @@
     <span class="author-name">Evan Butler</span>
     <span class="author-line">Artist and writer · 美術家と作家</span>
   </a>
-  <p class="closing-note">Dimensions variable means each work is sized to the venue at installation; aspect ratio is fixed. Display specifications are available on request. Each work is an edition of 1; for prices, please inquire.</p>
-  <p class="closing-enquiry">For exhibition, loan, or acquisition inquiries<br><a href="mailto:work@evanatelier.com">work@evanatelier.com</a></p>
+  <p class="closing-note">Each still work is printed at the native size of its file — never upscaled, never enlarged by AI — and framed at 20 × 24 in (Breaking, 24 × 20 in), the mat filling the difference. The rest of the work is shown to galleries and serious collectors on request.</p>
+  <p class="closing-enquiry"><a href="inquiry?type=Portfolio">Request the portfolio</a><br>
+  For exhibition, loan, or acquisition inquiries<br><a href="mailto:work@evanatelier.com">work@evanatelier.com</a></p>
 </section>
 
- <footer class="site-footer">
-    <p>©2026 by Evan Butler.<br>Brooklyn, New York</p>
- </footer>
-
-
-
- 
-
-
-
- 
-<script type="text/javascript">
-  //Javacript for responsive navigation menu
-  const menuBtn = document.querySelector(".menu-btn");
-  const navigation = document.querySelector(".navigation");
-
-  menuBtn.addEventListener("click", () => {
-    menuBtn.classList.toggle("active");
-    navigation.classList.toggle("active");
-  });
-
- document.querySelectorAll(".artwork").forEach(work => {
-
-    const slides = work.querySelectorAll(".art-slide");
-    const dots = work.querySelectorAll(".dot");
-    const slider = work.querySelector(".art-slider");
-
-    if (!slides.length || !slider) return;
-
-    let currentIndex = 0;
-    slides.forEach((slide, i) => {
-        if (slide.classList.contains("active")) currentIndex = i;
-    });
-
-    function positionSlides(offsetPx = 0, animate = false){
-        slides.forEach((slide, i) => {
-            slide.style.transition = animate ? "transform 0.35s ease" : "none";
-            slide.style.transform = `translateX(calc(${(i - currentIndex) * 100}% + ${offsetPx}px))`;
-        });
-    }
-
-    function goToSlide(index){
-        currentIndex = Math.max(0, Math.min(index, slides.length - 1));
-        dots.forEach(dot => dot.classList.remove("active"));
-        if (dots[currentIndex]) dots[currentIndex].classList.add("active");
-        positionSlides(0, true);
-    }
-
-    positionSlides();
-
-    dots.forEach((dot, index) => {
-        dot.addEventListener("click", () => {
-            goToSlide(index);
-        });
-    });
-
-    let startX = 0;
-    let dragOffset = 0;
-    let isDragging = false;
-
-    slider.addEventListener("touchstart", (e) => {
-        startX = e.touches[0].clientX;
-        isDragging = true;
-    }, { passive: true });
-
-    slider.addEventListener("touchmove", (e) => {
-        if (!isDragging) return;
-        dragOffset = e.touches[0].clientX - startX;
-        positionSlides(dragOffset, false);
-    }, { passive: true });
-
-    slider.addEventListener("touchend", () => {
-        isDragging = false;
-        const swipeThreshold = 60;
-
-        if (Math.abs(dragOffset) > swipeThreshold){
-            if (dragOffset < 0 && currentIndex < slides.length - 1){
-                currentIndex++;
-            } else if (dragOffset > 0 && currentIndex > 0){
-                currentIndex--;
-            }
-        }
-
-        dragOffset = 0;
-        goToSlide(currentIndex);
-    }, { passive: true });
-
-});
-</script>
+<footer class="site-footer">
+  <p>©2026 by Evan Butler.<br>Brooklyn, New York</p>
+</footer>
 
 <script>
 const lazyVideos = document.querySelectorAll('[data-lazy-video]');
-
 const videoObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     const video = entry.target;
-    if (entry.isIntersecting) {
-      video.play().catch(()=>{});
-    } else {
-      video.pause();
-      video.classList.remove('playing');
-    }
+    if (entry.isIntersecting) { video.play().catch(()=>{}); }
+    else { video.pause(); video.classList.remove('playing'); }
   });
 }, { threshold: 0.35 });
-
 lazyVideos.forEach(video => {
-  video.addEventListener('playing', () => {
-    video.classList.add('playing');
-  });
-  video.addEventListener('pause', () => {
-    video.classList.remove('playing');
-  });
+  video.addEventListener('playing', () => video.classList.add('playing'));
+  video.addEventListener('pause', () => video.classList.remove('playing'));
   videoObserver.observe(video);
 });
 </script>
 
- <script>
-  const fadeObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-      }
-    });
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll('.artwork').forEach(work => {
-    fadeObserver.observe(work);
+<script>
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('in-view');
   });
+}, { threshold: 0.15 });
+document.querySelectorAll('.artwork').forEach(work => fadeObserver.observe(work));
+</script>
+
+<script>
+// Still works: plate <-> framed toggle (label follows site language).
+document.querySelectorAll("[data-frame-toggle]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const plate = btn.closest(".canon-plate");
+    const framed = plate.classList.toggle("is-framed");
+    const ja = document.documentElement.lang === "ja";
+    const label = framed ? (ja ? "作品を見る" : "See work") : (ja ? "額装を見る" : "See framed");
+    btn.setAttribute("aria-pressed", String(framed));
+    btn.setAttribute("aria-label", label);
+    btn.querySelector("span").textContent = label;
+    plate.querySelector(".canon-frame").setAttribute("aria-hidden", String(!framed));
+  });
+});
 </script>
 
 <script>
 const pageTransition = document.getElementById('pageTransition');
-
 window.addEventListener('DOMContentLoaded', () => {
-  requestAnimationFrame(() => {
-    pageTransition.classList.add('fade-in');
-  });
+  requestAnimationFrame(() => pageTransition.classList.add('fade-in'));
 });
-
 document.querySelectorAll('a[href]').forEach(link => {
   const href = link.getAttribute('href');
   const isInternal = href && !href.startsWith('http') && !href.startsWith('#') && !href.startsWith('mailto:');
-
   if (isInternal){
     link.addEventListener('click', (e) => {
       e.preventDefault();
       pageTransition.classList.remove('fade-in');
       pageTransition.classList.add('fade-out');
-
-      setTimeout(() => {
-        window.location.href = href;
-      }, 600);
+      setTimeout(() => { window.location.href = href; }, 600);
     });
   }
 });
 </script>
 
-<div class="lightbox" id="lightbox">
-  <div class="lightbox-close" id="lightboxClose">&times;</div>
-  <div class="lightbox-track" id="lightboxTrack"></div>
-  <div class="lightbox-caption" id="lightboxCaption"></div>
-</div>
-
-
-<script>
-(function(){
-    const lightbox = document.getElementById('lightbox');
-    const track = document.getElementById('lightboxTrack');
-    const closeBtn = document.getElementById('lightboxClose');
-    const caption = document.getElementById('lightboxCaption');
-    const captions = [...document.querySelectorAll('.artwork')].map(work => {
-        const title = work.querySelector('.art-info h2')?.textContent.trim() || '';
-        const spec = work.querySelector('.work-spec')?.textContent.trim() || '';
-        return spec ? title + ' — ' + spec : title;
-    });
-
-    const mediaItems = [];
-    const sourceImgs = [];
-
-    document.querySelectorAll('.artwork-frame:not(.no-zoom)').forEach(frame => {
-        const slides = frame.querySelectorAll('.art-slide');
-        if (slides.length){
-            slides.forEach(slide => {
-                const video = slide.querySelector('video source');
-                const img = slide.querySelector('img');
-                if (video) { mediaItems.push({ type: 'video', src: video.getAttribute('src') }); sourceImgs.push(null); }
-                else if (img) { mediaItems.push({ type: 'img', src: img.getAttribute('src') }); sourceImgs.push(img); }
-            });
-        } else {
-            const video = frame.querySelector('video source');
-            const img = frame.querySelector(':scope > img, :scope .video-poster-bg');
-            if (video) { mediaItems.push({ type: 'video', src: video.getAttribute('src') }); sourceImgs.push(null); }
-            else if (frame.querySelector('img')) { mediaItems.push({ type: 'img', src: frame.querySelector('img').getAttribute('src') }); sourceImgs.push(frame.querySelector('img')); }
-        }
-    });
-
-    mediaItems.forEach((item, i) => {
-        const slide = document.createElement('div');
-        slide.className = 'lightbox-slide';
-        slide.dataset.index = i;
-
-        if (item.type === 'img'){
-            const img = document.createElement('img');
-            img.src = item.src;
-            img.draggable = false;
-            slide.appendChild(img);
-        } else {
-            const video = document.createElement('video');
-            video.src = item.src;
-            video.controls = true;
-            video.playsInline = true;
-            slide.appendChild(video);
-        }
-
-        track.appendChild(slide);
-    });
-
-    const lightboxSlides = track.querySelectorAll('.lightbox-slide');
-    let currentIndex = 0;
-
-    // ---- Zoom state (images only; videos keep their own controls) ----
-    const ZOOM_MIN = 1, ZOOM_MAX = 6;
-    let zoomScale = 1, zoomTX = 0, zoomTY = 0;
-    let openAnimTimer = null, closeTimer = null;
-
-    function currentImg(){
-        const slide = lightboxSlides[currentIndex];
-        return slide ? slide.querySelector('img') : null;
-    }
-
-    function clampPan(){
-        const img = currentImg();
-        if (!img){ zoomTX = 0; zoomTY = 0; return; }
-        const r = img.getBoundingClientRect();
-        const fitW = r.width / zoomScale, fitH = r.height / zoomScale;
-        const maxTX = Math.max(0, (fitW * zoomScale - window.innerWidth) / 2);
-        const maxTY = Math.max(0, (fitH * zoomScale - window.innerHeight) / 2);
-        zoomTX = Math.max(-maxTX, Math.min(maxTX, zoomTX));
-        zoomTY = Math.max(-maxTY, Math.min(maxTY, zoomTY));
-        if (zoomScale <= 1){ zoomTX = 0; zoomTY = 0; }
-    }
-
-    function applyZoom(animate){
-        const img = currentImg();
-        if (!img) return;
-        clampPan();
-        img.style.transition = animate ? 'transform 0.25s ease' : 'none';
-        if (zoomScale <= 1){
-            img.style.transform = '';
-            img.classList.remove('zoomed');
-        } else {
-            img.style.transform = `translate(${zoomTX}px, ${zoomTY}px) scale(${zoomScale})`;
-            img.classList.add('zoomed');
-        }
-    }
-
-    function resetZoom(){
-        zoomScale = 1; zoomTX = 0; zoomTY = 0;
-        lightboxSlides.forEach(slide => {
-            const im = slide.querySelector('img');
-            if (im){ im.style.transition = ''; im.style.transform = ''; im.classList.remove('zoomed'); }
-        });
-    }
-
-    function setZoom(newScale, animate){
-        zoomScale = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, newScale));
-        if (zoomScale <= 1){ zoomTX = 0; zoomTY = 0; }
-        applyZoom(animate);
-    }
-
-    function rectInViewport(r){
-        return r && r.width > 10 && r.height > 10 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
-    }
-
-    // FLIP transform that places the centred, fitted image over its page preview.
-    function flipTransform(img, srcRect){
-        const targetRect = img.getBoundingClientRect();
-        const s = Math.max(0.05, Math.min(1, srcRect.width / targetRect.width));
-        const dx = (srcRect.left + srcRect.width / 2) - (targetRect.left + targetRect.width / 2);
-        const dy = (srcRect.top + srcRect.height / 2) - (targetRect.top + targetRect.height / 2);
-        return `translate(${dx}px, ${dy}px) scale(${s})`;
-    }
-
-    function positionLightbox(offsetPx = 0, animate = false){
-        lightboxSlides.forEach((slide, i) => {
-            slide.style.transition = animate ? "transform 0.35s ease" : "none";
-            slide.style.transform = `translateX(calc(${(i - currentIndex) * 100}% + ${offsetPx}px))`;
-        });
-    }
-
-    function goToLightboxSlide(index){
-        resetZoom();
-        currentIndex = Math.max(0, Math.min(index, lightboxSlides.length - 1));
-        if (caption) caption.textContent = captions[currentIndex] || '';
-        positionLightbox(0, true);
-
-        lightboxSlides.forEach((slide, i) => {
-            const video = slide.querySelector('video');
-            if (video){
-                if (i === currentIndex) video.play().catch(()=>{});
-                else video.pause();
-            }
-        });
-    }
-
-    function openLightbox(index){
-        if (closeTimer){ clearTimeout(closeTimer); closeTimer = null; }
-        if (openAnimTimer){ clearTimeout(openAnimTimer); openAnimTimer = null; }
-        currentIndex = index;
-        positionLightbox();
-        lightbox.classList.add('active');
-        goToLightboxSlide(index);
-
-        // Slow zoom in from the preview, ending centred and fitted.
-        const slide = lightboxSlides[currentIndex];
-        const img = slide ? slide.querySelector('img') : null;
-        if (!img) return;
-        const srcEl = sourceImgs[index] || null;
-        const srcRect = srcEl ? srcEl.getBoundingClientRect() : null;
-        if (rectInViewport(srcRect)){
-            img.style.transition = 'none';
-            img.style.transform = flipTransform(img, srcRect);
-            void img.offsetWidth;
-            img.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
-            img.style.transform = 'translate(0px, 0px) scale(1)';
-            openAnimTimer = setTimeout(() => {
-                if (lightboxSlides[currentIndex] === slide && zoomScale === 1){
-                    img.style.transition = '';
-                    img.style.transform = '';
-                }
-            }, 600);
-        } else {
-            img.style.transition = 'none';
-            img.style.transform = 'scale(0.96)';
-            void img.offsetWidth;
-            img.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
-            img.style.transform = 'translate(0px, 0px) scale(1)';
-            openAnimTimer = setTimeout(() => {
-                if (lightboxSlides[currentIndex] === slide && zoomScale === 1){
-                    img.style.transition = '';
-                    img.style.transform = '';
-                }
-            }, 500);
-        }
-    }
-
-    function closeLightbox(){
-        if (!lightbox.classList.contains('active')) return;
-        if (openAnimTimer){ clearTimeout(openAnimTimer); openAnimTimer = null; }
-        const slide = lightboxSlides[currentIndex];
-        const img = slide ? slide.querySelector('img') : null;
-        const srcEl = sourceImgs[currentIndex] || null;
-        const srcRect = srcEl ? srcEl.getBoundingClientRect() : null;
-        lightboxSlides.forEach(s => {
-            const video = s.querySelector('video');
-            if (video) video.pause();
-        });
-        // Snap back to fit first so the close animation starts from the centred work.
-        resetZoom();
-        lightbox.classList.remove('active');
-        if (img && rectInViewport(srcRect)){
-            img.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
-            img.style.transform = flipTransform(img, srcRect);
-            if (closeTimer) clearTimeout(closeTimer);
-            closeTimer = setTimeout(() => { img.style.transition = ''; img.style.transform = ''; }, 450);
-        } else if (img){
-            if (closeTimer) clearTimeout(closeTimer);
-            closeTimer = setTimeout(() => { img.style.transition = ''; img.style.transform = ''; }, 500);
-        }
-    }
-
-    closeBtn.addEventListener('click', closeLightbox);
-
-    let mediaCursor = 0;
-    document.querySelectorAll('.artwork-frame:not(.no-zoom)').forEach(frame => {
-        const slides = frame.querySelectorAll('.art-slide');
-        const count = slides.length || 1;
-        const startIndex = mediaCursor;
-
-        frame.addEventListener('click', (e) => {
-            if (e.target.closest('a')) return;
-            let offsetIntoGroup = 0;
-            if (slides.length){
-                const activeSlide = frame.querySelector('.art-slide.active');
-                offsetIntoGroup = Array.from(slides).indexOf(activeSlide);
-                if (offsetIntoGroup < 0) offsetIntoGroup = 0;
-            }
-            openLightbox(startIndex + offsetIntoGroup);
-        });
-
-        mediaCursor += count;
-    });
-
-    let startX = 0;
-    let dragOffset = 0;
-    let isDragging = false;
-    let pinchState = null, panState = null, pinchMoved = false;
-    let lastTapTime = 0, lastTapX = 0, lastTapY = 0, lastDoubleTapTime = 0;
-
-    function touchDist(a, b){
-        return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
-    }
-
-    document.querySelectorAll('.view-work').forEach(btn => {
-        btn.addEventListener('click', () => openLightbox(Number(btn.dataset.workIndex || 0)));
-    });
-    document.querySelectorAll('.artwork-frame:not(.no-zoom)').forEach((frame, i) => {
-        frame.tabIndex = 0;
-        frame.setAttribute('role', 'button');
-        frame.setAttribute('aria-label', 'View ' + (captions[i] || 'work') + ' full-screen');
-        frame.addEventListener('keydown', e => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i); }
-        });
-    });
-
-    window.lightboxAPI = { go: goToLightboxSlide, index: () => currentIndex, isOpen: () => lightbox.classList.contains('active'), close: closeLightbox };
-
-    lightbox.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 2 && currentImg()){
-            pinchState = { startDist: touchDist(e.touches[0], e.touches[1]), startScale: zoomScale };
-            pinchMoved = false;
-            isDragging = false;
-            panState = null;
-            // Snap the track back if a swipe drag was already under way.
-            dragOffset = 0;
-            positionLightbox(0, false);
-            e.preventDefault();
-        } else if (e.touches.length === 1){
-            if (zoomScale > 1 && currentImg()){
-                panState = { x: e.touches[0].clientX, y: e.touches[0].clientY, tx: zoomTX, ty: zoomTY, moved: false };
-                isDragging = false;
-            } else {
-                startX = e.touches[0].clientX;
-                isDragging = true;
-            }
-            dragOffset = 0;
-        }
-    }, { passive: false });
-
-    lightbox.addEventListener('touchmove', (e) => {
-        if (pinchState && e.touches.length >= 2){
-            e.preventDefault();
-            const d = touchDist(e.touches[0], e.touches[1]);
-            if (pinchState.startDist > 0){
-                const ns = pinchState.startScale * (d / pinchState.startDist);
-                if (Math.abs(ns - zoomScale) > 0.02) pinchMoved = true;
-                setZoom(ns, false);
-            }
-            return;
-        }
-        if (panState && e.touches.length === 1){
-            e.preventDefault();
-            const dx = e.touches[0].clientX - panState.x;
-            const dy = e.touches[0].clientY - panState.y;
-            if (Math.abs(dx) > 5 || Math.abs(dy) > 5) panState.moved = true;
-            zoomTX = panState.tx + dx;
-            zoomTY = panState.ty + dy;
-            applyZoom(false);
-            return;
-        }
-        if (!isDragging) return;
-        dragOffset = e.touches[0].clientX - startX;
-        positionLightbox(dragOffset, false);
-    }, { passive: false });
-
-    lightbox.addEventListener('touchend', (e) => {
-        if (pinchState){
-            if (e.touches.length < 2) pinchState = null;
-            dragOffset = 0;
-            isDragging = false;
-            return;
-        }
-        if (panState){
-            const wasPan = panState.moved;
-            panState = null;
-            if (wasPan){ dragOffset = 0; return; }
-        } else if (isDragging){
-            isDragging = false;
-            const swipeThreshold = 60;
-            const swiped = Math.abs(dragOffset) > swipeThreshold;
-            if (swiped){
-                if (dragOffset < 0 && currentIndex < lightboxSlides.length - 1){
-                    currentIndex++;
-                } else if (dragOffset > 0 && currentIndex > 0){
-                    currentIndex--;
-                }
-            }
-            dragOffset = 0;
-            goToLightboxSlide(currentIndex);
-            if (swiped) return;
-        }
-        // Double-tap to zoom in / out (images only, not on the close button or arrows).
-        const t = e.changedTouches && e.changedTouches[0];
-        if (t && currentImg() && !e.target.closest('.lightbox-close, .lightbox-arrow')){
-            const now = Date.now();
-            const dt = now - lastTapTime;
-            const dist = Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY);
-            if (dt < 320 && dist < 50){
-                lastTapTime = 0;
-                lastDoubleTapTime = now;
-                if (zoomScale > 1) setZoom(1, true); else setZoom(2.5, true);
-            } else {
-                lastTapTime = now;
-                lastTapX = t.clientX;
-                lastTapY = t.clientY;
-            }
-        }
-    }, { passive: true });
-
-    lightbox.addEventListener('touchcancel', () => {
-        pinchState = null;
-        panState = null;
-        isDragging = false;
-        dragOffset = 0;
-    }, { passive: true });
-
-    // Scroll-wheel / trackpad pinch zoom (desktop), images only.
-    lightbox.addEventListener('wheel', (e) => {
-        if (!currentImg()) return;
-        e.preventDefault();
-        setZoom(zoomScale * Math.exp(-e.deltaY * 0.002), false);
-    }, { passive: false });
-
-    lightbox.addEventListener('dblclick', (e) => {
-        if (Date.now() - lastDoubleTapTime < 500) return;
-        if (!currentImg() || e.target.closest('.lightbox-close, .lightbox-arrow')) return;
-        if (zoomScale > 1) setZoom(1, true); else setZoom(2.5, true);
-    });
-
-    // Stop Safari page pinch-zoom while the lightbox is open.
-    lightbox.addEventListener('gesturestart', (e) => { e.preventDefault(); }, { passive: false });
-
-    // Mouse drag to pan when zoomed (desktop).
-    let mousePan = null;
-    lightbox.addEventListener('mousedown', (e) => {
-        if (zoomScale > 1 && currentImg() && e.target.tagName === 'IMG'){
-            mousePan = { x: e.clientX, y: e.clientY, tx: zoomTX, ty: zoomTY };
-        }
-    });
-    window.addEventListener('mousemove', (e) => {
-        if (!mousePan) return;
-        zoomTX = mousePan.tx + (e.clientX - mousePan.x);
-        zoomTY = mousePan.ty + (e.clientY - mousePan.y);
-        applyZoom(false);
-    });
-    window.addEventListener('mouseup', () => { mousePan = null; });
-
-    window.addEventListener('resize', () => {
-        if (lightbox.classList.contains('active')) resetZoom();
-    });
-})();
-</script>
-
 <script src="js/desktop.js" defer></script>
-<script src="js/lang.js?v=33"></script>
+<script src="js/lang.js?v=37"></script>
 <script src="js/menu.js"></script>
-
 </body>
 </html>

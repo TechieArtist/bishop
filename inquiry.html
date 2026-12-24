@@ -35,7 +35,7 @@
       <a href="about">About</a>
       <a href="contact">Contact</a>
       <span class="nav-divider" aria-hidden="true"></span>
-      <a href="selected-works">Selected Works</a>
+      <a href="selected-works">Canon</a>
       <a href="books">Books</a>
       <a href="shop">Shop</a>
     </div>
@@ -68,7 +68,7 @@
     <label>
       Work / 作品
       <select name="work" id="inqWork">
-        <option value="Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt">Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt</option>
+        <option value="The Woman in the Gold Skirt">The Woman in the Gold Skirt</option>
         <option value="Untitled">Untitled</option>
         <option value="Isometric Innards of Man">Isometric Innards of Man</option>
         <option value="Vermillion art book">Vermillion art book</option>
@@ -134,9 +134,10 @@ document.querySelectorAll('a[href]').forEach(link => {
   // and ?type=Acquisition|Exhibition|Publishing|Press
   var params = new URLSearchParams(window.location.search);
   var workMap = {
-    'editorial': 'Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt',
-    'aureate maja skirt': 'Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt',
-    'vermillion zyu hung spring/summer 2026 — aureate maja skirt': 'Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt',
+    'editorial': 'The Woman in the Gold Skirt',
+    'aureate maja skirt': 'The Woman in the Gold Skirt',
+    'vermillion zyu hung spring/summer 2026 — aureate maja skirt': 'The Woman in the Gold Skirt',
+    'the woman in the gold skirt': 'The Woman in the Gold Skirt',
     'untitled': 'Untitled',
     'isometric': 'Isometric Innards of Man',
     'isometric innards of man': 'Isometric Innards of Man',
@@ -175,7 +176,7 @@ document.querySelectorAll('a[href]').forEach(link => {
       return;
     }
 
-    var works2026 = ['Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt', 'Untitled', 'Isometric Innards of Man'];
+    var works2026 = ['The Woman in the Gold Skirt', 'Untitled', 'Isometric Innards of Man'];
     var subject;
     if (work === 'Not work-specific') {
       subject = type + ' inquiry';
@@ -225,7 +226,7 @@ document.querySelectorAll('a[href]').forEach(link => {
 })();
 </script>
 
-<script src="js/lang.js?v=34"></script>
+<script src="js/lang.js?v=37"></script>
 <script src="js/menu.js"></script>
 <!-- Kit sticky bar: V Volumes Announcements -->
 <script async data-uid="3893e690ee" src="https://v-71.kit.com/3893e690ee/index.js"></script>

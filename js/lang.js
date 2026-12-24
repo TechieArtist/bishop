@@ -1,7 +1,7 @@
 (function () {
   var RULES = [
     // ----- all pages -----
-    { sel: '.navigation-items a', ja: ['ホーム', 'プロフィール', 'お問い合わせ', '主な作品', '本', 'ショップ'] },
+    { sel: '.navigation-items a', ja: ['ホーム', 'プロフィール', 'お問い合わせ', 'カノン', '本', 'ショップ'] },
     { sel: 'header .brand', ja: ['エヴァン・バトラー'] },
     { sel: '.site-footer p', ja: ['©2026 Evan Butler<br>ブルックリン、ニューヨーク'] },
 
@@ -42,7 +42,7 @@
       '<span class="cv-year">2026</span><span class="cv-text"><em>Hungry Gull and the Water Vessel</em> — デジタルアート · アニメーション</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>Venus\'s Cycle</em> — AIアニメーション · 映像</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>Vagabond</em> — AIアニメーション · 3Dアニメーション · クレヨン</span>',
-      '<span class="cv-year">2026</span><span class="cv-text"><em>Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt</em> — デジタルアート、3Dアート</span>',
+      '<span class="cv-year">2026</span><span class="cv-text"><em>金色のスカートの女性</em> — デジタルアート、3Dアート</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>Untitled</em> — デジタルアート、コラージュ、AIトラッキングモデル</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>Isometric Innards of Man</em> — デジタルアート、3Dアニメーション、コラージュ</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>ベイビー、目を閉じて</em> — 公開中</span>',
@@ -84,29 +84,25 @@
     // books.html
     { sel: '.page-books .volumes-intro', ja: ['本'] },
     { sel: '.page-books .volumes-signup-line', ja: ['新しい本を、メールで。'] },
-    // selected-works.html
-    { sel: '.page-selected-works .poster-content h1', ja: ['主な作品'] },
-    { sel: '.page-selected-works .art-info h2', ja: ['Vermillion Zyu Hung Spring/Summer 2026 — Aureate Maja Skirt', '無題', '人間の等景な内臓'] },
+    // selected-works.html (Canon page; URL unchanged)
+    { sel: '.page-selected-works .poster-content h1', ja: ['カノン'] },
+    { sel: '.page-selected-works .art-info h2', ja: ['金色のスカートの女性', '無題、2023年', 'Breaking（割れる）', '無題、2026年', '人間の等景な内臓'] },
     { sel: '.page-selected-works .art-info p:not(.work-view)', ja: [
-      'デジタルアート、3Dアート · 2026 · 価格はお問い合わせください',
-      '寸法可変 · エディション1点',
-      '<a href="inquiry?work=Vermillion%20Zyu%20Hung%20Spring%2FSummer%202026%20%E2%80%94%20Aureate%20Maja%20Skirt&type=Acquisition">お問い合わせ</a>',
-      'デジタルアート、コラージュ、AIトラッキングモデル · 2026 · 価格はお問い合わせください',
-      'シングルチャンネル・ビデオ · 0:08 · 無音 · 寸法可変 · エディション1点',
-      '<a href="inquiry?work=Untitled&type=Acquisition">お問い合わせ</a>',
-      'デジタルアート、3Dアニメーション、コラージュ · 2026 · 価格はお問い合わせください',
-      'シングルチャンネル・ビデオ・ループ · 0:17 · 無音 · 寸法可変 · エディション1点',
+      'デジタルアート、3Dアート · 2026年 · 8 × 9.5インチ、額装 20 × 24インチ · エディション1点 · $7,000',
+      '<a href="inquiry?work=The%20Woman%20in%20the%20Gold%20Skirt&type=Acquisition">お問い合わせ</a>',
+      'デジタルアート · 2023年 · 13 × 17インチ、額装 20 × 24インチ · エディション1点 · $7,000',
+      '<a href="inquiry?work=Untitled%2C%202023&type=Acquisition">お問い合わせ</a>',
+      'デジタルアート · 2025年 · 17 × 12インチ、額装 24 × 20インチ · エディション1点 · $7,000',
+      '<a href="inquiry?work=Breaking&type=Acquisition">お問い合わせ</a>',
+      'デジタルアート、コラージュ、AIトラッキングモデル · シングルチャンネル・ビデオ · 0:08 · 無音 · 2026年 · エディション1点 · $3,500',
+      '<a href="inquiry?work=Untitled%2C%202026&type=Acquisition">お問い合わせ</a>',
+      'デジタルアート、3Dアニメーション、コラージュ · 2026年 · エディション1点 · $7,000',
+      '映像は作家が保持しています。',
       '<a href="inquiry?work=Isometric&type=Acquisition">お問い合わせ</a>'
     ] },
-    { sel: '.page-selected-works .view-work', ja: ['<svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H3v6M3 3l6 6M15 3h6v6M21 3l-6 6M9 21H3v-6M3 21l6-6M15 21h6v-6M21 21l-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>フルスクリーンで見る', '<svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H3v6M3 3l6 6M15 3h6v6M21 3l-6 6M9 21H3v-6M3 21l6-6M15 21h6v-6M21 21l-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>フルスクリーンで見る', '<svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H3v6M3 3l6 6M15 3h6v6M21 3l-6 6M9 21H3v-6M3 21l6-6M15 21h6v-6M21 21l-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>フルスクリーンで見る'] },
-    { sel: '.page-selected-works .closing-note', ja: ['寸法可変とは、設置時に会場に合わせてサイズを決めることを意味します。縦横比は固定です。展示仕様はお問い合わせください。各作品はエディション1点です。価格はお問い合わせください。'] },
-    { sel: '.page-selected-works .closing-enquiry', ja: ['展覧会、貸出、購入に関するお問い合わせ<br><a href="mailto:work@evanatelier.com">work@evanatelier.com</a>'] },
-    { sel: '.page-selected-works .book-label', ja: ['付随するアートブック','付随するアートブック','付随するアートブック'] },
-    { sel: '.page-selected-works .book-read-link .book-title', ja: [
-      '<em>Vermillion</em>',
-      '<em>The Price of Life</em>',
-      '<em>Isometric Innards of Man</em>'
-    ] },
+    { sel: '.page-selected-works .frame-toggle span', ja: ['額装を見る', '額装を見る', '額装を見る', '額装を見る'] },
+    { sel: '.page-selected-works .closing-note', ja: ['静止画作品はそれぞれ、ファイル本来のサイズで印刷されます。アップスケールもAIによる拡大も行いません。額装は20 × 24インチ（Breakingは24 × 20インチ）で、差はマットが埋めます。その他の作品は、ギャラリーと真剣なコレクターの方にリクエストに応じてお見せします。'] },
+    { sel: '.page-selected-works .closing-enquiry', ja: ['<a href="inquiry?type=Portfolio">ポートフォリオをリクエスト</a><br>展覧会、貸出、購入に関するお問い合わせ<br><a href="mailto:work@evanatelier.com">work@evanatelier.com</a>'] },
     // volume/wiki page labels, tags, titles (names stay, words translate)
     { sel: '.page-shop .commentary-label-text', ja: [' · ショップ'] },
     { sel: '.page-shop .chapter-tag', ja: ['ショップ'] },
@@ -127,7 +123,7 @@
     'Propitiation (Archived) — Evan Butler': 'Propitiation（アーカイブ）— エヴァン・バトラー',
     'Contact — Evan Butler': 'お問い合わせ — エヴァン・バトラー',
     'Books — Evan Butler': '本 — エヴァン・バトラー',
-    'Selected Works — Evan Butler': '主な作品 — エヴァン・バトラー',
+    'Canon — Evan Butler': 'カノン — エヴァン・バトラー',
     'Baby, close your eyes · Evan Butler': 'ベイビー、目を閉じて · エヴァン・バトラー',
     'The Model · Evan Butler': '麗人 · エヴァン・バトラー',
     'Gangster · Evan Butler': '身請け · エヴァン・バトラー',
