@@ -516,3 +516,13 @@ section{
     opacity: 1;
     pointer-events: all;
 }
+
+/* Hero white border (Evan, 2026-12-24): artwork pushed back
+   inside a white frame so it has room to breathe. */
+.home{background:#fff}
+.home video{top:22px;left:22px;width:calc(100% - 44px);height:calc(100% - 44px)}
+.home:before{top:22px;left:22px;width:calc(100% - 44px);height:calc(100% - 44px)}
+@media (max-width:768px){
+  .home video{top:14px;left:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
+  .home:before{top:14px;left:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
+}
