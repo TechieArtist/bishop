@@ -35,7 +35,7 @@
       '<span class="cv-year">2024</span><span class="cv-text">東京工業大学 AIシステム講座</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>Propitiation</em>（アーカイブされたオンライン展覧会）、evanatelier.com</span>',
       '<span class="cv-year">2023</span><span class="cv-text"><em>Untitled</em> — デジタルアート</span>',
-      '<span class="cv-year">2025</span><span class="cv-text"><em>Breaking (割れる)</em> — デジタルアート · 映像</span>',
+      '<span class="cv-year">2025</span><span class="cv-text"><em>男色の百合</em> — デジタルアート · 映像</span>',
       '<span class="cv-year">2025</span><span class="cv-text"><em>Tanpeki (丹碧)</em> — デジタルアート</span>',
       '<span class="cv-year">2025</span><span class="cv-text"><em>Untitled</em> — 3Dアニメーション · ミクストメディア映像</span>',
       '<span class="cv-year">2026</span><span class="cv-text"><em>Dante\'s Inferno</em> — デジタルアート · 映像</span>',
@@ -86,7 +86,7 @@
     { sel: '.page-books .volumes-signup-line', ja: ['新しい本を、メールで。'] },
     // selected-works.html (Canon page; URL unchanged)
     { sel: '.page-selected-works .poster-content h1', ja: ['カノン'] },
-    { sel: '.page-selected-works .art-info h2', ja: ['金色のスカートの女性', '無題、2023年', 'Breaking（割れる）', '無題、2026年', '人間の等景な内臓'] },
+    { sel: '.page-selected-works .art-info h2', ja: ['金色のスカートの女性', '無題、2023年', '男色の百合', '無題、2026年', '人間の等景な内臓'] },
     { sel: '.page-selected-works .art-info p:not(.work-view)', ja: [
       '2026年',
       'デジタルアート、3Dアート — ハーネミューレ・フォトラグ 308gsmにアーカイバル顔料プリント、8 × 9.5インチ、額装 20 × 24インチ',
@@ -99,7 +99,7 @@
       '2025年',
       'デジタルアート — モアブ・エントラーダ・ラグ・ブライト 300gsmにアーカイバル顔料プリント、17 × 12インチ、額装 24 × 20インチ',
       'エディション1点 · $7,000',
-      '<a href="inquiry?work=Breaking&type=Acquisition">お問い合わせ</a>',
+      '<a href="inquiry?work=Gay%20Flower&type=Acquisition">お問い合わせ</a>',
       '完了：04.10.2026、午後9:58、ニュージャージー',
       'デジタルアート、コラージュ、AIトラッキングモデル — シングルチャンネル・ビデオ、0:08、無音',
       'エディション1点 · $7,000',
@@ -113,7 +113,7 @@
     { sel: '.page-selected-works .book-label', ja: ['付随アートブック', '付随アートブック', '付随アートブック'] },
     { sel: '.page-selected-works .book-purchase a', ja: ['購入する', '購入する', '購入する'] },
     { sel: '.page-selected-works .book-title', ja: ['<em>Vermillion</em>', '<em>The Price of Life</em>', '<em>人間の等景な内臓</em>'] },
-    { sel: '.page-selected-works .closing-note', ja: ['静止画作品はそれぞれ、ファイル本来のサイズのアーカイバル顔料プリントです。アップスケールもAIによる拡大も行いません。額装は20 × 24インチ（Breakingは24 × 20インチ）で、差はマットが埋めます。その他の作品は、ギャラリーと真剣なコレクターの方にリクエストに応じてお見せします。各作品には、最終書き出しの分まで日付が記されています。'] },
+    { sel: '.page-selected-works .closing-note', ja: ['静止画作品はそれぞれ、ファイル本来のサイズのアーカイバル顔料プリントです。アップスケールもAIによる拡大も行いません。額装は20 × 24インチ（男色の百合は24 × 20インチ）で、差はマットが埋めます。その他の作品は、ギャラリーと真剣なコレクターの方にリクエストに応じてお見せします。各作品には、最終書き出しの分まで日付が記されています。'] },
     { sel: '.page-selected-works .closing-enquiry', ja: ['<a href="inquiry?type=Portfolio">ポートフォリオをリクエスト</a><br>展覧会、貸出、購入に関するお問い合わせ<br><a href="mailto:work@evanatelier.com">work@evanatelier.com</a>'] },
     // volume/wiki page labels, tags, titles (names stay, words translate)
     { sel: '.page-shop .commentary-label-text', ja: [' · ショップ'] },
