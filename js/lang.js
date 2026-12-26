@@ -49,6 +49,7 @@
       '<span class="cv-year">2027</span><span class="cv-text"><em>The Model（麗人）</em> — 執筆中</span>',
       '<span class="cv-year"></span><span class="cv-text"><em>Gangster（身請け）</em> — 執筆中</span>'
     ] },
+    { sel: '.cv-download', ja: ['略歴をダウンロード（PDF）'] },
 
     // ----- V pages (page-scoped: each rule matches exactly one page) -----
     // books.html
