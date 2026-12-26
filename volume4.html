@@ -6,11 +6,11 @@
 <meta name="description" content="Pierrot by Evan Butler.">
 <title>Pierrot · Evan Butler</title>
 <link rel="icon" type="image/png" href="assets/images/favicon.png?v=4">
-<link rel="stylesheet" href="css/pricingstyle.css?v=1">
+<link rel="stylesheet" href="css/pricingstyle.css?v=2">
 <link rel="stylesheet" href="css/desktop.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
-<link rel="stylesheet" href="css/menu.css?v=3">
+<link rel="stylesheet" href="css/menu.css?v=4">
 <link rel="stylesheet" href="css/volume.css?v=6">
   <!-- Umami analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="5d42d94d-6670-422f-8c96-4e17614e61c8"></script>
@@ -156,11 +156,11 @@ document.querySelectorAll('a[href]').forEach(link => {
 </script>
 
 
-<script src="js/lang.js?v=37"></script>
+<script src="js/lang.js?v=46"></script>
 <script src="js/menu.js"></script>
 
 
-<!-- Zoom: the exhibition-page lightbox. Clicking an artwork opens it full-screen; swipe or arrows move between works. -->
+<!-- Zoom: lightbox. Clicking an artwork opens it full-screen; swipe or arrows move between works. -->
 <div class="lightbox" id="lightbox">
   <div class="lightbox-close" id="lightboxClose">&times;</div>
   <div class="lightbox-track" id="lightboxTrack"></div>
@@ -539,7 +539,7 @@ document.querySelectorAll('a[href]').forEach(link => {
 
 <script>
 (function(){
-    // Lightbox arrows and keyboard, as on the exhibition page
+    // Lightbox arrows and keyboard
     // (desktop.js parts 3-4 only: no wall-label flip, no slider arrows).
     const lb = document.getElementById('lightbox');
     const api = () => window.lightboxAPI;

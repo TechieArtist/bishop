@@ -283,7 +283,7 @@ section{
   }
 
   /* Shrink the hero heading so long single-word titles
-     (e.g. PROPITIATION) fit instead of clipping at the edge */
+     (e.g. a long title) fit instead of clipping at the edge */
   .home .content h1{
     font-size: 3.2em;
     letter-spacing: 3px;

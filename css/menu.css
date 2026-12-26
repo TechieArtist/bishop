@@ -148,8 +148,8 @@ header{ z-index: 5000; }
   }
 }
 
-/* Grouped menu: Atelier (Home, About, Contact) and Works (Exhibition, V,
-   Books), split by a divider. The group labels only show in the mobile
+/* Grouped menu: Atelier (Home, About, Contact) and Works (Canon,
+   Books, Shop), split by a divider. The group labels only show in the mobile
    overlay, where there is room for them; on desktop the divider alone
    carries the structure. */
 .nav-divider{

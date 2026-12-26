@@ -1,6 +1,6 @@
 /* volume.css — V volume pages (volume2.html, volume3.html,
-   volume4.html). The artwork presentation is the exhibition
-   page's (pricingstyle.css); this file only adds the site's
+   volume4.html). The artwork presentation comes from
+   pricingstyle.css; this file only adds the site's
    page transition, the volume pages' own spacing, and the
    light/dark theme.
 
@@ -310,8 +310,8 @@ body.volume-page .media-icons a{
     background: #000;
 }
 
-/* Slider dots on volume pages: the exhibition's active dot is
-   white, which vanishes on the volume pages' white background
+/* Slider dots on volume pages: a white active dot would
+   vanish on the volume pages' white background
    in light mode — so the active dot is black here instead. */
 body.volume-page .art-slider-nav .dot{
     background: #999;
